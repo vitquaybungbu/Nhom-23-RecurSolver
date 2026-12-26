@@ -2,39 +2,23 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Virtual environments
 .venv/
-venv/
-env/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Environment variables and secrets
+# Node
+node_modules/
+dist/
 .env
 .env.*
 !.env.example
 
-# IDE
+# Lean
+.lake/
+
+# IDE / OS
 .vscode/
 .idea/
-
-# Operating system
 .DS_Store
 Thumbs.db
-
-# Test and coverage
-.coverage
-htmlcov/
-
-# Build artifacts
-dist/
-build/
-
-# Frontend
-node_modules/
-frontend/dist/
-
-# Lean build artifacts
-lean/.lake/build/
