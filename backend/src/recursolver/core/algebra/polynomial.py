@@ -135,6 +135,72 @@ class Polynomial:
                 base = base * base
         return result
 
+    # ---------- M3.3: phep chia ----------
+    def __divmod__(self, o: object) -> tuple[Polynomial, Polynomial]:
+        """(Q, R) voi self = Q*B + R va deg R < deg B (deg 0 = -1).
+
+        Bat bien vong lap: self = Q*B + R. Moi buoc khu hang tu bac cao nhat
+        cua R nen deg R giam ngat => thuat toan dung.
+        Duy nhat: Q*B + R = Q'*B + R' => (Q-Q')*B = R'-R; neu Q != Q' thi ve trai
+        co bac >= deg B, ve phai co bac < deg B: mau thuan.
+        Chi phi: O((n-m+1)*(m+1)) phep toan Rational, n = deg A, m = deg B.
+        """
+        b = self._coerce(o)
+        if b is None:
+            return NotImplemented
+        if b.is_zero():
+            raise ZeroDivisionError("chia cho da thuc 0")
+        m = b.degree
+        if self.degree < m:
+            return Polynomial(), self
+        rem = list(self.coeffs)
+        quot = [Rational(0)] * (self.degree - m + 1)
+        inv = b.leading().inverse()
+        for k in range(self.degree - m, -1, -1):
+            c = rem[k + m] * inv
+            quot[k] = c
+            if not c.is_zero():
+                for j in range(m + 1):
+                    rem[k + j] = rem[k + j] - c * b.coeffs[j]
+        return Polynomial(quot), Polynomial(rem[:m])
+
+    def __rdivmod__(self, o: object) -> tuple[Polynomial, Polynomial]:
+        a = self._coerce(o)
+        if a is None:
+            return NotImplemented
+        return divmod(a, self)
+
+    def __floordiv__(self, o: object) -> Polynomial:
+        q = self._coerce(o)
+        if q is None:
+            return NotImplemented
+        return divmod(self, q)[0]
+
+    def __rfloordiv__(self, o: object) -> Polynomial:
+        a = self._coerce(o)
+        if a is None:
+            return NotImplemented
+        return divmod(a, self)[0]
+
+    def __mod__(self, o: object) -> Polynomial:
+        q = self._coerce(o)
+        if q is None:
+            return NotImplemented
+        return divmod(self, q)[1]
+
+    def __rmod__(self, o: object) -> Polynomial:
+        a = self._coerce(o)
+        if a is None:
+            return NotImplemented
+        return divmod(a, self)[1]
+
+    def exact_div(self, o: Polynomial | Scalar) -> Polynomial:
+        """Chia het (dung cho Yun, M3.5); con du thi bao ValueError."""
+        q, r = divmod(self, o)
+        if not r.is_zero():
+            raise ValueError(f"khong chia het, du {r}")
+        return q
+
     # ---------- giai tich ----------
     def derivative(self) -> Polynomial:
         return Polynomial(i * a for i, a in enumerate(self.coeffs) if i > 0)
