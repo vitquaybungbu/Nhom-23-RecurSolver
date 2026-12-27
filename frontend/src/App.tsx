@@ -1,61 +1,33 @@
-import { useState } from 'react'
-import { BlockMath } from 'react-katex'
-import 'katex/dist/katex.min.css'
-import { solveRecurrence } from './lib/api'
-import type { RecurrenceResponse } from './types/api'
+import { useState } from "react";
+import { ApiError, solve } from "./services/api";
+import type { SolutionResult } from "./types/api";
 
-export default function App() {
-  const [expression, setExpression] = useState('a(n) = 2*a(n-1) + 1')
-  const [result, setResult] = useState<RecurrenceResponse | null>(null)
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+export function App() {
+  const [recurrence, setRec] = useState("a(n) = 5*a(n-1) - 6*a(n-2)");
+  const [a0, setA0] = useState("1");
+  const [a1, setA1] = useState("4");
+  const [res, setRes] = useState<SolutionResult | null>(null);
+  const [err, setErr] = useState<string | null>(null);
 
-  async function handleSolve() {
-    setLoading(true)
-    setError(null)
-    setResult(null)
+  const run = async () => {
+    setErr(null); setRes(null);
     try {
-      setResult(await solveRecurrence({ expression, initial_conditions: {}, method: 'auto' }))
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Không thể kết nối tới Backend.')
-    } finally {
-      setLoading(false)
-    }
-  }
+      setRes(await solve({ recurrence, initial_conditions: { "0": a0, "1": a1 },
+        variable: "n", index_start: 0, method: "AUTO" }));
+    } catch (e) { setErr(e instanceof ApiError ? e.body.message : String(e)); }
+  };
 
   return (
-    <main className="page">
-      <header>
-        <p className="eyebrow">DISCRETE MATHEMATICS · PROJECT 11</p>
-        <h1>RecurSolver</h1>
-        <p className="subtitle">Công cụ giải công thức truy hồi và diễn giải lời giải từng bước.</p>
-      </header>
-
-      <section className="panel">
-        <label htmlFor="recurrence">Công thức truy hồi</label>
-        <textarea id="recurrence" value={expression} onChange={(e) => setExpression(e.target.value)} />
-        <button onClick={handleSolve} disabled={loading || !expression.trim()}>
-          {loading ? 'Đang xử lý…' : 'Giải truy hồi'}
-        </button>
-        <p className="hint">Ví dụ: a(n) = 2*a(n-1) + 1. Cú pháp đầu vào sẽ được hoàn thiện cùng Parser.</p>
-      </section>
-
-      {error && <p className="error">{error}</p>}
-      {result && (
-        <section className="panel result">
-          <h2>Kết quả</h2>
-          <p>Trạng thái: {result.status}</p>
-          {result.closed_form_latex && <BlockMath math={result.closed_form_latex} />}
-          {result.notes?.map((note, index) => <p key={index}>{note}</p>)}
-          {result.steps?.map((step, index) => (
-            <article className="step" key={index}>
-              <h3>{index + 1}. {step.title}</h3>
-              <p>{step.explanation}</p>
-              {step.latex && <BlockMath math={step.latex} />}
-            </article>
-          ))}
-        </section>
-      )}
+    <main style={{ maxWidth: 720, margin: "2rem auto", fontFamily: "sans-serif" }}>
+      <h1>RecurSolver</h1>
+      <input style={{ width: "100%" }} value={recurrence} onChange={e => setRec(e.target.value)} />
+      <p>a(0) = <input value={a0} onChange={e => setA0(e.target.value)} size={4} />{" "}
+         a(1) = <input value={a1} onChange={e => setA1(e.target.value)} size={4} /></p>
+      <button onClick={run}>Giải</button>
+      {err && <p role="alert" style={{ color: "crimson" }}>{err}</p>}
+      {res && <section><h2>{res.formula}</h2>
+        <ol>{res.steps.map(s => <li key={s.index}><b>{s.title}</b>: <code>{s.latex}</code></li>)}</ol>
+      </section>}
     </main>
-  )
+  );
 }
