@@ -1,0 +1,997 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "RecurSolver API",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/recurrence/solve": {
+   "post": {
+    "tags": [
+     "recurrence"
+    ],
+    "summary": "Solve",
+    "operationId": "solve_api_recurrence_solve_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecurrenceProblem"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SolutionResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/recurrence/parse": {
+   "post": {
+    "tags": [
+     "recurrence"
+    ],
+    "summary": "Parse",
+    "operationId": "parse_api_recurrence_parse_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecurrenceProblem"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ParseResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/recurrence/classify": {
+   "post": {
+    "tags": [
+     "recurrence"
+    ],
+    "summary": "Classify",
+    "operationId": "classify_api_recurrence_classify_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecurrenceProblem"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ClassifyResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/recurrence/generating-function": {
+   "post": {
+    "tags": [
+     "recurrence"
+    ],
+    "summary": "Generating Function",
+    "operationId": "generating_function_api_recurrence_generating_function_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecurrenceProblem"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SolutionResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/recurrence/akra-bazzi": {
+   "post": {
+    "tags": [
+     "recurrence"
+    ],
+    "summary": "Akra Bazzi",
+    "operationId": "akra_bazzi_api_recurrence_akra_bazzi_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecurrenceProblem"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SolutionResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sequence/infer": {
+   "post": {
+    "tags": [
+     "sequence"
+    ],
+    "summary": "Infer",
+    "operationId": "infer_api_sequence_infer_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SequenceInferRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SequenceInferResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sequence/compute": {
+   "post": {
+    "tags": [
+     "sequence"
+    ],
+    "summary": "Compute",
+    "operationId": "compute_api_sequence_compute_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ComputeRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ComputeResult"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad Request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/verification/lean": {
+   "post": {
+    "tags": [
+     "verification"
+    ],
+    "summary": "Lean",
+    "description": "MOCK: chua goi Lean that (M7 cua Nguoi 2). Luon tra 'unavailable'.",
+    "operationId": "lean_api_verification_lean_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecurrenceProblem"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VerificationResult"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Unprocessable Entity",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErrorResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "tags": [
+     "system"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "string"
+         },
+         "type": "object",
+         "title": "Response Health Api Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "ClassifyResult": {
+    "properties": {
+     "recurrence_type": {
+      "$ref": "#/components/schemas/RecurrenceType"
+     },
+     "suggested_method": {
+      "$ref": "#/components/schemas/SolveMethod"
+     },
+     "reason": {
+      "type": "string",
+      "title": "Reason",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "recurrence_type",
+     "suggested_method"
+    ],
+    "title": "ClassifyResult"
+   },
+   "ComputeMethod": {
+    "type": "string",
+    "enum": [
+     "AUTO",
+     "ITERATIVE",
+     "MATRIX_POWER",
+     "FIDUCCIA"
+    ],
+    "title": "ComputeMethod"
+   },
+   "ComputeRequest": {
+    "properties": {
+     "coefficients": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Coefficients"
+     },
+     "initial_values": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Initial Values"
+     },
+     "n": {
+      "type": "string",
+      "title": "N",
+      "examples": [
+       "1000000000000000000"
+      ]
+     },
+     "modulus": {
+      "type": "string",
+      "title": "Modulus",
+      "examples": [
+       "1000000007"
+      ]
+     },
+     "method": {
+      "$ref": "#/components/schemas/ComputeMethod",
+      "default": "AUTO"
+     }
+    },
+    "type": "object",
+    "required": [
+     "coefficients",
+     "initial_values",
+     "n",
+     "modulus"
+    ],
+    "title": "ComputeRequest",
+    "description": "a_n mod q cho truy hoi tuyen tinh he so nguyen cap k <= 100."
+   },
+   "ComputeResult": {
+    "properties": {
+     "value": {
+      "type": "string",
+      "title": "Value"
+     },
+     "n": {
+      "type": "string",
+      "title": "N"
+     },
+     "modulus": {
+      "type": "string",
+      "title": "Modulus"
+     },
+     "method": {
+      "$ref": "#/components/schemas/ComputeMethod"
+     },
+     "elapsed_ms": {
+      "anyOf": [
+       {
+        "type": "number",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Elapsed Ms"
+     }
+    },
+    "type": "object",
+    "required": [
+     "value",
+     "n",
+     "modulus",
+     "method"
+    ],
+    "title": "ComputeResult"
+   },
+   "ErrorCode": {
+    "type": "string",
+    "enum": [
+     "SYNTAX_ERROR",
+     "MISSING_INITIAL_CONDITIONS",
+     "INVALID_INPUT",
+     "UNSUPPORTED_RECURRENCE",
+     "MASTER_NOT_APPLICABLE",
+     "COMPUTATION_LIMIT",
+     "LEAN_ERROR",
+     "INTERNAL_ERROR"
+    ],
+    "title": "ErrorCode"
+   },
+   "ErrorResponse": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status",
+      "default": "error"
+     },
+     "code": {
+      "$ref": "#/components/schemas/ErrorCode"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "position": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Position",
+      "description": "vi tri ky tu loi cu phap"
+     },
+     "details": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Details"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "message"
+    ],
+    "title": "ErrorResponse"
+   },
+   "LeanCheck": {
+    "properties": {
+     "status": {
+      "$ref": "#/components/schemas/VerificationStatus",
+      "default": "not_verified"
+     },
+     "has_sorry": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Has Sorry"
+     },
+     "lean_file": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lean File"
+     },
+     "log": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Log"
+     }
+    },
+    "type": "object",
+    "title": "LeanCheck"
+   },
+   "NumericCheck": {
+    "properties": {
+     "status": {
+      "$ref": "#/components/schemas/VerificationStatus",
+      "default": "not_verified"
+     },
+     "terms_checked": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Terms Checked",
+      "default": 0
+     },
+     "first_mismatch_index": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "First Mismatch Index"
+     }
+    },
+    "type": "object",
+    "title": "NumericCheck"
+   },
+   "ParseResult": {
+    "properties": {
+     "order": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Order"
+     },
+     "coefficients": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Coefficients"
+     },
+     "forcing_term": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Forcing Term"
+     },
+     "initial_conditions": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Initial Conditions"
+     },
+     "normalized": {
+      "type": "string",
+      "title": "Normalized"
+     }
+    },
+    "type": "object",
+    "required": [
+     "order",
+     "coefficients",
+     "normalized"
+    ],
+    "title": "ParseResult"
+   },
+   "RecurrenceProblem": {
+    "properties": {
+     "recurrence": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Recurrence",
+      "examples": [
+       "a(n) = 5*a(n-1) - 6*a(n-2)"
+      ]
+     },
+     "initial_conditions": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Initial Conditions",
+      "examples": [
+       {
+        "0": "1",
+        "1": "4"
+       }
+      ]
+     },
+     "variable": {
+      "type": "string",
+      "pattern": "^[a-z]$",
+      "title": "Variable",
+      "default": "n"
+     },
+     "index_start": {
+      "type": "integer",
+      "maximum": 1000.0,
+      "minimum": 0.0,
+      "title": "Index Start",
+      "default": 0
+     },
+     "method": {
+      "$ref": "#/components/schemas/SolveMethod",
+      "default": "AUTO"
+     }
+    },
+    "type": "object",
+    "required": [
+     "recurrence"
+    ],
+    "title": "RecurrenceProblem",
+    "description": "Dau vao chung cho parse / classify / solve."
+   },
+   "RecurrenceType": {
+    "type": "string",
+    "enum": [
+     "LINEAR_HOMOGENEOUS",
+     "LINEAR_NON_HOMOGENEOUS",
+     "DIVIDE_AND_CONQUER",
+     "AKRA_BAZZI",
+     "UNSUPPORTED"
+    ],
+    "title": "RecurrenceType"
+   },
+   "SequenceInferRequest": {
+    "properties": {
+     "terms": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "maxItems": 5000,
+      "minItems": 2,
+      "title": "Terms",
+      "examples": [
+       [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13",
+        "21"
+       ]
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "terms"
+    ],
+    "title": "SequenceInferRequest"
+   },
+   "SequenceInferResult": {
+    "properties": {
+     "order": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Order"
+     },
+     "coefficients": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Coefficients"
+     },
+     "recurrence": {
+      "type": "string",
+      "title": "Recurrence"
+     },
+     "initial_conditions": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Initial Conditions"
+     },
+     "terms_given": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Terms Given"
+     },
+     "uniquely_determined": {
+      "type": "boolean",
+      "title": "Uniquely Determined"
+     },
+     "terms_held_out_checked": {
+      "type": "integer",
+      "minimum": 0.0,
+      "title": "Terms Held Out Checked",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "order",
+     "coefficients",
+     "recurrence",
+     "terms_given",
+     "uniquely_determined"
+    ],
+    "title": "SequenceInferResult"
+   },
+   "SolutionResult": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "pattern": "^(success|error)$",
+      "title": "Status",
+      "default": "success"
+     },
+     "recurrence_type": {
+      "$ref": "#/components/schemas/RecurrenceType"
+     },
+     "method": {
+      "$ref": "#/components/schemas/SolveMethod"
+     },
+     "formula": {
+      "type": "string",
+      "title": "Formula"
+     },
+     "formula_latex": {
+      "type": "string",
+      "title": "Formula Latex",
+      "default": ""
+     },
+     "steps": {
+      "items": {
+       "$ref": "#/components/schemas/SolutionStep"
+      },
+      "type": "array",
+      "title": "Steps"
+     },
+     "verification": {
+      "$ref": "#/components/schemas/VerificationResult"
+     }
+    },
+    "type": "object",
+    "required": [
+     "recurrence_type",
+     "method",
+     "formula"
+    ],
+    "title": "SolutionResult"
+   },
+   "SolutionStep": {
+    "properties": {
+     "index": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Index"
+     },
+     "kind": {
+      "$ref": "#/components/schemas/StepKind"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "latex": {
+      "type": "string",
+      "title": "Latex",
+      "default": ""
+     },
+     "explanation": {
+      "type": "string",
+      "title": "Explanation",
+      "default": ""
+     },
+     "meta": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Meta"
+     }
+    },
+    "type": "object",
+    "required": [
+     "index",
+     "kind",
+     "title"
+    ],
+    "title": "SolutionStep",
+    "description": "Mot buoc giai - Nguoi 2 (solver) sinh du lieu tho, M8 dinh dang lai."
+   },
+   "SolveMethod": {
+    "type": "string",
+    "enum": [
+     "AUTO",
+     "CHARACTERISTIC_EQUATION",
+     "UNDETERMINED_COEFFICIENTS",
+     "GENERATING_FUNCTION",
+     "MASTER_THEOREM",
+     "AKRA_BAZZI"
+    ],
+    "title": "SolveMethod"
+   },
+   "StepKind": {
+    "type": "string",
+    "enum": [
+     "SETUP",
+     "TRANSFORM",
+     "ROOTS",
+     "SOLVE_SYSTEM",
+     "RESULT",
+     "CHECK"
+    ],
+    "title": "StepKind"
+   },
+   "VerificationResult": {
+    "properties": {
+     "numeric": {
+      "$ref": "#/components/schemas/NumericCheck"
+     },
+     "lean": {
+      "$ref": "#/components/schemas/LeanCheck"
+     }
+    },
+    "type": "object",
+    "title": "VerificationResult"
+   },
+   "VerificationStatus": {
+    "type": "string",
+    "enum": [
+     "not_verified",
+     "passed",
+     "failed",
+     "unavailable"
+    ],
+    "title": "VerificationStatus"
+   }
+  }
+ }
+}

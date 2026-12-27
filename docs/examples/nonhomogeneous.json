@@ -1,0 +1,101 @@
+{
+  "request": {
+    "recurrence": "a(n)=2*a(n-1)+1",
+    "initial_conditions": {
+      "0": "0"
+    }
+  },
+  "output": {
+    "method": "LINEAR_NON_HOMOGENEOUS",
+    "steps": [
+      {
+        "kind": "classification",
+        "data": {
+          "order": 1
+        }
+      },
+      {
+        "kind": "characteristic_equation",
+        "data": {
+          "coefficients": [
+            "2"
+          ]
+        }
+      },
+      {
+        "kind": "roots",
+        "data": {
+          "roots": [
+            {
+              "value": "2",
+              "multiplicity": 1
+            }
+          ]
+        }
+      },
+      {
+        "kind": "homogeneous_solution",
+        "data": {
+          "terms": [
+            {
+              "root": "2",
+              "constants": [
+                "A"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "particular_solution",
+        "data": {
+          "expression": [
+            {
+              "coefficient": "-1",
+              "power": 0,
+              "base": "1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "initial_system",
+        "data": {
+          "equations": [
+            {
+              "coefficients": {
+                "A": "1"
+              },
+              "rhs": "1"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "constants",
+        "data": {
+          "values": {
+            "A": "1"
+          }
+        }
+      },
+      {
+        "kind": "final_formula",
+        "data": {
+          "expression": [
+            {
+              "coefficient": "1",
+              "power": 0,
+              "base": "2"
+            },
+            {
+              "coefficient": "-1",
+              "power": 0,
+              "base": "1"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

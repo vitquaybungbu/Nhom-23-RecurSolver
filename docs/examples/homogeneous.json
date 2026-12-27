@@ -1,0 +1,110 @@
+{
+  "request": {
+    "recurrence": "a(n)=5*a(n-1)-6*a(n-2)",
+    "initial_conditions": {
+      "0": "1",
+      "1": "4"
+    }
+  },
+  "output": {
+    "method": "LINEAR_HOMOGENEOUS",
+    "steps": [
+      {
+        "kind": "classification",
+        "data": {
+          "order": 2
+        }
+      },
+      {
+        "kind": "characteristic_equation",
+        "data": {
+          "coefficients": [
+            "5",
+            "-6"
+          ]
+        }
+      },
+      {
+        "kind": "roots",
+        "data": {
+          "roots": [
+            {
+              "value": "2",
+              "multiplicity": 1
+            },
+            {
+              "value": "3",
+              "multiplicity": 1
+            }
+          ]
+        }
+      },
+      {
+        "kind": "homogeneous_solution",
+        "data": {
+          "terms": [
+            {
+              "root": "2",
+              "constants": [
+                "A"
+              ]
+            },
+            {
+              "root": "3",
+              "constants": [
+                "B"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "initial_system",
+        "data": {
+          "equations": [
+            {
+              "coefficients": {
+                "A": "1",
+                "B": "1"
+              },
+              "rhs": "1"
+            },
+            {
+              "coefficients": {
+                "A": "2",
+                "B": "3"
+              },
+              "rhs": "4"
+            }
+          ]
+        }
+      },
+      {
+        "kind": "constants",
+        "data": {
+          "values": {
+            "A": "-1",
+            "B": "2"
+          }
+        }
+      },
+      {
+        "kind": "final_formula",
+        "data": {
+          "expression": [
+            {
+              "coefficient": "2",
+              "power": 0,
+              "base": "3"
+            },
+            {
+              "coefficient": "-1",
+              "power": 0,
+              "base": "2"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
