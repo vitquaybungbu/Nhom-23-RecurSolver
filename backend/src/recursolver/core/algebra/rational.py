@@ -41,6 +41,9 @@ class Rational:
     def __setattr__(self, k, v):  # bat bien: doi tuong bat bien
         raise AttributeError("Rational la bat bien")
 
+    def __reduce__(self):  # cho phep copy/deepcopy/pickle
+        return (type(self), (self.num, self.den))
+
     # ---------- khoi tao tu chuoi ----------
     @classmethod
     def from_str(cls, s: str) -> "Rational":
