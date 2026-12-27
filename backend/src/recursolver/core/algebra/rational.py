@@ -41,7 +41,8 @@ class Rational:
     def __setattr__(self, k, v):  # bat bien: doi tuong bat bien
         raise AttributeError("Rational la bat bien")
 
-    def __reduce__(self):  # cho phep copy/deepcopy/pickle
+    def __reduce__(self) -> tuple[type, tuple[int, int]]:
+        # copy/deepcopy/pickle dung lai qua __init__, khong goi __setattr__
         return (type(self), (self.num, self.den))
 
     # ---------- khoi tao tu chuoi ----------
