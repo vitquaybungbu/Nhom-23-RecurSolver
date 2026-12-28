@@ -33,7 +33,7 @@ def find_lean() -> Optional[str]:
 
 
 def run_lean(source: str, command: Optional[Sequence[str]] = None,
-             timeout: float = TIMEOUT_SECONDS) -> Optional[dict]:
+             timeout: float = TIMEOUT_SECONDS, *, cwd: Path | None = None) -> Optional[dict]:
     """Biên dịch một tệp Lean. None nếu không chạy được hoặc quá giờ."""
     if command is None:
         lean = find_lean()
@@ -45,7 +45,7 @@ def run_lean(source: str, command: Optional[Sequence[str]] = None,
         path.write_text(source, encoding="utf-8")
         try:
             done = subprocess.run([*command, str(path)], capture_output=True,
-                                  encoding="utf-8", errors="replace", timeout=timeout)
+                                  encoding="utf-8", errors="replace", timeout=timeout, cwd=cwd)
         except (OSError, subprocess.TimeoutExpired):
             return None
     log = done.stdout + done.stderr
