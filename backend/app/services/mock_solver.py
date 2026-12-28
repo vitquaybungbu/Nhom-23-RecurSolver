@@ -15,7 +15,7 @@ def _term(coefficient: str, base: str) -> dict[str, Any]:
     return {"coefficient": coefficient, "power": 0, "base": base}
 
 
-_HOMOGENEOUS = {"method": "LINEAR_HOMOGENEOUS", "steps": [
+_HOMOGENEOUS: dict[str, Any] = {"method": "LINEAR_HOMOGENEOUS", "steps": [
     _step("classification", order=2),
     _step("characteristic_equation", coefficients=["5", "-6"]),
     _step("roots", roots=[{"value": "2", "multiplicity": 1}, {"value": "3", "multiplicity": 1}]),
@@ -26,7 +26,7 @@ _HOMOGENEOUS = {"method": "LINEAR_HOMOGENEOUS", "steps": [
     _step("final_formula", expression=[_term("2", "3"), _term("-1", "2")]),
 ]}
 
-_NONHOMOGENEOUS = {"method": "LINEAR_NON_HOMOGENEOUS", "steps": [
+_NONHOMOGENEOUS: dict[str, Any] = {"method": "LINEAR_NON_HOMOGENEOUS", "steps": [
     _step("classification", order=1),
     _step("characteristic_equation", coefficients=["2"]),
     _step("roots", roots=[{"value": "2", "multiplicity": 1}]),

@@ -2,19 +2,25 @@
 
 Moi loi tra theo ErrorResponse; loi kiem tra du lieu vao xu ly o app/api/errors.py.
 """
+
+from typing import Any
+
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from app.schemas import (
-    ComputeRequest, ComputeResult, ErrorResponse,
-    SequenceInferRequest, SequenceInferResult,
+    ComputeRequest,
+    ComputeResult,
+    ErrorResponse,
+    SequenceInferRequest,
+    SequenceInferResult,
 )
 from app.services import sequence_service
 from app.services.sequence_service import SequenceError
 
 router = APIRouter(prefix="/api/sequence", tags=["sequence"])
 
-_ERRORS = {422: {"model": ErrorResponse}}
+_ERRORS: dict[int | str, dict[str, Any]] = {422: {"model": ErrorResponse}}
 
 
 def _error(error: SequenceError) -> JSONResponse:
@@ -23,7 +29,7 @@ def _error(error: SequenceError) -> JSONResponse:
 
 
 @router.post("/infer", response_model=SequenceInferResult, responses=_ERRORS)
-def infer(request: SequenceInferRequest):
+def infer(request: SequenceInferRequest) -> SequenceInferResult | JSONResponse:
     try:
         return sequence_service.infer(request)
     except SequenceError as error:
@@ -31,7 +37,7 @@ def infer(request: SequenceInferRequest):
 
 
 @router.post("/compute", response_model=ComputeResult, responses=_ERRORS)
-def compute(request: ComputeRequest):
+def compute(request: ComputeRequest) -> ComputeResult | JSONResponse:
     try:
         return sequence_service.compute(request)
     except SequenceError as error:

@@ -1,7 +1,7 @@
 import pytest
+from test_explanation import build, mock_payload
 
 from app.core.explanation import ExplanationError, SolutionStep, render_solution, render_step
-from test_explanation import build, mock_payload
 
 
 def render(kind, data):

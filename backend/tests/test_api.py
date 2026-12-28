@@ -16,10 +16,10 @@ def test_health():
     assert client.get("/api/health").json() == {"status": "ok"}
 
 
-def test_solve_mock_homogeneous():
+def test_solve_real_homogeneous():
     response = solve()
     body = response.json()
-    assert response.headers["X-Mock"] == "true"
+    assert response.headers["X-Mock"] == "false"
     assert body["status"] == "success"
     assert body["formula"] == "a(n) = 2*3^n - 2^n"
     assert len(body["steps"]) == 7
@@ -27,7 +27,7 @@ def test_solve_mock_homogeneous():
     assert body["verification"]["lean"]["status"] == "not_verified"
 
 
-def test_solve_mock_nonhomogeneous():
+def test_solve_real_nonhomogeneous():
     response = solve(recurrence="a(n)=2*a(n-1)+1", initial_conditions={"0": "0"})
     assert response.status_code == 200
     assert len(response.json()["steps"]) == 8
@@ -38,7 +38,12 @@ def test_solve_mock_nonhomogeneous():
     {"recurrence": "a(n)=a(n-1)+a(n-2)"},
 ])
 def test_mock_never_answers_other_problems(changes):
-    response = solve(**changes)
+    from app.services.mock_solver import MockSolver
+    app.dependency_overrides[get_solver] = MockSolver
+    try:
+        response = solve(**changes)
+    finally:
+        app.dependency_overrides.clear()
     assert response.status_code == 422
     assert response.json()["code"] == "UNSUPPORTED_RECURRENCE"
 

@@ -1,7 +1,7 @@
 import pytest
+from test_explanation import build, mock_payload
 
 from app.core.explanation import ExplanationError, Level, list_conditions, present_verification
-from test_explanation import build, mock_payload
 
 
 def test_conditions_of_mock_solution():

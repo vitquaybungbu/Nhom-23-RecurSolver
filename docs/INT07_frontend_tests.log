@@ -1,0 +1,48 @@
+
+> recursolver-frontend@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:5950) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shifted window and exact rationals
+ok 1 - shifted window and exact rationals
+  ---
+  duration_ms: 1.42658
+  type: 'test'
+  ...
+# Subtest: empty initial window for theorem and invalid fields
+ok 2 - empty initial window for theorem and invalid fields
+  ---
+  duration_ms: 0.489808
+  type: 'test'
+  ...
+# Subtest: generation metadata, scope and exceptions
+ok 3 - generation metadata, scope and exceptions
+  ---
+  duration_ms: 0.335615
+  type: 'test'
+  ...
+# Subtest: transfer exact integers and preserve zero lag
+ok 4 - transfer exact integers and preserve zero lag
+  ---
+  duration_ms: 0.39805
+  type: 'test'
+  ...
+# Subtest: modulo rejects fraction but solver accepts it; zero sequence goes to M6 only
+ok 5 - modulo rejects fraction but solver accepts it; zero sequence goes to M6 only
+  ---
+  duration_ms: 0.229385
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 114.269823
+Helper tsc exit: 0
+Transpile syntax diagnostics: 11 source files, 0 errors (not full typecheck/build)

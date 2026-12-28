@@ -1,0 +1,66 @@
+
+> recursolver-frontend@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:2110) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: download format and exact request are sent to export API
+ok 1 - download format and exact request are sent to export API
+  ---
+  duration_ms: 29.281557
+  type: 'test'
+  ...
+# Subtest: failed PDF request cannot be treated as a download
+ok 2 - failed PDF request cannot be treated as a download
+  ---
+  duration_ms: 1.052571
+  type: 'test'
+  ...
+# (node:2111) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: shifted window and exact rationals
+ok 3 - shifted window and exact rationals
+  ---
+  duration_ms: 1.735017
+  type: 'test'
+  ...
+# Subtest: empty initial window for theorem and invalid fields
+ok 4 - empty initial window for theorem and invalid fields
+  ---
+  duration_ms: 0.43257
+  type: 'test'
+  ...
+# Subtest: generation metadata, scope and exceptions
+ok 5 - generation metadata, scope and exceptions
+  ---
+  duration_ms: 0.489205
+  type: 'test'
+  ...
+# Subtest: transfer exact integers and preserve zero lag
+ok 6 - transfer exact integers and preserve zero lag
+  ---
+  duration_ms: 0.566291
+  type: 'test'
+  ...
+# Subtest: modulo rejects fraction but solver accepts it; zero sequence goes to M6 only
+ok 7 - modulo rejects fraction but solver accepts it; zero sequence goes to M6 only
+  ---
+  duration_ms: 0.298018
+  type: 'test'
+  ...
+# Subtest: failed holdout blocks transfer to both tools
+ok 8 - failed holdout blocks transfer to both tools
+  ---
+  duration_ms: 0.156245
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 161.309686

@@ -1,0 +1,9 @@
+delta_subtract: killed
+skip_nonzero: killed
+reverse_update: killed
+strict_order_update: killed
+order_off_by_one: killed
+reset_shift_zero: killed
+forget_previous_delta: killed
+wrong_output_sign: killed
+Killed 8/8; report: docs/validation/ACCEPTANCE/m5_mutation.json

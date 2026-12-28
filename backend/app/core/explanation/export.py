@@ -25,7 +25,7 @@ def build_report(
     method: Method | str,
     steps: Iterable[Mapping[str, Any]],
     index_start: int = 0,
-    verification: dict | None = None,
+    verification: dict[str, Any] | None = None,
 ) -> Report:
     """Cửa vào duy nhất của M8 cho M9. Mọi dữ liệu sai đều ném ExplanationError."""
     solution = build_solution(method, StepCollector.from_payload(steps).steps)

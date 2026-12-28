@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import re
 from enum import Enum
-from typing import Dict, List, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -66,7 +65,7 @@ class RecurrenceProblem(BaseModel):
     """Dau vao chung cho parse / classify / solve."""
     recurrence: str = Field(min_length=1, max_length=500,
                             examples=["a(n) = 5*a(n-1) - 6*a(n-2)"])
-    initial_conditions: Dict[str, str] = Field(
+    initial_conditions: dict[str, str] = Field(
         default_factory=dict, examples=[{"0": "1", "1": "4"}])
     variable: str = Field(default="n", pattern=r"^[a-z]$")
     index_start: int = Field(default=0, ge=0, le=1000)
@@ -74,7 +73,7 @@ class RecurrenceProblem(BaseModel):
 
     @field_validator("initial_conditions")
     @classmethod
-    def _check_ic(cls, v: Dict[str, str]) -> Dict[str, str]:
+    def _check_ic(cls, v: dict[str, str]) -> dict[str, str]:
         for k, val in v.items():
             if not _INT.match(k) or int(k) < 0:
                 raise ValueError(f"chi so dieu kien dau khong hop le: {k!r}")
@@ -90,20 +89,20 @@ class SolutionStep(BaseModel):
     title: str
     latex: str = ""
     explanation: str = ""          # tieng Viet; M8 dien vao
-    meta: Dict[str, str] = Field(default_factory=dict)
+    meta: dict[str, str] = Field(default_factory=dict)
 
 
 class NumericCheck(BaseModel):
     status: VerificationStatus = VerificationStatus.NOT_VERIFIED
     terms_checked: int = Field(default=0, ge=0)
-    first_mismatch_index: Optional[int] = None
+    first_mismatch_index: int | None = None
 
 
 class LeanCheck(BaseModel):
     status: VerificationStatus = VerificationStatus.NOT_VERIFIED
-    has_sorry: Optional[bool] = None
-    lean_file: Optional[str] = None
-    log: Optional[str] = None
+    has_sorry: bool | None = None
+    lean_file: str | None = None
+    log: str | None = None
 
 
 class VerificationResult(BaseModel):
@@ -123,7 +122,7 @@ class SolutionResult(BaseModel):
     method: SolveMethod
     formula: str                    # ASCII, vd "a(n) = 2*3^n - 2^n"
     formula_latex: str = ""
-    steps: List[SolutionStep] = Field(default_factory=list)
+    steps: list[SolutionStep] = Field(default_factory=list)
     verification: VerificationResult = Field(default_factory=VerificationResult)
 
 
@@ -131,6 +130,6 @@ class ErrorResponse(BaseModel):
     status: str = "error"
     code: ErrorCode
     message: str
-    position: Optional[int] = Field(default=None, ge=0,
+    position: int | None = Field(default=None, ge=0,
                                     description="vi tri ky tu loi cu phap")
-    details: Dict[str, str] = Field(default_factory=dict)
+    details: dict[str, str] = Field(default_factory=dict)

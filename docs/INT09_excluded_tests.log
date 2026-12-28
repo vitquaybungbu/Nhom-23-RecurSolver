@@ -1,0 +1,12 @@
+--ignore=tests/test_akra_bazzi.py
+--ignore=tests/test_akra_exponent.py
+--ignore=tests/test_classifier.py
+--ignore=tests/test_fast_compute_basic.py
+--ignore=tests/test_fiduccia.py
+--ignore=tests/test_master.py
+--ignore=tests/test_parser.py
+--ignore=tests/test_polymod.py
+--ignore=tests/test_quadratic.py
+--ignore=tests/test_rational.py
+--ignore=tests/test_tokenizer.py
+--ignore=tests/test_validator.py

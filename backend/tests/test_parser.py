@@ -1,7 +1,8 @@
 from fractions import Fraction
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.algebra.rational import Rational as R
 from app.core.parser.ast import BinOp, Call, Equation, Neg, Num, Var

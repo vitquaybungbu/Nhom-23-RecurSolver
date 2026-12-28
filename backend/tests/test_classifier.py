@@ -1,12 +1,14 @@
 from fractions import Fraction
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.algebra.polynomial import Polynomial as P
 from app.core.algebra.rational import Rational as R
 from app.core.algebra.square_free import square_free
-from app.core.classifier.classifier import RecurrenceType as T, classify_source as cs
+from app.core.classifier.classifier import RecurrenceType as T
+from app.core.classifier.classifier import classify_source as cs
 from app.core.parser.errors import ParseError
 
 

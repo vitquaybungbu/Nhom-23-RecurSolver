@@ -1,0 +1,17 @@
+[pytest_coverage] /opt/pyvenv/bin/python -m pytest -q --cov=app --cov-branch --cov-report=json:/tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/coverage.json --cov-report=term-missing
+  failed (2) - /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/pytest_coverage.log
+[core_branch_coverage] pending: Full pytest and coverage report required
+[ruff] /opt/pyvenv/bin/python -m ruff check app tests
+  failed (1) - /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/ruff.log
+[mypy] /opt/pyvenv/bin/python -m mypy app
+  failed (1) - /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/mypy.log
+[http_smoke] /opt/pyvenv/bin/python /tmp/int10_work/RecurSolver/scripts/smoke_http.py
+  passed (0) - /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/http_smoke.log
+[frontend_tests] /opt/nvm/versions/node/v22.16.0/bin/npm test
+  passed (0) - /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/frontend_tests.log
+[frontend_build] /opt/nvm/versions/node/v22.16.0/bin/npm run build
+  failed (2) - /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/frontend_build.log
+[frontend_lockfile] pending: Generate and commit package-lock.json with npm install
+
+Results: /tmp/int10_work/RecurSolver/.int10_validation/20261228T212057897928Z/summary.json
+Local integration gates incomplete; inspect logs.

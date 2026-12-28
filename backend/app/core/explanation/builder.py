@@ -9,6 +9,7 @@ _COMMON = frozenset({
     StepKind.FINAL_FORMULA,
 })
 REQUIRED_STEPS = {
+    Method.GENERATING_FUNCTION: frozenset({StepKind.CLASSIFICATION, StepKind.GENERATING_SETUP, StepKind.GENERATING_FRACTION, StepKind.GENERATING_RESULT}),
     Method.LINEAR_HOMOGENEOUS: _COMMON,
     Method.LINEAR_NONHOMOGENEOUS: _COMMON | {StepKind.PARTICULAR_SOLUTION},
 }
@@ -38,15 +39,19 @@ def build_solution(method: Method | str, steps: Iterable[RawStep]) -> Solution:
             raise ExplanationError("DUPLICATE_STEP", f"Bước lặp lại: {step.kind.value}")
         by_kind[step.kind] = step
 
+    if method not in REQUIRED_STEPS:
+        raise ExplanationError("UNSUPPORTED_METHOD", f"Cần adapter bước tiệm cận: {method.value}")
     required = REQUIRED_STEPS[method]
     missing = sorted(kind.value for kind in required - by_kind.keys())
     if missing:
         raise ExplanationError("MISSING_STEP", f"Thiếu bước: {missing}")
-    extra = sorted(kind.value for kind in by_kind.keys() - required)
+    optional = {StepKind.PARTIAL_FRACTIONS} if method is Method.GENERATING_FUNCTION else set()
+    extra = sorted(kind.value for kind in by_kind.keys() - required - optional)
     if extra:
         raise ExplanationError("UNEXPECTED_STEP", f"Bước thừa với {method.value}: {extra}")
 
-    _check_multiplicities(by_kind)
+    if method is not Method.GENERATING_FUNCTION:
+        _check_multiplicities(by_kind)
 
     ordered = sorted(by_kind.values(), key=lambda step: _ORDER[step.kind])
     return Solution(
