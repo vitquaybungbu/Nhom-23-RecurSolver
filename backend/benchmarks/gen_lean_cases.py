@@ -7,12 +7,21 @@ Mỗi ca được đối chiếu 100 số hạng với M6 trước khi ghi ra (y
 from __future__ import annotations
 
 import random
+from dataclasses import replace
 import sys
 from fractions import Fraction
 from pathlib import Path
 
 from app.core.fast_compute import first_terms
-from app.core.verification import closed_form, generate_lean, run_lean
+from app.core.verification import generate_lean, run_lean
+from app.core.verification.lean_generator import ClosedForm
+from app.core.verification.request_proof import proof_problem
+from app.core.algebra.rational import Rational
+from app.core.classifier.classifier import classify
+from app.core.parser.validator import process
+from app.schemas.recurrence import RecurrenceRequest
+from app.services.dispatch_solver import DispatchSolver
+from app.services.solver import SolverOutput
 
 SEED = 2026
 PER_ORDER = {1: 10, 2: 45, 3: 35, 4: 20, 5: 7, 6: 3}   # tổng 120
@@ -46,8 +55,28 @@ def cases(seed: int = SEED):
     return result
 
 
-def check_numeric(coeffs, init, count: int = 100) -> bool:
-    form = closed_form(coeffs, init)
+def solve_case(coeffs, init):
+    """Lay dung cong thuc M4 tu request, khong giai lai bang closed_form cua M7."""
+    rhs = ''.join(f'{c:+d}*a(n-{i})' for i, c in enumerate(coeffs, 1) if c)
+    recurrence = 'a(n)=' + rhs.lstrip('+')
+    req = RecurrenceRequest(recurrence=recurrence,
+                            initial_conditions={str(i): str(v) for i, v in enumerate(init)})
+    result = SolverOutput.model_validate(DispatchSolver().solve(req))
+    c = classify(replace(process(recurrence), initial_conditions={
+        i: Rational(v) for i, v in enumerate(init)}))
+    problem = proof_problem(c, result.method, result.steps)
+    if problem.coefficients != tuple(map(Fraction, coeffs)) or problem.initial != tuple(map(Fraction, init)):
+        raise AssertionError('Request changed during normalization')
+    if problem.forcing or problem.start or any(t.base.denominator != 1 or t.power for t in problem.candidate):
+        raise AssertionError('Benchmark requires distinct integer roots and zero start')
+    terms = sorted(problem.candidate, key=lambda t: t.base)
+    return ClosedForm(tuple(int(t.base) for t in terms),
+                      tuple(t.coefficient for t in terms), tuple(t.power for t in terms))
+
+
+def check_numeric(coeffs, init, count: int = 100, *, form=None) -> bool:
+    if form is None:
+        form = solve_case(coeffs, init)
     return all(sum(q * Fraction(r) ** n for r, q in zip(form.roots, form.constants)) == term
                for n, term in enumerate(first_terms(coeffs, init, count)))
 
@@ -55,9 +84,10 @@ def check_numeric(coeffs, init, count: int = 100) -> bool:
 def build() -> str:
     parts = [HEADER]
     for i, (coeffs, init) in enumerate(cases(), 1):
-        if not check_numeric(coeffs, init):
+        form = solve_case(coeffs, init)
+        if not check_numeric(coeffs, init, form=form):
             raise AssertionError(f"Ca {i}: công thức không khớp M6")
-        parts.append(generate_lean(coeffs, init, namespace=f"Case{i:03d}").split("\n", 1)[1])
+        parts.append(generate_lean(coeffs, init, form=form, namespace=f"Case{i:03d}").split("\n", 1)[1])
     return "\n".join(parts)
 
 
@@ -68,6 +98,8 @@ def main() -> None:
     if "--check" in sys.argv:
         result = run_lean(text, timeout=600)
         print("Chưa chạy được Lean." if result is None else result)
+        if result is None or not result['compiled'] or result['has_sorry']:
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

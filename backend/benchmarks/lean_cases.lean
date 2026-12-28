@@ -1411,14 +1411,11 @@ theorem sat_a : Sat a := by
   intro n
   simp only [a]
 
-theorem sat_0 : Sat (fun n => 0 * ((-3) : Int)^n) :=
-  sat_geo 0 (-3) (by decide)
-
-theorem sat_1 : Sat (fun n => (-2) * (3 : Int)^n) :=
+theorem sat_0 : Sat (fun n => (-2) * (3 : Int)^n) :=
   sat_geo (-2) 3 (by decide)
 
-theorem closed_form (n : Nat) : 1 * a n = 0 * ((-3) : Int)^n + (-2) * (3 : Int)^n := by
-  have h := uniq (sat_scale sat_a) (sat_add sat_0 sat_1) (by decide) (by decide)
+theorem closed_form (n : Nat) : 1 * a n = (-2) * (3 : Int)^n := by
+  have h := uniq (sat_scale sat_a) sat_0 (by decide) (by decide)
   exact h n
 
 end Case024
@@ -4664,17 +4661,14 @@ theorem sat_a : Sat a := by
   intro n
   simp only [a]
 
-theorem sat_0 : Sat (fun n => 0 * ((-5) : Int)^n) :=
-  sat_geo 0 (-5) (by decide)
-
-theorem sat_1 : Sat (fun n => 3 * ((-1) : Int)^n) :=
+theorem sat_0 : Sat (fun n => 3 * ((-1) : Int)^n) :=
   sat_geo 3 (-1) (by decide)
 
-theorem sat_2 : Sat (fun n => (-3) * (1 : Int)^n) :=
+theorem sat_1 : Sat (fun n => (-3) * (1 : Int)^n) :=
   sat_geo (-3) 1 (by decide)
 
-theorem closed_form (n : Nat) : 1 * a n = 0 * ((-5) : Int)^n + 3 * ((-1) : Int)^n + (-3) * (1 : Int)^n := by
-  have h := uniq (sat_scale sat_a) (sat_add (sat_add sat_0 sat_1) sat_2) (by decide) (by decide) (by decide)
+theorem closed_form (n : Nat) : 1 * a n = 3 * ((-1) : Int)^n + (-3) * (1 : Int)^n := by
+  have h := uniq (sat_scale sat_a) (sat_add sat_0 sat_1) (by decide) (by decide) (by decide)
   exact h n
 
 end Case076
