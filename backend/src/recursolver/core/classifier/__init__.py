@@ -1,1 +1,1 @@
-"""algebra package."""
+"""classifier package."""

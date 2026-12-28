@@ -1,24 +1,8 @@
-# Python
 __pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
+*.pyc
 .pytest_cache/
-.coverage
-htmlcov/
-
-# Node
+.venv/
 node_modules/
 dist/
 .env
-.env.*
-!.env.example
-
-# Lean
-.lake/
-
-# IDE / OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+reference/
