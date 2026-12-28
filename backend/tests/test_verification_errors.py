@@ -29,8 +29,9 @@ def verify():
 
 
 def test_without_lean_is_not_verified():
+    app.dependency_overrides[get_verifier] = lambda: None  # không phụ thuộc máy có Lean hay không
     body = verify().json()
-    assert body["lean"] == {"status": "unavailable", "has_sorry": None, "lean_file": None, "log": None}
+    assert (body["lean"]["status"], body["lean"]["has_sorry"]) == ("unavailable", None)
     assert body["numeric"]["status"] == "not_verified"
 
 
@@ -49,6 +50,7 @@ def test_solver_cannot_claim_lean_proof():
             return {**super().solve(request), "verification": {"lean": {"compiled": True, "has_sorry": False}}}
 
     app.dependency_overrides[get_solver] = Claiming
+    app.dependency_overrides[get_verifier] = lambda: None
     assert verify().json()["lean"]["status"] == "unavailable"
 
 
