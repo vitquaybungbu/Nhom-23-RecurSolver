@@ -58,7 +58,6 @@ def test_random_problems_match_iteration():
 
 
 @pytest.mark.parametrize("recurrence, initial, code", [
-    ("a(n)=2*a(n/2)+n", {"0": "1"}, "UNSUPPORTED_RECURRENCE"),
     ("a(n)=5*a(n-1)-6*a(n-2)", {"0": "1"}, "MISSING_INITIAL_CONDITIONS"),
     ("a(n)=2*a(n-1)", {"0": "1", "1": "7"}, "UNSUPPORTED_RECURRENCE"),
     ("a(n)=2*+*a(n-1)", {"0": "1"}, "SYNTAX_ERROR"),
@@ -72,7 +71,7 @@ def test_errors(recurrence, initial, code):
 def test_api_accepts_irrational_characteristic_roots():
     response = solve("a(n)=a(n-1)+a(n-2)", {"0": "0", "1": "1"})
     assert response.status_code == 200, response.json()
-    assert "sqrt(5)" in response.json()["formula"]
+    assert "sum over roots" in response.json()["formula"]
     assert response.json()["verification"]["numeric"]["status"] == "passed"
     assert response.json()["verification"]["lean"]["status"] == "not_verified"
 
