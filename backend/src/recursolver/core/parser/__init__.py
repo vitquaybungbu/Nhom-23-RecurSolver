@@ -1,1 +1,1 @@
-"""algebra package."""
+"""parser package."""
