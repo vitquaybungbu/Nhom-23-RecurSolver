@@ -87,7 +87,7 @@ def _expr(terms: tuple[Term, ...], index: str) -> str:
                       for t in terms) or '(0 : ℚ)'
 
 
-def generate_request_lean(p: ProofProblem) -> str:
+def generate_request_lean(p: ProofProblem, *, use_shared_library: bool = False) -> str:
     """Generate a conditional, all-index equality theorem plus existence checks.
 
     f(t) represents the original a(start+t); no finite-sample claim is used.
@@ -97,7 +97,7 @@ def generate_request_lean(p: ProofProblem) -> str:
         return 'n' if j == 0 else f'(n + {j})'
     def rhs(f):
         return ' + '.join(f'{_lit(c)} * {f} {at(k-i)}' for i, c in enumerate(p.coefficients, 1)) + f' + forcing (n + {k})'
-    lines = ['import Mathlib', '', 'namespace RecurSolverRequest', '',
+    lines = ['import Mathlib', *(['import Recursolver.LinearUniqueness'] if use_shared_library else []), '', 'namespace RecurSolverRequest', '',
              f'def candidate (t : Nat) : ℚ := {_expr(p.candidate, f"(t + {p.start})")}',
              f'def forcing (t : Nat) : ℚ := {_expr(p.forcing, f"(t + {p.start})")}', '',
              f'def Sat (a : Nat → ℚ) : Prop := ∀ n : Nat, a (n + {k}) = {rhs("a")}', '',
@@ -112,6 +112,19 @@ def generate_request_lean(p: ProofProblem) -> str:
               '    : ∀ n : Nat, a n = candidate n := by']
     for i in range(k):
         lines += [f'  have e{i} : a {i} = candidate {i} := b{i}.trans candidate_initial_{i}.symm']
+    if use_shared_library:
+        lines += [f'  apply RecurSolver.window_unique (k := {k}) (a := a) (b := candidate) (by omega)',
+                  '  · intro j hj', '    interval_cases j <;> assumption',
+                  '  · intro n h']
+        for i in range(k):
+            if i == 0:
+                lines += ['    have h0 : a n = candidate n := by',
+                          '      simpa only [Nat.add_zero] using h 0 (by omega)']
+            else:
+                lines += [f'    have h{i} : a (n + {i}) = candidate (n + {i}) := h {i} (by omega)']
+        lines += [f'    rw [ha n, candidate_step n, ' + ', '.join(f'h{i}' for i in range(k)) + ']',
+                  '', 'end RecurSolverRequest', '']
+        return '\n'.join(lines)
     equalities = ' ∧ '.join(f'a {at(j)} = candidate {at(j)}' for j in range(k))
     base = 'e0' if k == 1 else '⟨' + ', '.join(f'e{i}' for i in range(k)) + '⟩'
     lines += [f'  have block : ∀ n : Nat, {equalities} := by', '    intro n',

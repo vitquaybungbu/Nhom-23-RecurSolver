@@ -21,6 +21,10 @@ def _mathlib_project():
     return (project, [lake, 'env', 'lean']) if lake and built.is_file() else (None, None)
 
 
+def _shared_library_built(project: Path | None) -> bool:
+    return project is not None and (project / '.lake/build/lib/lean/Recursolver/LinearUniqueness.olean').is_file()
+
+
 class RequestLeanVerifier(LeanVerifier):
     """Keep the legacy protocol for callers, but bind API proofs to the request."""
     def verify_request(self, request, output: SolverOutput) -> LeanCheck:
@@ -35,7 +39,7 @@ class RequestLeanVerifier(LeanVerifier):
             # Explicit test/custom command uses the Mathlib certificate.
             command = self.command
         if command is not None:
-            source = generate_request_lean(p)
+            source = generate_request_lean(p, use_shared_library=_shared_library_built(project))
         else:
             if find_lean() is None:
                 return LeanCheck(status=VerificationStatus.UNAVAILABLE, log='Lean 4 is not installed or not in PATH.')
