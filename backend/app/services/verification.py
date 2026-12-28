@@ -8,6 +8,9 @@ from .explanation import numeric_check
 from .solver import SolverOutput
 
 
+NO_LEAN = "Không kiểm chứng được: máy chủ chưa cài Lean 4, bài ngoài phạm vi hoặc quá thời gian."
+
+
 class VerifierBadOutput(Exception):
     pass
 
@@ -42,6 +45,8 @@ def check(raw: Any, verifier: Verifier | None) -> VerificationResult:
         present_verification(payload)  # M8.6 chặn dữ liệu sai cấu trúc
     except ExplanationError as error:
         raise VerifierBadOutput(error.message) from error
-    lean = (LeanCheck(status=VerificationStatus.UNAVAILABLE) if verifier is None
-            else _lean_check(payload["lean"]))
+    if payload.get("lean") is None:  # chưa nối Lean, hoặc M7 không kiểm chứng được
+        lean = LeanCheck(status=VerificationStatus.UNAVAILABLE, log=NO_LEAN)
+    else:
+        lean = _lean_check(payload["lean"])
     return VerificationResult(numeric=numeric_check(payload.get("numeric")), lean=lean)
