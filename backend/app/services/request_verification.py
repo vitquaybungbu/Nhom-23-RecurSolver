@@ -12,6 +12,7 @@ from app.core.verification import LeanVerifier, LeanNotSupported, run_lean, find
 from app.core.verification.request_proof import proof_problem, generate_request_lean, generate_core_lean
 from app.schemas import LeanCheck, VerificationStatus, SolutionResult, StepKind
 from app.core.verification.algebraic_proof import algebraic_problem, generate_algebraic_lean
+from app.core.verification.generating_proof import generating_problem, generate_generating_lean
 from .solver import SolverOutput
 
 
@@ -87,3 +88,33 @@ class RequestLeanVerifier(LeanVerifier):
             return LeanCheck(status=VerificationStatus.NOT_VERIFIED, has_sorry=True)
         return LeanCheck(status=VerificationStatus.PASSED, has_sorry=False,
                          log='Verified rational power-sum interpretation for all indices; complex-root equivalence is not formalized.')
+
+    def verify_generating_request(self, request, output: SolutionResult) -> LeanCheck:
+        """Certify the returned fraction's coefficients against the original request."""
+        try:
+            given = {int(i): Rational.from_str(v) for i,v in request.initial_conditions.items()}
+            c = classify(replace(process(request.recurrence, request.variable), initial_conditions=given))
+            if output.method.value != 'GENERATING_FUNCTION' or output.recurrence_type.value != c.kind.value:
+                raise ValueError('Mismatched method')
+            metadata = [s.meta['generating_certificate'] for s in output.steps
+                        if s.kind == StepKind.RESULT and 'generating_certificate' in s.meta]
+            if len(metadata) != 1 or len(metadata[0]) > 16000:
+                raise ValueError('Missing or excessive generating-function metadata')
+            cert = generating_problem(c, json.loads(metadata[0]))
+            source = generate_generating_lean(cert)
+        except (ValueError, TypeError, KeyError, AttributeError, ArithmeticError):
+            return LeanCheck(status=VerificationStatus.UNAVAILABLE, log='Unsupported or inconsistent generating-function proof input.')
+        project, command = _mathlib_project()
+        if self.command is not None:
+            command = self.command
+        elif command is None or not _shared_library_built(project):
+            return LeanCheck(status=VerificationStatus.UNAVAILABLE, log='Build Mathlib and Recursolver.LinearUniqueness to verify generating functions.')
+        result = run_lean(source, command, self.timeout, cwd=project)
+        if result is None:
+            return LeanCheck(status=VerificationStatus.NOT_VERIFIED, log='Lean could not run or exhausted its resource limit.')
+        if not result['compiled']:
+            return LeanCheck(status=VerificationStatus.FAILED, has_sorry=result['has_sorry'], log='Lean rejected the coefficient certificate; this alone does not establish that the formula is false.')
+        if result['has_sorry']:
+            return LeanCheck(status=VerificationStatus.NOT_VERIFIED, has_sorry=True)
+        return LeanCheck(status=VerificationStatus.PASSED, has_sorry=False,
+                         log='Verified the coefficient-wise generating-function identity and recurrence; Fiduccia implementation is not formalized.')

@@ -53,7 +53,10 @@ def _new_result(c, result, variable):
         add(StepKind.TRANSFORM, "Phân thức hàm sinh", rf"A(x)=\frac{{{n}}}{{{den}}}", "Hàm sinh hữu tỷ chính xác.")
         latex = rf"a_{{{variable}}}=[x^{{{variable}-{s}}}]\frac{{{n}}}{{{den}}}"
         formula = f"a({variable}) = [x^({variable}-{s})] {solution.expression}"
-        add(StepKind.RESULT, "Trích hệ số", latex, "Tính hệ số bằng phép rút gọn đa thức và Fiduccia.")
+        add(StepKind.RESULT, "Trích hệ số", latex, "Tính hệ số bằng phép rút gọn đa thức và Fiduccia.",
+            generating_certificate=json.dumps({"representation": "rational_generating_function",
+                "start": s, "numerator": [str(v) for v in solution.numerator.coeffs],
+                "denominator": [str(v) for v in solution.denominator.coeffs]}, separators=(",", ":")))
     else:
         add(StepKind.TRANSFORM, "Phương trình đặc trưng", _poly(c.characteristic_polynomial().coeffs, "r")+"=0", "Lập đa thức đặc trưng.")
         factors = []
