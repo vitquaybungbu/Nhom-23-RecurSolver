@@ -25,7 +25,10 @@ def verify_lean(
 ) -> VerificationResult:
     raw = run_solver(solver, request)
     if isinstance(raw, SolutionResult):
-        result = VerificationResult(numeric=raw.verification.numeric, lean=LeanCheck(status=VerificationStatus.UNAVAILABLE))
+        lean = (verifier.verify_algebraic_request(request, raw)
+                if isinstance(verifier, RequestLeanVerifier) and not solver.is_mock
+                else LeanCheck(status=VerificationStatus.UNAVAILABLE))
+        result = VerificationResult(numeric=raw.verification.numeric, lean=lean)
     else:
         explain(raw, request.index_start)
         if isinstance(verifier, RequestLeanVerifier):

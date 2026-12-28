@@ -1,6 +1,7 @@
 """M4/M9 adapter. Keep M8's raw contract for rational-root solutions."""
 from dataclasses import replace
 from fractions import Fraction
+import json
 from typing import Any
 
 from app.core.algebra.rational import Rational
@@ -70,7 +71,8 @@ def _new_result(c, result, variable):
             pieces.append(rf"\left({_poly(p.polynomial.coeffs, variable)}\right)\left({base}\right)^{{{variable}}}")
         latex = rf"a_{{{variable}}}="+(' + '.join(pieces) or '0')+rf",\quad t={variable}-{solution.start}"
         formula = f"a({variable}) = {solution.formula}".replace("t=n-", f"t={variable}-")
-        add(StepKind.RESULT, "Nghiệm tường minh dạng tổng nghiệm", latex, "Biểu diễn chính xác bằng tổng hữu hạn trên các nghiệm đại số đã định nghĩa.")
+        add(StepKind.RESULT, "Nghiệm tường minh dạng tổng nghiệm", latex, "Biểu diễn chính xác bằng tổng hữu hạn trên các nghiệm đại số đã định nghĩa.",
+            algebraic_certificate=json.dumps(solution.to_dict(), ensure_ascii=False, separators=(",", ":")))
     return SolutionResult(recurrence_type=RecurrenceType(c.kind.value), method=SolveMethod(result.method),
                           formula=formula, formula_latex=latex, steps=steps,
                           verification=VerificationResult(numeric=numeric_check(result.numeric), lean=LeanCheck()))
