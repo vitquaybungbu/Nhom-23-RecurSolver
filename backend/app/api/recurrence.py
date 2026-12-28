@@ -5,14 +5,14 @@ from app.schemas import SolutionResult
 from app.schemas.recurrence import RecurrenceRequest
 from app.services.explanation import explain, to_solution_result
 from app.services.export import ExportFormat, export_report
-from app.services.mock_solver import MockSolver
+from app.services.linear_solver import LinearSolver
 from app.services.solver import Solver, run_solver
 
 router = APIRouter(prefix="/api/recurrence", tags=["recurrence"])
 
 
 def get_solver() -> Solver:
-    return MockSolver()  # đổi tại đây khi có bộ giải thật
+    return LinearSolver()  # MockSolver ở services/mock_solver.py chỉ còn dùng cho test
 
 
 @router.post("/solve", response_model=SolutionResult)

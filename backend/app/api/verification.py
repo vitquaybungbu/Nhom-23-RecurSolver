@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, Response
 
 from app.api.recurrence import get_solver
+from app.core.verification import LeanVerifier
 from app.schemas import VerificationResult
 from app.schemas.recurrence import RecurrenceRequest
 from app.services.explanation import explain
@@ -12,7 +13,7 @@ router = APIRouter(prefix="/api/verification", tags=["verification"])
 
 
 def get_verifier() -> Verifier | None:
-    return None  # đổi tại đây khi có M7
+    return LeanVerifier()  # máy chưa cài Lean thì kết quả là not_verified
 
 
 @router.post("/lean", response_model=VerificationResult)
