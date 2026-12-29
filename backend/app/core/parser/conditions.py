@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..algebra.rational import Rational
-from .ast import BinOp, Call, Equation, Expr, Neg, Num, Var
+from .ast import BinOp, Call, Equation, Expr, Neg, Num
 from .errors import ParseError
 
 MAX_EXPONENT = 1000

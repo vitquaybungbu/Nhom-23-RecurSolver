@@ -1,0 +1,3 @@
+Python 3.13.5; Node 22.16.0; Linux x86_64.
+CPU model AMD EPYC 9V74 80-Core Processor; 5 logical CPUs visible; cgroup quota 4 CPU equivalents (400000/100000); memory limit 4294967296 bytes.
+Measured from lscpu and cgroup during this acceptance session. No remote CI or Lean compiler available.

@@ -4,11 +4,20 @@ from typing import Any, Protocol
 from pydantic import BaseModel, ConfigDict
 
 from app.schemas.recurrence import RecurrenceRequest
-from app.schemas import SolutionResult
 
 
 class UnsupportedRecurrence(Exception):
     """Bộ giải không xử lý được bài này."""
+
+
+class MasterUnavailable(UnsupportedRecurrence):
+    def __init__(self, message: str, reason: str):
+        super().__init__(message)
+        self.reason = reason
+
+
+class ComputationLimit(Exception):
+    """Exact result exceeds a supported API computation or serialization limit."""
 
 
 class MissingInitialConditions(Exception):
@@ -26,13 +35,13 @@ class SolverOutput(BaseModel):
 class Solver(Protocol):
     is_mock: bool
 
-    def solve(self, request: RecurrenceRequest) -> dict[str, Any] | SolutionResult:
+    def solve(self, request: RecurrenceRequest) -> dict[str, Any]:
         """Trả {"method", "steps", "verification"?}; ném UnsupportedRecurrence nếu không giải được."""
         ...
 
 
-def run_solver(solver: Solver, request: RecurrenceRequest) -> dict[str, Any] | SolutionResult:
+def run_solver(solver: Solver, request: RecurrenceRequest) -> dict[str, Any]:
     """Mọi route giải bài đều đi qua đây."""
-    if not request.initial_conditions:
+    if solver.is_mock and not request.initial_conditions:
         raise MissingInitialConditions("Cần nhập điều kiện đầu để giải.")
     return solver.solve(request)

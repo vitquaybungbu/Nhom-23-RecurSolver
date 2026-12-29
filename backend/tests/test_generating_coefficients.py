@@ -7,8 +7,12 @@ import pytest
 from app.core.algebra.polynomial import Polynomial
 from app.core.algebra.rational import Rational
 from app.core.classifier.classifier import classify_source
+from app.core.solvers.generating import GeneratingSolution, solve_generating
+from app.core.solvers.generating_coefficients import (
+    compile_generating_coefficients,
+    compile_verified_generating,
+)
 from app.core.solvers.generating_function import GeneratingFunctionResult, solve_generating_function
-from app.core.solvers.generating_coefficients import compile_generating_coefficients
 
 
 def _compile(source):
@@ -54,9 +58,9 @@ def test_large_index():
     assert _compile('a(n)=a(n-1)+1, a(0)=7').value(10**9) == 10**9+7
 
 
-@pytest.mark.parametrize('n', [-1, True, 1.5, '2'])
-def test_invalid_index(n):
-    with pytest.raises(ValueError):
+@pytest.mark.parametrize('n, error', [(-1, ValueError), (True, TypeError), (1.5, TypeError), ('2', TypeError)])
+def test_invalid_index(n, error):
+    with pytest.raises(error):
         _raw([1],[1,-1]).value(n)
 
 
@@ -76,3 +80,26 @@ def test_random_rational_series_identity():
         values = [compiled.value(3+n) for n in range(20)]
         for n in range(20):
             assert sum((denominator[j]*values[n-j] for j in range(min(n+1,len(denominator)))), Rational(0)) == (numerator[n] if n<len(numerator) else 0)
+
+
+@pytest.mark.parametrize('source', [
+    'a(n)=a(n-2)+a(n-3), a(0)=0, a(1)=1, a(2)=1',
+    'a(n)=a(n-1)+a(n-2), a(0)=0, a(1)=1',
+    'a(n)=2*a(n-1)+3^n, a(5)=1',
+    'a(n)=a(n-1)+1, a(0)=7',
+])
+def test_current_solver_fraction_matches_independent_solver(source):
+    c = classify_source(source)
+    current = solve_generating(c)
+    compiled = compile_verified_generating(current)
+    oracle = _compile(source)
+    assert compiled.start == oracle.start
+    for n in range(compiled.start, compiled.start + 100):
+        assert compiled.value(n) == oracle.value(n)
+    if source == 'a(n)=a(n-1)+1, a(0)=7':
+        assert compiled.value(10**9) == 10**9 + 7
+
+
+def test_unverified_current_fraction_rejected():
+    with pytest.raises(ValueError):
+        compile_verified_generating(GeneratingSolution('unsupported'))

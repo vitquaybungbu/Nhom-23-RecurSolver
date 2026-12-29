@@ -7,7 +7,6 @@ module sau (Validator, Classifier) khong bi RecursionError.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Union
 
 from ..algebra.rational import Rational
 
@@ -61,7 +60,7 @@ class Call:
         object.__setattr__(self, "height", self.arg.height + 1)
 
 
-Expr = Union[Num, Var, Neg, BinOp, Call]
+Expr = Num | Var | Neg | BinOp | Call
 
 
 @dataclass(frozen=True)

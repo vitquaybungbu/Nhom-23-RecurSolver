@@ -21,7 +21,7 @@ def _gcd(a: int, b: int) -> int:
 
 
 class Rational:
-    __slots__ = ("num", "den")
+    __slots__ = ("den", "num")
     num: int
     den: int
 
@@ -38,7 +38,7 @@ class Rational:
         object.__setattr__(self, "num", num // g)
         object.__setattr__(self, "den", den // g)
 
-    def __setattr__(self, k, v):  # bat bien: doi tuong bat bien
+    def __setattr__(self, k: str, v: object) -> None:  # bat bien: doi tuong bat bien
         raise AttributeError("Rational la bat bien")
 
     def __reduce__(self) -> tuple[type, tuple[int, int]]:
@@ -47,7 +47,7 @@ class Rational:
 
     # ---------- khoi tao tu chuoi ----------
     @classmethod
-    def from_str(cls, s: str) -> "Rational":
+    def from_str(cls, s: str) -> Rational:
         """Doc '3', '-3/4', '0.125', '1.5e0' khong ho tro (chi so thap phan huu han)."""
         s = s.strip().replace(" ", "")
         if not s:
@@ -69,7 +69,7 @@ class Rational:
         return cls(sign * int(s))
 
     @staticmethod
-    def _coerce(x) -> "Rational | None":
+    def _coerce(x: object) -> Rational | None:
         if isinstance(x, Rational):
             return x
         if isinstance(x, int) and not isinstance(x, bool):
@@ -77,92 +77,92 @@ class Rational:
         return None
 
     # ---------- so hoc ----------
-    def __add__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __add__(self, o: IntLike) -> Rational:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return Rational(self.num * o.den + o.num * self.den, self.den * o.den)
+        return Rational(self.num * operand.den + operand.num * self.den, self.den * operand.den)
 
     __radd__ = __add__
 
-    def __neg__(self):
+    def __neg__(self) -> Rational:
         return Rational(-self.num, self.den)
 
-    def __sub__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __sub__(self, o: IntLike) -> Rational:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return self + (-o)
+        return self + (-operand)
 
-    def __rsub__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __rsub__(self, o: IntLike) -> Rational:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return o - self
+        return operand - self
 
-    def __mul__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __mul__(self, o: IntLike) -> Rational:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return Rational(self.num * o.num, self.den * o.den)
+        return Rational(self.num * operand.num, self.den * operand.den)
 
     __rmul__ = __mul__
 
-    def inverse(self) -> "Rational":
+    def inverse(self) -> Rational:
         if self.num == 0:
             raise ZeroDivisionError("khong co nghich dao cua 0")
         return Rational(self.den, self.num)
 
-    def __truediv__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __truediv__(self, o: IntLike) -> Rational:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return self * o.inverse()
+        return self * operand.inverse()
 
-    def __rtruediv__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __rtruediv__(self, o: IntLike) -> Rational:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return o / self
+        return operand / self
 
-    def __pow__(self, e):
+    def __pow__(self, e: int) -> Rational:
         if not isinstance(e, int) or isinstance(e, bool):
             return NotImplemented
         if e < 0:
             return self.inverse() ** (-e)
         return Rational(self.num ** e, self.den ** e)
 
-    def __abs__(self):
+    def __abs__(self) -> Rational:
         return Rational(abs(self.num), self.den)
 
     # ---------- so sanh (den > 0 nen nhan cheo giu chieu bat dang thuc) ----------
-    def __eq__(self, o):
+    def __eq__(self, o: object) -> bool:
         o = self._coerce(o)
         if o is None:
             return NotImplemented
         return self.num == o.num and self.den == o.den
 
-    def __lt__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __lt__(self, o: IntLike) -> bool:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return self.num * o.den < o.num * self.den
+        return self.num * operand.den < operand.num * self.den
 
-    def __le__(self, o):
-        o = self._coerce(o)
-        if o is None:
+    def __le__(self, o: IntLike) -> bool:
+        operand = self._coerce(o)
+        if operand is None:
             return NotImplemented
-        return self.num * o.den <= o.num * self.den
+        return self.num * operand.den <= operand.num * self.den
 
-    def __gt__(self, o):
-        o = self._coerce(o)
-        return NotImplemented if o is None else o < self
+    def __gt__(self, o: IntLike) -> bool:
+        operand = self._coerce(o)
+        return NotImplemented if operand is None else operand < self
 
-    def __ge__(self, o):
-        o = self._coerce(o)
-        return NotImplemented if o is None else o <= self
+    def __ge__(self, o: IntLike) -> bool:
+        operand = self._coerce(o)
+        return NotImplemented if operand is None else operand <= self
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         # Rational(3) == 3 => hash phai trung hash(3)
         return hash(self.num) if self.den == 1 else hash((self.num, self.den))
 
@@ -180,10 +180,10 @@ class Rational:
             raise ValueError("q phai > 1")
         return self.num * pow(self.den, -1, q) % q
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f"Rational({self.num}, {self.den})"
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.num) if self.den == 1 else f"{self.num}/{self.den}"
 
     def to_latex(self) -> str:

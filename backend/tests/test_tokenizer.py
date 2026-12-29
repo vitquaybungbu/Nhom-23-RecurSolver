@@ -1,9 +1,11 @@
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import given
+from hypothesis import strategies as st
 
 from app.core.algebra.rational import Rational as R
 from app.core.parser.errors import ParseError
-from app.core.parser.tokenizer import MAX_LENGTH, TokenKind as K, tokenize
+from app.core.parser.tokenizer import MAX_LENGTH, tokenize
+from app.core.parser.tokenizer import TokenKind as K
 
 
 def texts(s):
@@ -13,8 +15,8 @@ def texts(s):
 def test_project_example():
     s = "a(n)=5a(n-1)-6a(n-2)+2^n, a(0)=1, a(1)=4"
     assert texts(s) == (
-        "a ( n ) = 5 a ( n - 1 ) - 6 a ( n - 2 ) + 2 ^ n".split()
-        + [","] + "a ( 0 ) = 1".split() + [","] + "a ( 1 ) = 4".split()
+        ["a", "(", "n", ")", "=", "5", "a", "(", "n", "-", "1", ")", "-", "6", "a", "(", "n", "-", "2", ")", "+", "2", "^", "n"]
+        + [","] + ["a", "(", "0", ")", "=", "1"] + [","] + ["a", "(", "1", ")", "=", "4"]
     )
     assert [t.kind for t in tokenize(s)].count(K.SEP) == 2
 

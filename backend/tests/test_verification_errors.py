@@ -1,11 +1,11 @@
 import pytest
 from fastapi.testclient import TestClient
+from test_api import VALID
 
 from app.api.recurrence import get_solver
 from app.api.verification import get_verifier
 from app.main import app
 from app.services.mock_solver import MockSolver
-from test_api import VALID
 
 client = TestClient(app, raise_server_exceptions=False)
 
@@ -29,9 +29,10 @@ def verify():
 
 
 def test_without_lean_is_not_verified():
+    app.dependency_overrides[get_verifier] = lambda: None  # không phụ thuộc máy có Lean hay không
     body = verify().json()
-    assert body["lean"] == {"status": "unavailable", "has_sorry": None, "lean_file": None, "log": None}
-    assert body["numeric"]["status"] == "not_verified"
+    assert (body["lean"]["status"], body["lean"]["has_sorry"]) == ("unavailable", None)
+    assert body["numeric"]["status"] == "passed"
 
 
 @pytest.mark.parametrize("compiled,has_sorry,status", [
@@ -49,6 +50,7 @@ def test_solver_cannot_claim_lean_proof():
             return {**super().solve(request), "verification": {"lean": {"compiled": True, "has_sorry": False}}}
 
     app.dependency_overrides[get_solver] = Claiming
+    app.dependency_overrides[get_verifier] = lambda: None
     assert verify().json()["lean"]["status"] == "unavailable"
 
 

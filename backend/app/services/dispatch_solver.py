@@ -1,101 +1,167 @@
-"""M4/M9 adapter. Keep M8's raw contract for rational-root solutions."""
+"""INT-02–05: adapt exact linear and generating solvers to the M8 raw contract."""
+
+from collections.abc import Mapping
 from dataclasses import replace
-from fractions import Fraction
-import json
-from typing import Any
+from typing import Any, cast
 
+from app.core.algebra.polynomial import Polynomial
+from app.core.algebra.quadratic import Quadratic
 from app.core.algebra.rational import Rational
-from app.core.classifier.classifier import classify
+from app.core.classifier.classifier import Classification, RecurrenceType, classify
+from app.core.classifier.exppoly import ExpPoly
+from app.core.parser.conditions import split_equations
+from app.core.parser.parser import parse
 from app.core.parser.validator import process
-from app.core.solvers.dispatch import LINEAR, dispatch
-from app.core.solvers.linear import Solution
-from app.core.solvers.linear_algebraic import AlgebraicLinearSolution
-from app.core.solvers.generating_function import GeneratingFunctionResult
-from app.core.solvers.master import MasterNotApplicable
-from app.schemas import SolutionResult, SolutionStep, StepKind, SolveMethod, RecurrenceType, VerificationResult, LeanCheck, VerificationStatus
+from app.core.solvers.generating import series, solve_generating
+from app.core.solvers.linear import (
+    VERIFY_TERMS,
+    QuadraticPolynomial,
+    QuadraticTerms,
+    Scalar,
+    evaluate,
+    solve_linear,
+)
+from app.schemas import SolveMethod
 from app.schemas.recurrence import RecurrenceRequest
-from .linear_steps import _steps
-from .explanation import numeric_check
-from .solver import MissingInitialConditions, UnsupportedRecurrence
+from app.services import algebraic_report
+from app.services.asymptotic_solver import solve_asymptotic
+from app.services.solver import ComputationLimit, MissingInitialConditions, UnsupportedRecurrence
 
 
-def _poly(coeffs, variable):
-    parts = []
-    for i, value in enumerate(coeffs):
-        q = Fraction(str(value))
-        if not q:
-            continue
-        a = abs(q)
-        coefficient = str(a.numerator) if a.denominator == 1 else rf"\frac{{{a.numerator}}}{{{a.denominator}}}"
-        body = ("" if i == 0 else variable if i == 1 else f"{variable}^{{{i}}}")
-        piece = (coefficient if i == 0 or a != 1 else "") + body
-        parts.append((q < 0, piece))
-    return "".join(("-" if neg else "+" if j else "") + p for j, (neg, p) in enumerate(parts)) or "0"
+def _step(kind: str, **data: Any) -> dict[str, Any]:
+    return {"kind": kind, "data": data}
 
 
-def _new_result(c, result, variable):
-    solution = result.result
-    if not isinstance(solution, (AlgebraicLinearSolution, GeneratingFunctionResult)):
-        return SolutionResult.model_validate(solution.to_dict())
-    steps = []
-    def add(kind, title, latex, explanation, **meta):
-        steps.append(SolutionStep(index=len(steps)+1, kind=kind, title=title,
-                                  latex=latex, explanation=explanation, meta=meta))
-    add(StepKind.SETUP, "Nhận dạng truy hồi", f"k={len(c.coefficients)}", "Truy hồi tuyến tính hệ số hằng.")
-    if isinstance(solution, GeneratingFunctionResult):
-        assert solution.numerator is not None and solution.denominator is not None
-        s = solution.start
-        d = _poly([Rational(1), *(-v for v in c.coefficients)], "x")
-        n = _poly(solution.numerator.coeffs, "x")
-        den = _poly(solution.denominator.coeffs, "x")
-        add(StepKind.TRANSFORM, "Lập hàm sinh", rf"A(x)=\sum_{{j\ge0}} a_{{{s}+j}}x^j", "Dịch chỉ số về 0.")
-        add(StepKind.TRANSFORM, "Mẫu số truy hồi", f"D(x)={d}", "Nhân hàm sinh với đa thức truy hồi, xử lý điều kiện đầu và vế phải.")
-        add(StepKind.TRANSFORM, "Phân thức hàm sinh", rf"A(x)=\frac{{{n}}}{{{den}}}", "Hàm sinh hữu tỷ chính xác.")
-        latex = rf"a_{{{variable}}}=[x^{{{variable}-{s}}}]\frac{{{n}}}{{{den}}}"
-        formula = f"a({variable}) = [x^({variable}-{s})] {solution.expression}"
-        add(StepKind.RESULT, "Trích hệ số", latex, "Tính hệ số bằng phép rút gọn đa thức và Fiduccia.",
-            generating_certificate=json.dumps({"representation": "rational_generating_function",
-                "start": s, "numerator": [str(v) for v in solution.numerator.coeffs],
-                "denominator": [str(v) for v in solution.denominator.coeffs]}, separators=(",", ":")))
-    else:
-        add(StepKind.TRANSFORM, "Phương trình đặc trưng", _poly(c.characteristic_polynomial().coeffs, "r")+"=0", "Lập đa thức đặc trưng.")
-        factors = []
-        pieces = []
-        for i, g in enumerate(solution.groups, 1):
-            f = _poly(g.factor.coeffs, "r")
-            factors.append(rf"f_{{{i}}}(r)={f},\quad m_{{{i}}}={g.multiplicity}")
-            weights = [rf"\left({_poly(q.coeffs, 'r')}\right)t^{{{j}}}" for j,q in enumerate(g.weights) if not q.is_zero()]
-            if weights:
-                pieces.append(rf"\sum_{{r:f_{{{i}}}(r)=0}}\left({' + '.join(weights)}\right)r^t")
-        add(StepKind.ROOTS, "Nhóm nghiệm đại số", r"\begin{gathered}"+r"\\".join(factors)+r"\end{gathered}", "Mỗi nhóm gồm tất cả nghiệm của nhân tử không lặp; không xấp xỉ nghiệm.")
-        add(StepKind.SOLVE_SYSTEM, "Xác định trọng số", r"S_f(j)=\sum_{f(r)=0}r^j", "Dùng Newton–Girard và Gauss–Jordan trên số hữu tỷ để xác định trọng số từ điều kiện đầu.")
-        for p in solution.particular:
-            base = _poly([p.base], "r")
-            pieces.append(rf"\left({_poly(p.polynomial.coeffs, variable)}\right)\left({base}\right)^{{{variable}}}")
-        latex = rf"a_{{{variable}}}="+(' + '.join(pieces) or '0')+rf",\quad t={variable}-{solution.start}"
-        formula = f"a({variable}) = {solution.formula}".replace("t=n-", f"t={variable}-")
-        add(StepKind.RESULT, "Nghiệm tường minh dạng tổng nghiệm", latex, "Biểu diễn chính xác bằng tổng hữu hạn trên các nghiệm đại số đã định nghĩa.",
-            algebraic_certificate=json.dumps(solution.to_dict(), ensure_ascii=False, separators=(",", ":")))
-    return SolutionResult(recurrence_type=RecurrenceType(c.kind.value), method=SolveMethod(result.method),
-                          formula=formula, formula_latex=latex, steps=steps,
-                          verification=VerificationResult(numeric=numeric_check(result.numeric), lean=LeanCheck()))
+def _wire(value: Scalar) -> str | dict[str, str | int]:
+    if isinstance(value, Quadratic):
+        if value.is_rational():
+            return str(value.a)
+        return {'a': str(value.a), 'b': str(value.b), 'd': value.d}
+    return str(value)
+
+
+def _root_key(value: Scalar) -> tuple[int, int, Rational, Rational]:
+    # Order rational values as before; algebraic values have deterministic field order.
+    if isinstance(value, Quadratic):
+        return (1, value.d, value.a, value.b)
+    return (0, 0, value, Rational(0))
+
+
+def _expression(terms: ExpPoly | QuadraticTerms) -> list[dict[str, Any]]:
+    # Descending roots retain the historic sample presentation.
+    entries = cast(Mapping[Scalar, Polynomial | QuadraticPolynomial], terms)
+    return [{"coefficient": _wire(q), "power": j, "base": _wire(r)}
+            for r, p in sorted(entries.items(), key=lambda item: _root_key(item[0]), reverse=True)
+            for j, q in enumerate(cast(tuple[Scalar, ...], p.coeffs)) if not q.is_zero()]
 
 
 class DispatchSolver:
     is_mock = False
 
-    def solve(self, request: RecurrenceRequest) -> dict[str, Any] | SolutionResult:
-        problem = process(request.recurrence, request.variable)
-        given = {int(n): Rational.from_str(v) for n,v in request.initial_conditions.items()}
-        c = classify(replace(problem, initial_conditions=given))
-        if c.kind in LINEAR and len(given) < (problem.order or 0):
-            raise MissingInitialConditions(f"Cần {problem.order} điều kiện đầu.")
+    def solve(self, request: RecurrenceRequest) -> dict[str, Any]:
         try:
-            result = dispatch(c, request.method.value)
-        except MasterNotApplicable:
+            return self._solve(request)
+        except ValueError as error:
+            # Python 3.11+ may reject conversion of enormous exact integers.
+            # Keep parser exceptions and unexpected implementation errors distinct.
+            if 'integer string conversion' in str(error):
+                raise ComputationLimit('Kết quả chính xác quá lớn để chuyển thành chuỗi.') from error
             raise
-        except (ValueError, TypeError, ArithmeticError) as error:
-            raise UnsupportedRecurrence(str(error)) from error
-        if isinstance(result.result, Solution):
-            return {"method": c.kind.value, "steps": _steps(c, result.result), "verification": {"numeric": result.numeric}}
-        return _new_result(c, result, request.variable)
+
+    def _solve(self, request: RecurrenceRequest) -> dict[str, Any]:
+        head = split_equations(parse(request.recurrence, request.variable))
+        source = request.recurrence + ''.join(
+            f'; {head.sequence}({i})={v}' for i, v in request.initial_conditions.items())
+        problem = process(source, request.variable)
+        c = classify(problem)
+        if c.kind in (RecurrenceType.DIVIDE_AND_CONQUER, RecurrenceType.AKRA_BAZZI):
+            return solve_asymptotic(c, request.method)
+        methods = {
+            RecurrenceType.LINEAR_HOMOGENEOUS: SolveMethod.CHARACTERISTIC_EQUATION,
+            RecurrenceType.LINEAR_NON_HOMOGENEOUS: SolveMethod.UNDETERMINED_COEFFICIENTS,
+        }
+        method = methods.get(c.kind)
+        if method is None:
+            raise UnsupportedRecurrence(c.reason or 'Dạng truy hồi chưa được hỗ trợ.')
+        if request.method not in (SolveMethod.AUTO, method, SolveMethod.GENERATING_FUNCTION):
+            raise UnsupportedRecurrence(f'Phương pháp {request.method.value} chưa hỗ trợ cho dạng truy hồi này.')
+        if not problem.initial_conditions:
+            raise MissingInitialConditions('Cần nhập điều kiện đầu để giải.')
+        if request.method == SolveMethod.GENERATING_FUNCTION:
+            return self._generating(c)
+        solution = solve_linear(c)
+        if solution.status != 'success':
+            return algebraic_report.solve(c)
+        assert solution.start is not None and c.valid_from is not None
+        # Reuse M4's free solution to obtain its particular term, not a second algorithm.
+        particular: ExpPoly | QuadraticTerms = {}
+        if c.forcing:
+            free = solve_linear(replace(c, problem=replace(problem, initial_conditions={}), valid_from=None))
+            if free.status != 'success':
+                raise UnsupportedRecurrence(free.reason)
+            particular = free.terms
+        roots = sorted(solution.roots, key=lambda item: _root_key(item[0]), reverse=True)
+        names: dict[tuple[Scalar, int], str] = {}
+        homogeneous = []
+        for r, multiplicity in roots:
+            constants = []
+            for j in range(multiplicity):
+                name = f'C{len(names)+1}'
+                names[(r, j)] = name
+                constants.append(name)
+            homogeneous.append({'root': _wire(r), 'constants': constants})
+        equations = [
+            {'coefficients': {name: _wire(r**n * Rational(n)**j) for (r,j),name in names.items()},
+             'rhs': str(problem.initial_conditions[n] - evaluate(particular, n)), 'index': n}
+            for n in range(solution.start, c.valid_from)]
+        solution_map = cast(Mapping[Scalar, Polynomial | QuadraticPolynomial], solution.terms)
+        particular_map = cast(Mapping[Scalar, Polynomial | QuadraticPolynomial], particular)
+        values = {name: _wire((solution_map[r][j] if r in solution_map else Rational(0))
+                            - (particular_map[r][j] if r in particular_map else Rational(0)))
+                  for (r,j), name in names.items()}
+        steps = [
+            _step('classification', order=len(c.coefficients), sequence=problem.sequence, variable=problem.variable),
+            _step('characteristic_equation', coefficients=[str(q) for q in c.coefficients]),
+            _step('roots', roots=[{'value': _wire(r), 'multiplicity': m} for r,m in roots]),
+            _step('homogeneous_solution', terms=homogeneous),
+        ]
+        if c.forcing:
+            steps.append(_step('particular_solution', expression=_expression(particular)))
+        steps.extend([
+            _step('initial_system', equations=equations),
+            _step('constants', values=values),
+            _step('final_formula', expression=_expression(solution.terms), start=solution.start,
+                  exceptions={str(n): str(q) for n,q in sorted(solution.exceptions.items())}),
+        ])
+        return {'method': c.kind.value, 'steps': steps,
+                'verification': {'numeric': {'passed': solution.verified,
+                                             'terms_checked': VERIFY_TERMS}}}
+
+    def _generating(self, c: Classification) -> dict[str, Any]:
+        g = solve_generating(c)
+        if not g.values or g.verified is None:
+            raise UnsupportedRecurrence(g.reason or 'Generating function unavailable.')
+        # Some M4 cases return a verified rational fraction without a closed form.
+        # Check the fraction separately before publishing a coefficient-extraction result.
+        fraction_ok = series(g.numerator, g.denominator, len(g.values)) == list(g.values)
+        closed = g.status == 'success' and g.verified is True
+        if not fraction_ok:
+            raise UnsupportedRecurrence('Generating function failed numeric verification.')
+        p = c.problem
+        exceptions = {str(n): str(v) for n, v in sorted(p.initial_conditions.items()) if n < g.start}
+        steps = [
+            _step('classification', order=len(c.coefficients), sequence=p.sequence, variable=p.variable,
+                  nonhomogeneous=bool(c.forcing)),
+            _step('generating_setup', start=g.start, coefficients=[str(q) for q in c.coefficients]),
+            _step('generating_fraction', numerator=[str(q) for q in g.numerator.coeffs],
+                  denominator=[str(q) for q in g.denominator.coeffs]),
+        ]
+        if closed and g.partial:
+            steps.append(_step('partial_fractions', terms=[{'base': _wire(r), 'power': j, 'coefficient': _wire(a)}
+                                                          for r, j, a in g.partial]))
+        steps.append(_step('generating_result', expression=_expression(g.terms) if closed else [],
+                           closed_form=closed, start=g.start, exceptions=exceptions,
+                           numerator=[str(q) for q in g.numerator.coeffs], denominator=[str(q) for q in g.denominator.coeffs],
+                           reason='' if closed else (g.reason or 'Closed form not verified; use coefficient extraction.')))
+        return {'method': 'GENERATING_FUNCTION', 'steps': steps,
+                'verification': {'numeric': {'passed': True, 'terms_checked': VERIFY_TERMS}}}

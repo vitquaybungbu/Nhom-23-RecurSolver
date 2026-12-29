@@ -1,8 +1,8 @@
 import math
-from fractions import Fraction
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.solvers import MasterInputError, MasterNotApplicable, solve_master
 
@@ -87,7 +87,5 @@ def test_against_direct_recursion(a, b, k):
         return math.log(values[m - 1]) - exponent * m * math.log(b) - log_factor
 
     # sai khác giữa m=200 và m=400 nhỏ; hai bậc liền kề khi a gần b^k hội tụ chậm
-    if a != b ** k and abs(math.log(a / b ** k)) > 0.05:
-        assert abs(normalized(400) - normalized(200)) < 0.01
-    elif a == b ** k:
+    if a != b ** k and abs(math.log(a / b ** k)) > 0.05 or a == b ** k:
         assert abs(normalized(400) - normalized(200)) < 0.01

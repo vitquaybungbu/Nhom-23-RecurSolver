@@ -14,26 +14,28 @@ import re
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Sequence
 from fractions import Fraction
 from pathlib import Path
-from typing import Optional, Sequence
+from typing import Any, Protocol
 
 from ..fast_compute import RecurrenceInputError
 from .lean_generator import MAX_ORDER, ClosedForm, LeanNotSupported, generate_lean
 
 TIMEOUT_SECONDS = 60
-_SORRY_WORD = re.compile(r"\bsorry\b")
-_SORRY_WARNING = re.compile(r"declaration uses .sorry")
+_SORRY_WORD = re.compile(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b")
+_SORRY_WARNING = re.compile(r"declaration uses .sorry|sorryAx", re.IGNORECASE)
 _OUT_OF_RESOURCE = re.compile(r"maximum number of heartbeats|maximum recursion depth")
 
 
-def find_lean() -> Optional[str]:
+def find_lean() -> str | None:
     """Biến môi trường RECURSOLVER_LEAN, nếu không có thì `lean` trong PATH."""
     return shutil.which(os.environ.get("RECURSOLVER_LEAN") or "lean")
 
 
-def run_lean(source: str, command: Optional[Sequence[str]] = None,
-             timeout: float = TIMEOUT_SECONDS, *, cwd: Path | None = None) -> Optional[dict]:
+def run_lean(source: str, command: Sequence[str] | None = None,
+             timeout: float = TIMEOUT_SECONDS, *,
+             cwd: Path | None = None) -> dict[str, bool] | None:
     """Biên dịch một tệp Lean. None nếu không chạy được hoặc quá giờ."""
     if command is None:
         lean = find_lean()
@@ -45,7 +47,7 @@ def run_lean(source: str, command: Optional[Sequence[str]] = None,
         path.write_text(source, encoding="utf-8")
         try:
             done = subprocess.run([*command, str(path)], capture_output=True,
-                                  encoding="utf-8", errors="replace", timeout=timeout, cwd=cwd)
+                                  encoding="utf-8", errors="replace", timeout=timeout, check=False, cwd=cwd)
         except (OSError, subprocess.TimeoutExpired):
             return None
     log = done.stdout + done.stderr
@@ -55,13 +57,13 @@ def run_lean(source: str, command: Optional[Sequence[str]] = None,
             "has_sorry": bool(_SORRY_WORD.search(source) or _SORRY_WARNING.search(log))}
 
 
-def _rational(value) -> Fraction:
+def _rational(value: object) -> Fraction:
     if isinstance(value, bool) or not isinstance(value, (int, str)):
-        raise ValueError("cần số nguyên hoặc chuỗi p/q")
+        raise TypeError("cần số nguyên hoặc chuỗi p/q")
     return Fraction(value)
 
 
-def lean_source(method: str, steps: Sequence[dict]) -> Optional[str]:
+def lean_source(method: str, steps: Sequence[dict[str, Any]]) -> str | None:
     """Đổi đầu ra bộ giải thành tệp Lean; None nếu ngoài phạm vi."""
     if method != "LINEAR_HOMOGENEOUS":
         return None
@@ -83,7 +85,7 @@ def lean_source(method: str, steps: Sequence[dict]) -> Optional[str]:
                 return None
         init = [_rational(row["rhs"]) for row in equations]
 
-        total = {}
+        total: dict[tuple[int, int], Fraction] = {}
         for term in data["final_formula"]["expression"]:
             base, power = _rational(term["base"]), term["power"]
             if (base.denominator != 1 or type(power) is not int
@@ -100,14 +102,22 @@ def lean_source(method: str, steps: Sequence[dict]) -> Optional[str]:
         return None
 
 
+class SolverProofInput(Protocol):
+    @property
+    def method(self) -> str: ...
+
+    @property
+    def steps(self) -> list[dict[str, Any]]: ...
+
+
 class LeanVerifier:
     """Cài đặt giao thức Verifier của M9."""
 
-    def __init__(self, command: Optional[Sequence[str]] = None,
+    def __init__(self, command: Sequence[str] | None = None,
                  timeout: float = TIMEOUT_SECONDS):
         self.command = command
         self.timeout = timeout
 
-    def verify(self, output) -> Optional[dict]:
+    def verify(self, output: SolverProofInput) -> dict[str, bool] | None:
         source = lean_source(output.method, output.steps)
         return None if source is None else run_lean(source, self.command, self.timeout)

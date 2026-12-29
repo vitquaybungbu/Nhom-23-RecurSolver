@@ -16,6 +16,10 @@ REQUIRED_FIELDS: dict[StepKind, frozenset[str]] = {
     StepKind.PARTICULAR_SOLUTION: frozenset({"expression"}),
     StepKind.INITIAL_SYSTEM: frozenset({"equations"}),
     StepKind.CONSTANTS: frozenset({"values"}),
+    StepKind.GENERATING_SETUP: frozenset({'start', 'coefficients'}),
+    StepKind.GENERATING_FRACTION: frozenset({'numerator', 'denominator'}),
+    StepKind.PARTIAL_FRACTIONS: frozenset({'terms'}),
+    StepKind.GENERATING_RESULT: frozenset({'expression', 'closed_form', 'start', 'numerator', 'denominator'}),
     StepKind.FINAL_FORMULA: frozenset({"expression"}),
 }
 
@@ -42,6 +46,8 @@ class StepCollector:
             raise ExplanationError("UNKNOWN_STEP", f"Loại bước không hỗ trợ: {kind!r}") from None
         if not isinstance(data, Mapping):
             raise ExplanationError("INVALID_STEP", f"{step_kind.value}: data phải là object")
+        if step_kind not in REQUIRED_FIELDS:
+            raise ExplanationError("UNKNOWN_STEP", "Bước tiệm cận phải đi qua adapter định lý")
         missing = REQUIRED_FIELDS[step_kind] - data.keys()
         if missing:
             raise ExplanationError("MISSING_FIELD", f"{step_kind.value}: thiếu {sorted(missing)}")

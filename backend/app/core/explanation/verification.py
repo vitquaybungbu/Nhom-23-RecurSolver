@@ -1,5 +1,7 @@
 """M8.6 - Trình bày kết quả kiểm chứng. M8 không tự kiểm chứng, chỉ diễn giải kết quả từ M7."""
+
 from enum import Enum
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, ValidationError
 
@@ -48,7 +50,7 @@ HEADLINES = {
 }
 
 
-def present_verification(payload: dict | None = None) -> VerificationView:
+def present_verification(payload: dict[str, Any] | None = None) -> VerificationView:
     try:
         result = VerificationInput.model_validate({} if payload is None else payload)
     except ValidationError as error:

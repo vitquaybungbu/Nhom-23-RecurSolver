@@ -1,11 +1,17 @@
 from fractions import Fraction
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.fast_compute import (
-    RecurrenceInputError, companion_matrix, mat_pow, nth_term_sequential,
-    poly_mul, poly_mulmod, poly_reduce,
+    RecurrenceInputError,
+    companion_matrix,
+    mat_pow,
+    nth_term_sequential,
+    poly_mul,
+    poly_mulmod,
+    poly_reduce,
 )
 
 

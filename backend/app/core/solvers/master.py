@@ -13,9 +13,10 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import List, Optional, Sequence, Tuple
+from typing import Any
 
 _RATIONAL = re.compile(r"-?[0-9]+(/0*[1-9][0-9]*)?")
 _MAX_PART = 10**6        # tử và mẫu của a, b, c, k, p
@@ -23,7 +24,7 @@ _MAX_EXPONENT = 1000     # tử và mẫu của k (số mũ dùng để so sánh
 _MAX_TERMS = 20
 _MAX_DENOMINATOR = 64    # tìm c* hữu tỷ với mẫu tối đa
 
-Term = Tuple[Fraction, Fraction, Fraction]  # (c, k, p)
+Term = tuple[Fraction, Fraction, Fraction]  # (c, k, p)
 
 
 class MasterInputError(ValueError):
@@ -44,7 +45,7 @@ class MasterNotApplicable(ValueError):
         self.message = message
 
 
-def _rational(value, name: str) -> Fraction:
+def _rational(value: int | Fraction | str, name: str) -> Fraction:
     is_number = isinstance(value, (int, Fraction)) and not isinstance(value, bool)
     is_text = (isinstance(value, str) and len(value) <= 40
                and _RATIONAL.fullmatch(value) is not None)
@@ -56,13 +57,13 @@ def _rational(value, name: str) -> Fraction:
     return result
 
 
-def _parse_f(f_terms: Sequence) -> List[Term]:
+def _parse_f(f_terms: Sequence[Sequence[int | Fraction | str]]) -> list[Term]:
     """Gộp các số hạng cùng (k, p), bỏ số hạng triệt tiêu."""
     if not isinstance(f_terms, (list, tuple)) or not f_terms:
         raise MasterInputError("f(n) phải là danh sách khác rỗng các bộ (c, k, p).")
     if len(f_terms) > _MAX_TERMS:
         raise MasterInputError(f"f(n) có quá nhiều số hạng (tối đa {_MAX_TERMS}).")
-    total = {}
+    total: dict[tuple[Fraction, Fraction], Fraction] = {}
     for term in f_terms:
         if not isinstance(term, (list, tuple)) or len(term) != 3:
             raise MasterInputError("Mỗi số hạng của f(n) phải là bộ (c, k, p).")
@@ -86,7 +87,7 @@ def _log(x: Fraction) -> float:
     return math.log(x.numerator) - math.log(x.denominator)
 
 
-def _exact_critical(a: Fraction, b: Fraction) -> Optional[Fraction]:
+def _exact_critical(a: Fraction, b: Fraction) -> Fraction | None:
     """c* nếu là số hữu tỷ có mẫu <= 64, ngược lại None. Float chỉ để gợi ý ứng viên."""
     estimate = _log(a) / _log(b)
     for q in range(1, _MAX_DENOMINATOR + 1):
@@ -102,7 +103,7 @@ def _exp_text(e: Fraction) -> str:
     return str(e) if e >= 0 and e.denominator == 1 else f"({e})"
 
 
-def _growth(k_text: Optional[str], p: Fraction, latex: bool) -> str:
+def _growth(k_text: str | None, p: Fraction, latex: bool) -> str:
     """n^k * log(n)^p. k_text=None nghĩa là k = 0; "1" nghĩa là k = 1."""
     factors = []
     if k_text is not None:
@@ -121,13 +122,13 @@ def _growth(k_text: Optional[str], p: Fraction, latex: bool) -> str:
     return (r"\," if latex else "*").join(factors) or "1"
 
 
-def _power_text(k: Fraction, latex: bool) -> Optional[str]:
+def _power_text(k: Fraction, latex: bool) -> str | None:
     if k == 0:
         return None
     return str(k) if latex else _exp_text(k)
 
 
-def _f_text(terms: List[Term], latex: bool) -> str:
+def _f_text(terms: list[Term], latex: bool) -> str:
     text = ""
     for c, k, p in terms:
         growth, size = _growth(_power_text(k, latex), p, latex), abs(c)
@@ -149,13 +150,13 @@ class MasterResult:
     case: int                          # 1, 2 hoặc 3
     a: Fraction
     b: Fraction
-    f_terms: Tuple[Term, ...]          # số hạng trội đứng đầu
-    critical_exponent: Optional[Fraction]  # c* nếu hữu tỷ, ngược lại None
+    f_terms: tuple[Term, ...]          # số hạng trội đứng đầu
+    critical_exponent: Fraction | None  # c* nếu hữu tỷ, ngược lại None
     formula: str                       # vd "T(n) = Theta(n^2)"
     formula_latex: str
-    steps: Tuple[dict, ...]
+    steps: tuple[dict[str, Any], ...]
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Đúng hình dạng SolutionResult (Data Model bước 0)."""
         return {
             "status": "success",
@@ -167,7 +168,7 @@ class MasterResult:
         }
 
 
-def solve_master(a, b, f_terms: Sequence) -> MasterResult:
+def solve_master(a: int | Fraction | str, b: int | Fraction | str, f_terms: Sequence[Sequence[int | Fraction | str]]) -> MasterResult:
     """Điểm vào của M4.4."""
     a, b = _rational(a, "a"), _rational(b, "b")
     terms = _parse_f(f_terms)
@@ -200,9 +201,9 @@ def solve_master(a, b, f_terms: Sequence) -> MasterResult:
             f"(c* = {star_text}) nhưng lệch một thừa số logarit, rơi vào khe hở giữa "
             "các trường hợp của định lý. Hãy dùng cây đệ quy hoặc Akra–Bazzi.")
 
-    steps: List[dict] = []
+    steps: list[dict[str, Any]] = []
 
-    def add(kind: str, title: str, latex: str, explanation: str, **meta) -> None:
+    def add(kind: str, title: str, latex: str, explanation: str, **meta: object) -> None:
         steps.append({"index": len(steps) + 1, "kind": kind, "title": title, "latex": latex,
                       "explanation": explanation,
                       "meta": {key: str(value) for key, value in meta.items()}})

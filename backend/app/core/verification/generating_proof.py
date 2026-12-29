@@ -7,9 +7,8 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
-from ..classifier.classifier import Classification
 from .algebraic_proof import _component, _tuple
-from .request_proof import ProofProblem, _expr, _lit, _q, proof_problem, generate_request_lean
+from .request_proof import ProofProblem, _expr, _lit, _q, generate_request_lean
 
 MAX_GF_STATE = 10
 
@@ -32,10 +31,9 @@ class GeneratingProof:
                      for i in range(self.order))
 
 
-def generating_problem(c: Classification, data: Any) -> GeneratingProof:
-    if not isinstance(data, dict) or data.get('representation') != 'rational_generating_function':
+def generating_problem(p: ProofProblem, data: Any) -> GeneratingProof:
+    if not isinstance(data, dict) or data.get('exceptions') or data.get('representation', 'rational_generating_function') != 'rational_generating_function':
         raise ValueError('Expected rational generating-function metadata')
-    p = proof_problem(c, c.kind.value, [{'kind': 'final_formula', 'data': {'expression': []}}])
     if type(data.get('start')) is not int or data['start'] != p.start:
         raise ValueError('Candidate start does not match request')
     raw_n, raw_d = data['numerator'], data['denominator']
@@ -71,7 +69,7 @@ def _at(j: int) -> str:
     return 'n' if j == 0 else f'(n + {j})'
 
 
-def _linear(weights, values) -> str:
+def _linear(weights: tuple[Fraction, ...], values: list[str]) -> str:
     return ' + '.join(f'{_lit(q)} * {v}' for q,v in zip(weights, values) if q) or '(0 : ℚ)'
 
 
@@ -114,9 +112,9 @@ def generate_generating_lean(cert: GeneratingProof) -> str:
               f'  linear_combination {_lit(den[0])} * gf_recurrence n', '',
               f'theorem forcing_recurrence (n : Nat) : forcing (n + {m}) = '+_linear(feedback,[f'forcing {_at(i)}' for i in range(m)])+' := by',
               '  simp only [forcing, Nat.cast_add, pow_add] <;> norm_num <;> ring', '']
-    def rhs(name):
+    def rhs_expr(name: str) -> str:
         return " + ".join(f"{_lit(c)} * {name} {_at(k-i)}" for i,c in enumerate(p.coefficients,1)) + f" + forcing (n + {k})"
-    lines += [f'def residual (n : Nat) : ℚ := candidate (n + {k}) - ({rhs("candidate")})', '',
+    lines += [f'def residual (n : Nat) : ℚ := candidate (n + {k}) - ({rhs_expr("candidate")})', '',
               f'theorem residual_recurrence (n : Nat) : residual (n + {m}) = '+_linear(feedback,[f'residual {_at(i)}' for i in range(m)])+' := by']
     for j in range(k+1):
         lines += [f'  have hc{j} := gf_recurrence {_at(j)}']
@@ -140,7 +138,7 @@ def generate_generating_lean(cert: GeneratingProof) -> str:
     if nz:
         lines += ['    norm_num ['+', '.join(nz)+']']
     lines += ['',
-              f'def Sat (a : Nat → ℚ) : Prop := ∀ n : Nat, a (n + {k}) = {rhs("a")}', '',
+              f'def Sat (a : Nat → ℚ) : Prop := ∀ n : Nat, a (n + {k}) = {rhs_expr("a")}', '',
               'theorem candidate_step : Sat candidate := by', '  intro n',
               '  have h := residual_zero n', '  change residual n = 0 at h', '  unfold residual at h',
               '  exact sub_eq_zero.mp h', '']

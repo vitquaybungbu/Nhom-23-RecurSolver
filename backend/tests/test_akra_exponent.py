@@ -2,11 +2,16 @@ import math
 from fractions import Fraction as F
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.solvers.akra_exponent import (
-    AkraBazziInputError, AkraBazziNotApplicable, WIDTH, compare_with_p,
-    find_exponent, parse_branches,
+    WIDTH,
+    AkraBazziInputError,
+    AkraBazziNotApplicable,
+    compare_with_p,
+    find_exponent,
+    parse_branches,
 )
 
 

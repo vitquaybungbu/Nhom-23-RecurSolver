@@ -1,19 +1,29 @@
-"""M7.3: certify the exact rational power-sum interpretation of M4 root sums.
+"""M7-CP03: certificates for conjugate quadratic expressions in the current M4 wire format.
 
-The factor, weights and particular terms come from the returned solution.
-The recurrence and initial data come from the independent normalized request.
-No numerical root approximation or second solve is used.
+The interpretation uses rational Newton sums, not a formal complex embedding.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
+from math import comb
 from typing import Any
 
-from ..classifier.classifier import Classification
 from ..algebra.polynomial import Polynomial
 from ..algebra.polynomial_gcd import poly_gcd
 from ..algebra.rational import Rational
-from .request_proof import (MAX_ORDER, MAX_POWER, MAX_TERMS, ProofProblem, Term, _expr,
-                            _lit, _q, _term, proof_problem, generate_request_lean)
+from ..classifier.classifier import Classification
+from .request_proof import (
+    MAX_ORDER,
+    MAX_POWER,
+    MAX_TERMS,
+    ProofProblem,
+    Term,
+    _expr,
+    _lit,
+    _q,
+    _term,
+    generate_request_lean,
+    proof_problem,
+)
 
 
 @dataclass(frozen=True)
@@ -28,14 +38,83 @@ class AlgebraicProof:
     groups: tuple[RootGroup, ...]
 
 
+def _scalar(value: Any) -> tuple[Fraction, Fraction, int]:
+    if not isinstance(value, dict):
+        return _q(value), Fraction(0), 1
+    if set(value) != {'a', 'b', 'd'} or type(value['d']) is not int:
+        raise ValueError('Invalid quadratic scalar')
+    d = value['d']
+    if d in (0, 1) or abs(d) > 10**12:
+        raise ValueError('Unsupported radicand')
+    return _q(value['a']), _q(value['b']), d
+
+
+def _mul(x: tuple[Fraction, Fraction], y: tuple[Fraction, Fraction], d: int) -> tuple[Fraction, Fraction]:
+    a, b = x
+    c, e = y
+    return _q(a*c+d*b*e), _q(a*e+b*c)
+
+
+def algebraic_expression(p: ProofProblem, expression: Any) -> AlgebraicProof:
+    """Interpret actual M4 terms; require exact conjugate pairs, never re-solve."""
+    if not isinstance(expression, list) or len(expression) > MAX_TERMS:
+        raise ValueError('Unsupported expression size')
+    rational: list[Term] = []
+    pairs: dict[tuple[Fraction, Fraction, int, int], tuple[Fraction, Fraction]] = {}
+    for raw in expression:
+        a, b, d = _scalar(raw['base'])
+        c, e, f = _scalar(raw['coefficient'])
+        power = _term(1, raw['power'], 1).power
+        if not b:
+            if e:
+                raise ValueError('Nonrational weight on rational base')
+            rational.append(_term(c, power, a))
+            continue
+        if e and d != f:
+            raise ValueError('Mismatched quadratic fields')
+        key = (a, b, d, power)
+        if key in pairs:
+            raise ValueError('Duplicate algebraic term')
+        pairs[key] = (c, e)
+    if not pairs or len(pairs) > MAX_TERMS:
+        raise ValueError('Expected algebraic expression')
+    groups: dict[tuple[Fraction, Fraction, int], list[list[Fraction]]] = {}
+    for (a, b, d, power), (c, e) in pairs.items():
+        if pairs.get((a, -b, d, power)) != (c, -e):
+            raise ValueError('Missing conjugate term')
+        if b < 0:
+            continue
+        # Convert C*r^(start+t)*(start+t)^power into (u+v*r)*r^t.
+        shifted = (c, e)
+        for _ in range(p.start):
+            shifted = _mul(shifted, (a, b), d)
+        v = _q(shifted[1]/b)
+        u = _q(shifted[0]-a*v)
+        weights = groups.setdefault((a,b,d), [])
+        while len(weights) <= power:
+            weights.append([Fraction(0), Fraction(0)])
+        for j in range(power+1):
+            scale = comb(power,j)*p.start**(power-j)
+            weights[j][0] = _q(weights[j][0]+u*scale)
+            weights[j][1] = _q(weights[j][1]+v*scale)
+    if 2*sum(len(w) for w in groups.values()) > MAX_ORDER:
+        raise ValueError('Algebraic state too large')
+    result = tuple(RootGroup((_q(a*a-d*b*b), _q(-2*a), Fraction(1)),
+                             tuple(tuple(row) for row in weights))
+                   for (a,b,d), weights in sorted(groups.items()))
+    if any(not g.factor[0] for g in result):
+        raise ValueError('Zero root unsupported')
+    return AlgebraicProof(replace(p, candidate=tuple(rational)), result)
+
+
 def algebraic_problem(c: Classification, data: Any) -> AlgebraicProof:
     """Validate bounded, structured metadata; never parse display strings."""
     if not isinstance(data, dict) or data.get('representation') != 'algebraic_root_sum':
         raise ValueError('Expected algebraic root-sum metadata')
-    p = proof_problem(c, c.kind.value, [{'kind': 'final_formula', 'data': {'expression': []}}])
+    p = proof_problem(c, c.kind.value, [{'kind': 'final_formula', 'data': {'expression': [], 'start': data.get('start')}}])
     if type(data.get('start')) is not int or data['start'] != p.start:
         raise ValueError('Candidate start does not match request')
-    groups = []
+    groups: list[RootGroup] = []
     size = 0
     raw_groups = data['groups']
     if not isinstance(raw_groups, list) or not 1 <= len(raw_groups) <= MAX_ORDER:
@@ -62,7 +141,7 @@ def algebraic_problem(c: Classification, data: Any) -> AlgebraicProof:
         raise ValueError('Candidate dimension does not match recurrence order')
     # Independently validate the factorization contract before interpreting root sums.
     product = Polynomial([1])
-    seen = []
+    seen: list[Polynomial] = []
     for g in groups:
         f = Polynomial(Rational(q.numerator, q.denominator) for q in g.factor)
         if poly_gcd(f, f.derivative()).degree != 0 or any(poly_gcd(f, other).degree != 0 for other in seen):
@@ -71,7 +150,7 @@ def algebraic_problem(c: Classification, data: Any) -> AlgebraicProof:
         product *= f ** len(g.weights)
     if product != c.characteristic_polynomial():
         raise ValueError('Factors do not reconstruct the characteristic polynomial')
-    particular = []
+    particular: list[Term] = []
     raw_particular = data['particular']
     if not isinstance(raw_particular, list) or len(raw_particular) > MAX_TERMS:
         raise ValueError('Invalid particular terms')
@@ -117,9 +196,9 @@ def generate_algebraic_lean(cert: AlgebraicProof, *, use_shared_library: bool = 
     k = len(p.coefficients)
     lines = ['import Mathlib', *(['import Recursolver.LinearUniqueness'] if use_shared_library else []),
              '', 'namespace RecurSolverRequest', '']
-    components = []
-    simp_defs = []
-    shifts = []
+    components: list[str] = []
+    simp_defs: list[str] = []
+    shifts: list[str] = []
     for idx, group in enumerate(cert.groups):
         f = group.factor
         d = len(f)-1
@@ -148,9 +227,9 @@ def generate_algebraic_lean(cert: AlgebraicProof, *, use_shared_library: bool = 
                 if q:
                     components.append(f'({_lit(q)} * (t : ℚ)^{j} * {_component(state+" t",i,d)})')
     components.append(_expr(p.candidate, f'(t + {p.start})'))
-    def at(j):
+    def at(j: int) -> str:
         return 'n' if j == 0 else f'(n + {j})'
-    def rhs(name):
+    def rhs(name: str) -> str:
         return ' + '.join(f'{_lit(c)} * {name} {at(k-i)}' for i,c in enumerate(p.coefficients,1)) + f' + forcing (n + {k})'
     lines += ['def candidate (t : Nat) : ℚ := ' + ' + '.join(components),
               f'def forcing (t : Nat) : ℚ := {_expr(p.forcing, f"(t + {p.start})")}', '',

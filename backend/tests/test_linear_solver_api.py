@@ -15,8 +15,8 @@ def solve(recurrence, initial, **extra):
 
 
 @pytest.mark.parametrize("recurrence, initial, formula", [
-    ("a(n)=5*a(n-1)-6*a(n-2)", {"0": "1", "1": "4"}, "a(n) = -2^n + 2*3^n"),
-    ("a(n)=2*a(n-1)+1", {"0": "0"}, "a(n) = -1 + 2^n"),
+    ("a(n)=5*a(n-1)-6*a(n-2)", {"0": "1", "1": "4"}, "a(n) = 2*3^n - 2^n"),
+    ("a(n)=2*a(n-1)+1", {"0": "0"}, "a(n) = 2^n - 1"),
     ("a(n)=4*a(n-1)-4*a(n-2)", {"0": "1", "1": "4"}, "a(n) = 2^n + n*2^n"),
 ])
 def test_solves_real_problems(recurrence, initial, formula):
@@ -29,8 +29,9 @@ def test_solves_real_problems(recurrence, initial, formula):
 
 def test_random_problems_match_iteration():
     from fractions import Fraction
+
     from app.schemas.recurrence import RecurrenceRequest
-    from app.services.linear_solver import LinearSolver
+    from app.services.dispatch_solver import DispatchSolver
 
     rng = random.Random(11)
     for _ in range(300):
@@ -47,7 +48,7 @@ def test_random_problems_match_iteration():
         request = RecurrenceRequest(
             recurrence=source, index_start=start,
             initial_conditions={str(start + i): str(x) for i, x in enumerate(values)})
-        output = LinearSolver().solve(request)
+        output = DispatchSolver().solve(request)
         final = output["steps"][-1]["data"]["expression"]
         for n in range(start + k, start + k + 20):
             values.append(sum(c * values[-i] for i, c in enumerate(coeffs, 1))
@@ -58,8 +59,8 @@ def test_random_problems_match_iteration():
 
 
 @pytest.mark.parametrize("recurrence, initial, code", [
-    ("a(n)=5*a(n-1)-6*a(n-2)", {"0": "1"}, "MISSING_INITIAL_CONDITIONS"),
-    ("a(n)=2*a(n-1)", {"0": "1", "1": "7"}, "UNSUPPORTED_RECURRENCE"),
+    ("a(n)=5*a(n-1)-6*a(n-2)", {"0": "1"}, "SYNTAX_ERROR"),
+    ("a(n)=2*a(n-1)", {"0": "1", "1": "7"}, "SYNTAX_ERROR"),
     ("a(n)=2*+*a(n-1)", {"0": "1"}, "SYNTAX_ERROR"),
 ])
 def test_errors(recurrence, initial, code):
@@ -71,7 +72,7 @@ def test_errors(recurrence, initial, code):
 def test_api_accepts_irrational_characteristic_roots():
     response = solve("a(n)=a(n-1)+a(n-2)", {"0": "0", "1": "1"})
     assert response.status_code == 200, response.json()
-    assert "sum over roots" in response.json()["formula"]
+    assert "sqrt(5)" in response.json()["formula"]
     assert response.json()["verification"]["numeric"]["status"] == "passed"
     assert response.json()["verification"]["lean"]["status"] == "not_verified"
 

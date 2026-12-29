@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:18873",
+  "checks": [],
+  "status": "failed",
+  "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:18873/\nCall log:\n  - navigating to \"http://127.0.0.1:18873/\", waiting until \"domcontentloaded\"\n",
+  "interpretation": "Infrastructure unavailable: Chromium policy blocked local URL before any check. Temporary TS bundle, not Vite production build."
+}

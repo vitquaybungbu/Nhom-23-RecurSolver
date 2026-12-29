@@ -17,13 +17,13 @@ tăng theo độ dài của phân số trung gian.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from fractions import Fraction
-from typing import List, Optional, Sequence
 
 from .validation import SequenceInputError, parse_terms
 
 
-def berlekamp_massey(terms: Sequence, max_order: Optional[int] = None) -> List[Fraction]:
+def berlekamp_massey(terms: Sequence[int | Fraction | str], max_order: int | None = None) -> list[Fraction]:
     """Trả về [c_1, ..., c_L].
 
     max_order: dừng sớm với SequenceInputError nếu L vượt giới hạn

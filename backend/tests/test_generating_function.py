@@ -1,8 +1,8 @@
-from app.core.algebra.rational import Rational
-from app.core.parser.errors import ParseError
 import pytest
 
+from app.core.algebra.rational import Rational
 from app.core.classifier.classifier import classify_source
+from app.core.parser.errors import ParseError
 from app.core.solvers.generating_function import solve_generating_function
 
 

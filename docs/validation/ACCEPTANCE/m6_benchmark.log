@@ -1,0 +1,4 @@
+k=2: before 0.0002s, after 0.0002s, matrix 0.0002s
+k=10: before 0.0013s, after 0.0010s, matrix 0.0060s
+k=50: before 0.0257s, after 0.0171s, matrix 0.5928s
+k=100: before 0.0805s, after 0.0655s, matrix 4.7704s

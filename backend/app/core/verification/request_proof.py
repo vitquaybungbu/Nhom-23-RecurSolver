@@ -3,9 +3,10 @@
 The recurrence and initial values come from the normalized request, never from
 solver explanation steps. Only the candidate expression comes from the solver.
 """
+from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Sequence
+from typing import Any
 
 from ..classifier.classifier import Classification, RecurrenceType
 from .lean_generator import ClosedForm, LeanNotSupported, generate_lean
@@ -33,23 +34,23 @@ class ProofProblem:
     candidate: tuple[Term, ...]
 
 
-def _q(value) -> Fraction:
+def _q(value: Any) -> Fraction:
     # Never interpolate arbitrary user strings into Lean source.
-    if type(value) not in (str, int, Fraction):
-        raise ValueError('Expected exact rational')
+    if isinstance(value, bool) or not isinstance(value, (str, int, Fraction)):
+        raise TypeError('Expected exact rational')
     q = Fraction(value)
     if max(abs(q.numerator).bit_length(), q.denominator.bit_length()) > MAX_BITS:
         raise ValueError('Rational exceeds proof size limit')
     return q
 
 
-def _term(coefficient, power, base) -> Term:
-    if type(power) is not int or not 0 <= power <= MAX_POWER:
+def _term(coefficient: Any, power: Any, base: Any) -> Term:
+    if isinstance(power, bool) or not isinstance(power, int) or not 0 <= power <= MAX_POWER:
         raise ValueError('Unsupported polynomial degree')
     return Term(_q(coefficient), power, _q(base))
 
 
-def proof_problem(c: Classification, method: str, steps: Sequence[dict]) -> ProofProblem:
+def proof_problem(c: Classification, method: str, steps: Sequence[dict[str, Any]]) -> ProofProblem:
     """Build a certificate input; reject ambiguous or unsupported solver output."""
     if c.kind not in (RecurrenceType.LINEAR_HOMOGENEOUS, RecurrenceType.LINEAR_NON_HOMOGENEOUS) or method != c.kind.value:
         raise ValueError('Unsupported recurrence or mismatched method')
@@ -58,13 +59,15 @@ def proof_problem(c: Classification, method: str, steps: Sequence[dict]) -> Proo
     if not 1 <= k <= MAX_ORDER or c.problem.order != k or not given:
         raise ValueError('Unsupported order')
     start = min(given)
-    if not 0 <= start <= MAX_INDEX or not k <= len(given) <= MAX_TERMS:
+    if not 0 <= start <= MAX_INDEX or len(given) != k:
         raise ValueError('Unsupported initial indices')
     if sorted(given) != list(range(start, start + len(given))) or c.valid_from != start + k:
         raise ValueError('Nonconsecutive or inconsistent initial conditions')
     final = [s['data'] for s in steps if s['kind'] == 'final_formula']
     if len(final) != 1 or 'symbolic_expression' in final[0] or 'symbolic_latex' in final[0]:
         raise ValueError('Expected one exact exponential-polynomial formula')
+    if final[0].get("start", 0) != start or final[0].get("exceptions"):
+        raise ValueError("Unsupported candidate domain or exceptional terms")
     expression = final[0]['expression']
     if not isinstance(expression, list) or len(expression) > MAX_TERMS:
         raise ValueError('Unsupported candidate size')
@@ -93,9 +96,9 @@ def generate_request_lean(p: ProofProblem, *, use_shared_library: bool = False) 
     f(t) represents the original a(start+t); no finite-sample claim is used.
     """
     k = len(p.coefficients)
-    def at(j):
+    def at(j: int) -> str:
         return 'n' if j == 0 else f'(n + {j})'
-    def rhs(f):
+    def rhs(f: str) -> str:
         return ' + '.join(f'{_lit(c)} * {f} {at(k-i)}' for i, c in enumerate(p.coefficients, 1)) + f' + forcing (n + {k})'
     lines = ['import Mathlib', *(['import Recursolver.LinearUniqueness'] if use_shared_library else []), '', 'namespace RecurSolverRequest', '',
              f'def candidate (t : Nat) : ℚ := {_expr(p.candidate, f"(t + {p.start})")}',
@@ -122,7 +125,7 @@ def generate_request_lean(p: ProofProblem, *, use_shared_library: bool = False) 
                           '      simpa only [Nat.add_zero] using h 0 (by omega)']
             else:
                 lines += [f'    have h{i} : a (n + {i}) = candidate (n + {i}) := h {i} (by omega)']
-        lines += [f'    rw [ha n, candidate_step n, ' + ', '.join(f'h{i}' for i in range(k)) + ']',
+        lines += ['    rw [ha n, candidate_step n, ' + ', '.join(f'h{i}' for i in range(k)) + ']',
                   '', 'end RecurSolverRequest', '']
         return '\n'.join(lines)
     equalities = ' ∧ '.join(f'a {at(j)} = candidate {at(j)}' for j in range(k))
@@ -134,7 +137,7 @@ def generate_request_lean(p: ProofProblem, *, use_shared_library: bool = False) 
     else:
         lines += ['      have h0 := ih']
     lines += [f'      have hk : a (n + {k}) = candidate (n + {k}) := by',
-              f'        rw [ha n, candidate_step n, ' + ', '.join(f'h{i}' for i in range(k)) + ']',
+              '        rw [ha n, candidate_step n, ' + ', '.join(f'h{i}' for i in range(k)) + ']',
               '      exact ' + ('hk' if k == 1 else '⟨' + ', '.join([*(f'h{i}' for i in range(1,k)), 'hk']) + '⟩'),
               '  intro n', '  exact ' + ('block n' if k == 1 else '(block n).1'), '', 'end RecurSolverRequest', '']
     return '\n'.join(lines)
@@ -145,7 +148,7 @@ def generate_core_lean(p: ProofProblem) -> str:
     if p.start or p.forcing or len(p.initial) != len(p.coefficients):
         raise LeanNotSupported('scope', 'Core-only Lean supports zero-start homogeneous cases with k initial values.')
     # The old generator assumes nonzero integer roots and unique (root, power).
-    total = {}
+    total: dict[tuple[int, int], Fraction] = {}
     for t in p.candidate:
         if t.base.denominator != 1 or not t.base or t.power >= MAX_ORDER:
             raise LeanNotSupported('scope', 'Core-only Lean requires nonzero integer bases and small powers.')

@@ -11,9 +11,9 @@ chúng cũng vậy, (4) hai dãy thỏa truy hồi và trùng k giá trị đầ
 from __future__ import annotations
 
 import math
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import List, Sequence, Tuple
 
 from ..fast_compute import validate_input
 
@@ -35,24 +35,24 @@ class LeanNotSupported(ValueError):
 
 @dataclass(frozen=True)
 class ClosedForm:
-    roots: Tuple[int, ...]
-    constants: Tuple[Fraction, ...]
-    powers: Tuple[int, ...] = ()      # rỗng = toàn 0
+    roots: tuple[int, ...]
+    constants: tuple[Fraction, ...]
+    powers: tuple[int, ...] = ()      # rỗng = toàn 0
     # a_n = tổng constants[i] * n^powers[i] * roots[i]^n  (nghiệm bội thì root lặp lại)
 
 
-def _integers(values: Sequence, name: str) -> List[int]:
+def _integers(values: Sequence[int | Fraction], name: str) -> list[int]:
     result = []
     for v in values:
         if Fraction(v).denominator != 1:
             raise LeanNotSupported("not_integer", f"{name} phải nguyên.")
-        if abs(v) > MAX_VALUE:
+        if abs(int(v)) > MAX_VALUE:
             raise LeanNotSupported("too_large", f"{name} vượt quá {MAX_VALUE}.")
         result.append(int(v))
     return result
 
 
-def _check(coeffs: Sequence, init: Sequence) -> Tuple[List[int], List[int]]:
+def _check(coeffs: Sequence[int | Fraction], init: Sequence[int | Fraction]) -> tuple[list[int], list[int]]:
     validate_input(coeffs, init, n=0)     # dùng chung quy tắc với M6
     if len(coeffs) > MAX_ORDER:
         raise LeanNotSupported("order", f"Chỉ hỗ trợ cấp <= {MAX_ORDER}.")
@@ -62,17 +62,17 @@ def _check(coeffs: Sequence, init: Sequence) -> Tuple[List[int], List[int]]:
     return c, a0
 
 
-def _char_poly(c: List[int], x: int) -> int:
+def _char_poly(c: list[int], x: int) -> int:
     value = 1
     for ci in c:
         value = value * x - ci
     return value
 
 
-def integer_roots(c: List[int]) -> List[int]:
+def integer_roots(c: list[int]) -> list[int]:
     """Các nghiệm nguyên khác nhau: phải là ước của c_k."""
     last = abs(c[-1])
-    divisors = set()
+    divisors: set[int] = set()
     for d in range(1, math.isqrt(last) + 1):
         if last % d == 0:
             divisors.update((d, last // d))
@@ -80,7 +80,7 @@ def integer_roots(c: List[int]) -> List[int]:
     return [r for r in candidates if _char_poly(c, r) == 0]
 
 
-def root_multiplicities(c: List[int]) -> List[Tuple[int, int]]:
+def root_multiplicities(c: list[int]) -> list[tuple[int, int]]:
     """[(nghiệm nguyên, bội)], đếm bội bằng chia Horner liên tiếp."""
     poly = [1] + [-ci for ci in c]                 # bậc cao đến thấp
     result = []
@@ -97,7 +97,7 @@ def root_multiplicities(c: List[int]) -> List[Tuple[int, int]]:
     return result
 
 
-def _solve_constants(basis: List[Tuple[int, int]], init: List[int]) -> List[Fraction]:
+def _solve_constants(basis: list[tuple[int, int]], init: list[int]) -> list[Fraction]:
     """Giải tổng x_i * n^j_i * r_i^n = a_n, n = 0..k-1 (Gauss-Jordan, ma trận khả nghịch)."""
     k = len(basis)
     m = [[Fraction(n ** j * r ** n) for r, j in basis] + [Fraction(init[n])] for n in range(k)]
@@ -111,7 +111,7 @@ def _solve_constants(basis: List[Tuple[int, int]], init: List[int]) -> List[Frac
     return [row[k] for row in m]
 
 
-def closed_form(coeffs: Sequence, init: Sequence) -> ClosedForm:
+def closed_form(coeffs: Sequence[int | Fraction], init: Sequence[int | Fraction]) -> ClosedForm:
     """Tạm dùng cho đến khi M4 tuyến tính xong; khi đó M4 cung cấp ClosedForm."""
     c, a0 = _check(coeffs, init)
     basis = [(r, j) for r, count in root_multiplicities(c) for j in range(count)]
@@ -125,7 +125,7 @@ def _lit(v: int) -> str:
     return str(v) if v >= 0 else f"({v})"
 
 
-def generate_lean(coeffs: Sequence, init: Sequence, form: ClosedForm | None = None,
+def generate_lean(coeffs: Sequence[int | Fraction], init: Sequence[int | Fraction], form: ClosedForm | None = None,
                   namespace: str = "RecurSolver") -> str:
     """Trả về nội dung tệp .lean. `form` sai thì Lean sẽ từ chối, không phải Python."""
     c, a0 = _check(coeffs, init)
@@ -133,7 +133,7 @@ def generate_lean(coeffs: Sequence, init: Sequence, form: ClosedForm | None = No
     k = len(c)
     d = math.lcm(*(q.denominator for q in form.constants))
     # Gom theo nghiệm: {r: [(j, D*hằng số)]} cho các số hạng n^j * r^n.
-    groups = {}
+    groups: dict[int, list[tuple[int, int]]] = {}
     for r, j, q in zip(form.roots, form.powers or (0,) * len(form.roots), form.constants):
         groups.setdefault(r, []).append((j, int(q * d)))
     rhs = " + ".join(_term(r, parts, "n", "n") for r, parts in groups.items()) or "0"
@@ -156,11 +156,15 @@ def generate_lean(coeffs: Sequence, init: Sequence, form: ClosedForm | None = No
         if all(j == 0 for j, _ in parts):
             lines += [f"  sat_geo {_lit(parts[0][1])} {_lit(r)} (by decide)", ""]
         else:                                   # nghiệm bội: đẳng thức đa thức theo n
-            shifted = lambda j: _term(r, parts, f"(n+{j} : Nat)" if j else "n",
-                                      _at(j))
+            def shifted(j: int, r: int=r, parts: list[tuple[int, int]]=parts) -> str:
+                return _term(r, parts, f"(n+{j} : Nat)" if j else "n", _at(j))
+
+            def wrapped_shift(j: int, shift: Callable[[int], str] = shifted) -> str:
+                return f"({shift(j)})"
+
             lines[-1] += " by"
             lines += ["  intro n",
-                      f"  show {shifted(k)} = {_combine(c, lambda j: f'({shifted(j)})')}",
+                      f"  show {shifted(k)} = {_combine(c, wrapped_shift)}",
                       "  simp only [Int.pow_add, Int.natCast_add]",
                       f"  generalize ({_lit(r)} : Int)^n = p",
                       "  generalize (n : Int) = x",
@@ -183,7 +187,7 @@ def generate_lean(coeffs: Sequence, init: Sequence, form: ClosedForm | None = No
     return "\n".join(lines)
 
 
-def _term(r: int, parts, index: str, exponent: str) -> str:
+def _term(r: int, parts: list[tuple[int, int]], index: str, exponent: str) -> str:
     """(m0 + m1*n + m2*n^2 ...) * r^n; chỉ có m0 thì viết m0 * r^n."""
     power = f"({_lit(r)} : Int)^{exponent}"
     if all(j == 0 for j, _ in parts):
@@ -199,19 +203,20 @@ def _at(j: int) -> str:
     return f"(n+{j})" if j else "n"
 
 
-def _combine(c: List[int], term) -> str:
+def _combine(c: list[int], term: Callable[[int], str]) -> str:
     """c_1*term(k-1) + ... + c_k*term(0)."""
     k = len(c)
     return " + ".join(f"{_lit(ci)} * {term(k - i)}" for i, ci in enumerate(c, 1))
 
 
-def _general_lemmas(c: List[int], d: int) -> List[str]:
+def _general_lemmas(c: list[int], d: int) -> list[str]:
     """Bổ đề chung, f và r là BIẾN nên Lean không phải tính số lớn hay khai triển a.
 
     Không dùng omega: chỉ viết lại và so khớp giao hoán, kết hợp (ac_rfl).
     """
     k = len(c)
-    of = lambda name: _combine(c, lambda j: f"{name} {_at(j)}")
+    def of(name: str) -> str:
+        return _combine(c, lambda j: f"{name} {_at(j)}")
     scaled = _combine(c, lambda j: f"({d} * f {_at(j)})")
     summed = _combine(c, lambda j: f"(f {_at(j)} + g {_at(j)})")
     geo = _combine(c, lambda j: f"(m * r^{_at(j)})")
@@ -220,22 +225,22 @@ def _general_lemmas(c: List[int], d: int) -> List[str]:
                       for i, ci in enumerate(c, 1))
 
     lines = [f"def Sat (f : Nat → Int) : Prop := ∀ n : Nat, f (n+{k}) = {of('f')}", "",
-             "theorem sat_scale {f : Nat → Int} (hf : Sat f) : "
-             f"Sat (fun n => {d} * f n) := by",
+             ("theorem sat_scale {f : Nat → Int} (hf : Sat f) : "
+             f"Sat (fun n => {d} * f n) := by"),
              "  intro n",
              f"  show {d} * f (n+{k}) = {scaled}",
              "  rw [hf n]",
              "  try simp only [Int.mul_add]",
              "  try ac_rfl", "",
-             "theorem sat_add {f g : Nat → Int} (hf : Sat f) (hg : Sat g) : "
-             "Sat (fun n => f n + g n) := by",
+             ("theorem sat_add {f g : Nat → Int} (hf : Sat f) (hg : Sat g) : "
+             "Sat (fun n => f n + g n) := by"),
              "  intro n",
              f"  show f (n+{k}) + g (n+{k}) = {summed}",
              "  rw [hf n, hg n]",
              "  try simp only [Int.mul_add]",
              "  try ac_rfl", "",
-             f"theorem sat_geo (m r : Int) (h : r^{k} = {char}) : "
-             "Sat (fun n => m * r^n) := by",
+             (f"theorem sat_geo (m r : Int) (h : r^{k} = {char}) : "
+             "Sat (fun n => m * r^n) := by"),
              "  intro n",
              f"  show m * r^(n+{k}) = {geo}",
              "  simp only [Int.pow_add]",
@@ -244,7 +249,8 @@ def _general_lemmas(c: List[int], d: int) -> List[str]:
              "  try ac_rfl", ""]
 
     # Hai dãy cùng thỏa truy hồi và trùng k giá trị đầu thì trùng nhau.
-    same = lambda j: f"f {_at(j)} = g {_at(j)}"
+    def same(j: int) -> str:
+        return f"f {_at(j)} = g {_at(j)}"
     block = " ∧ ".join(same(j) for j in range(k))
     hyps = " ".join(f"(b{j} : f {j} = g {j})" for j in range(k))
     es = [f"e{j}" for j in range(k)]

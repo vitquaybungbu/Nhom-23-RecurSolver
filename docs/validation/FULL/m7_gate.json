@@ -1,0 +1,8 @@
+{
+  "cases": [],
+  "accepted": 0,
+  "expected": 120,
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "error": "lake missing; install elan and pinned toolchain",
+  "exit": 2
+}

@@ -1,12 +1,15 @@
-import math
-from functools import lru_cache
+from functools import cache
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.solvers import (
-    AkraBazziInputError, AkraBazziNotApplicable, MasterNotApplicable,
-    solve_akra_bazzi, solve_master,
+    AkraBazziInputError,
+    AkraBazziNotApplicable,
+    MasterNotApplicable,
+    solve_akra_bazzi,
+    solve_master,
 )
 
 
@@ -60,7 +63,7 @@ def test_agrees_with_master(m, b, k, q):
 
 
 def test_against_direct_recursion_with_floor():
-    @lru_cache(maxsize=None)
+    @cache
     def T(n):
         return 1 if n < 10 else T(n // 5) + T(7 * n // 10) + n
 

@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:4173",
+  "checks": [
+    "solve_and_steps",
+    "export_json",
+    "infer_transfer_compute",
+    "holdout_rejects_transfer",
+    "invalid_input"
+  ],
+  "status": "passed"
+}

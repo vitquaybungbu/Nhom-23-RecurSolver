@@ -7,8 +7,8 @@ Quy ước dùng xuyên suốt toàn bộ module:
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from fractions import Fraction
-from typing import Optional, Sequence
 
 
 class RecurrenceInputError(ValueError):
@@ -16,10 +16,10 @@ class RecurrenceInputError(ValueError):
 
 
 def validate_input(
-    coeffs: Sequence,
-    init: Sequence,
+    coeffs: Sequence[int | Fraction],
+    init: Sequence[int | Fraction],
     n: int,
-    mod: Optional[int] = None,
+    mod: int | None = None,
 ) -> None:
     """Ném RecurrenceInputError nếu dữ liệu vào sai. Không sửa dữ liệu."""
     if len(coeffs) < 1:
@@ -35,14 +35,13 @@ def validate_input(
     validate_numbers("điều kiện đầu", init, mod)
 
 
-def validate_modulus(mod: Optional[int]) -> None:
+def validate_modulus(mod: int | None) -> None:
     """mod là None hoặc số nguyên dương."""
-    if mod is not None:
-        if isinstance(mod, bool) or not isinstance(mod, int) or mod < 1:
-            raise RecurrenceInputError("Modulo phải là số nguyên dương.")
+    if mod is not None and (isinstance(mod, bool) or not isinstance(mod, int) or mod < 1):
+        raise RecurrenceInputError("Modulo phải là số nguyên dương.")
 
 
-def validate_numbers(name: str, values: Sequence, mod: Optional[int] = None) -> None:
+def validate_numbers(name: str, values: Sequence[int | Fraction], mod: int | None = None) -> None:
     """Có mod: chỉ nhận int. Không mod: nhận int hoặc Fraction (không float)."""
     allowed = int if mod is not None else (int, Fraction)
     for v in values:

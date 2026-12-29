@@ -21,7 +21,8 @@ from __future__ import annotations
 
 from .ast import BinOp, Call, Equation, Expr, Neg, Num, Var
 from .errors import ParseError
-from .tokenizer import Token, TokenKind as K, tokenize
+from .tokenizer import Token, tokenize
+from .tokenizer import TokenKind as K
 
 MAX_DEPTH = 100
 
@@ -59,7 +60,8 @@ class _Parser:
         return node
 
     def program(self) -> list[Equation]:
-        if self.cur.kind is K.END:
+        first_kind = self.cur.kind
+        if first_kind is K.END:
             raise ParseError("chua nhap gi", 0)
         equations = [self.equation()]
         while self.cur.kind is K.SEP:

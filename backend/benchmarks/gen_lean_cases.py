@@ -7,27 +7,23 @@ Mỗi ca được đối chiếu 100 số hạng với M6 trước khi ghi ra (y
 from __future__ import annotations
 
 import random
-from dataclasses import replace
 import sys
 from fractions import Fraction
 from pathlib import Path
 
 from app.core.fast_compute import first_terms
-from app.core.verification import generate_lean, run_lean
-from app.core.verification.lean_generator import ClosedForm
-from app.core.verification.request_proof import proof_problem
-from app.core.algebra.rational import Rational
-from app.core.classifier.classifier import classify
-from app.core.parser.validator import process
+from app.core.verification.request_proof import generate_request_lean
 from app.schemas.recurrence import RecurrenceRequest
 from app.services.dispatch_solver import DispatchSolver
+from app.services.request_verification import request_problem, mathlib_project, shared_library_built
 from app.services.solver import SolverOutput
+from app.core.verification import run_lean
 
 SEED = 2026
 PER_ORDER = {1: 10, 2: 45, 3: 35, 4: 20, 5: 7, 6: 3}   # tổng 120
 ROOTS = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]
 OUTPUT = Path(__file__).with_name("lean_cases.lean")
-HEADER = "-- Sinh tự động bởi RecurSolver (M7). Chỉ dùng Lean 4 lõi."
+
 
 
 def coeffs_from_roots(roots):
@@ -56,51 +52,51 @@ def cases(seed: int = SEED):
 
 
 def solve_case(coeffs, init):
-    """Lay dung cong thuc M4 tu request, khong giai lai bang closed_form cua M7."""
     rhs = ''.join(f'{c:+d}*a(n-{i})' for i, c in enumerate(coeffs, 1) if c)
-    recurrence = 'a(n)=' + rhs.lstrip('+')
-    req = RecurrenceRequest(recurrence=recurrence,
+    req = RecurrenceRequest(recurrence='a(n)=' + rhs.lstrip('+'),
                             initial_conditions={str(i): str(v) for i, v in enumerate(init)})
-    result = SolverOutput.model_validate(DispatchSolver().solve(req))
-    c = classify(replace(process(recurrence), initial_conditions={
-        i: Rational(v) for i, v in enumerate(init)}))
-    problem = proof_problem(c, result.method, result.steps)
-    if problem.coefficients != tuple(map(Fraction, coeffs)) or problem.initial != tuple(map(Fraction, init)):
-        raise AssertionError('Request changed during normalization')
-    if problem.forcing or problem.start or any(t.base.denominator != 1 or t.power for t in problem.candidate):
-        raise AssertionError('Benchmark requires distinct integer roots and zero start')
-    terms = sorted(problem.candidate, key=lambda t: t.base)
-    return ClosedForm(tuple(int(t.base) for t in terms),
-                      tuple(t.coefficient for t in terms), tuple(t.power for t in terms))
+    output = SolverOutput.model_validate(DispatchSolver().solve(req))
+    problem = request_problem(req, output)
+    if (problem.coefficients != tuple(map(Fraction, coeffs)) or
+            problem.initial != tuple(map(Fraction, init)) or problem.start or problem.forcing):
+        raise AssertionError('Unexpected normalized request')
+    return problem
 
 
-def check_numeric(coeffs, init, count: int = 100, *, form=None) -> bool:
-    if form is None:
-        form = solve_case(coeffs, init)
-    return all(sum(q * Fraction(r) ** n for r, q in zip(form.roots, form.constants)) == term
-               for n, term in enumerate(first_terms(coeffs, init, count)))
+def check_numeric(coeffs, init, count=100, *, problem=None):
+    p = problem if problem is not None else solve_case(coeffs, init)
+    return all(sum(t.coefficient * n ** t.power * t.base ** n for t in p.candidate) == value
+               for n, value in enumerate(first_terms(coeffs, init, count)))
+
+
+def build_cases():
+    for i, (coeffs, init) in enumerate(cases(), 1):
+        p = solve_case(coeffs, init)
+        if not check_numeric(coeffs, init, problem=p):
+            raise AssertionError(f'Case {i}: numeric mismatch')
+        source = generate_request_lean(p, use_shared_library=True)
+        yield f'Case{i:03d}', source.replace('RecurSolverRequest', f'Case{i:03d}')
 
 
 def build() -> str:
-    parts = [HEADER]
-    for i, (coeffs, init) in enumerate(cases(), 1):
-        form = solve_case(coeffs, init)
-        if not check_numeric(coeffs, init, form=form):
-            raise AssertionError(f"Ca {i}: công thức không khớp M6")
-        parts.append(generate_lean(coeffs, init, form=form, namespace=f"Case{i:03d}").split("\n", 1)[1])
-    return "\n".join(parts)
+    parts = ['import Mathlib', 'import Recursolver.LinearUniqueness']
+    for _, source in build_cases():
+        parts.append('\n'.join(line for line in source.splitlines() if not line.startswith('import ')))
+    return '\n'.join(parts) + '\n'
 
 
 def main() -> None:
     text = build()
-    OUTPUT.write_text(text, encoding="utf-8")
-    print(f"Đã ghi {len(cases())} ca vào {OUTPUT.name}")
-    if "--check" in sys.argv:
-        result = run_lean(text, timeout=600)
-        print("Chưa chạy được Lean." if result is None else result)
-        if result is None or not result['compiled'] or result['has_sorry']:
+    OUTPUT.write_text(text, encoding='utf-8')
+    print(f'Generated {len(cases())} cases in {OUTPUT.name}')
+    if '--check' in sys.argv:
+        project, command = mathlib_project()
+        if not command or not shared_library_built(project):
+            raise SystemExit(2)
+        result = run_lean(text, command, timeout=1800, cwd=project)
+        if result != {'compiled': True, 'has_sorry': False}:
             raise SystemExit(1)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

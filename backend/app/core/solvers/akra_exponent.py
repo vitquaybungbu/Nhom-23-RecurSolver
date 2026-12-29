@@ -12,10 +12,10 @@ và tăng độ chính xác đến khi dấu vượt hẳn sai số.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal, localcontext
 from fractions import Fraction
-from typing import Optional, Sequence, Tuple
 
 from .master import MasterInputError, _rational
 
@@ -25,7 +25,7 @@ MAX_P = 1000
 _MAX_DENOMINATOR = 64         # tìm p hữu tỷ với mẫu tối đa
 _PRECISIONS = (50, 100, 200, 400, 800)
 
-Term = Tuple[Fraction, Fraction]  # (a_i, b_i)
+Term = tuple[Fraction, Fraction]  # (a_i, b_i)
 
 
 class AkraBazziInputError(ValueError):
@@ -46,13 +46,13 @@ class AkraBazziNotApplicable(ValueError):
         self.message = message
 
 
-def parse_branches(branches: Sequence) -> Tuple[Term, ...]:
+def parse_branches(branches: Sequence[Sequence[int | Fraction | str]]) -> tuple[Term, ...]:
     """[(a_i, b_i), ...] -> bộ Fraction đã gộp các nhánh cùng b_i."""
     if not isinstance(branches, (list, tuple)) or not branches:
         raise AkraBazziInputError("Cần danh sách khác rỗng các bộ (a_i, b_i).")
     if len(branches) > MAX_TERMS:
         raise AkraBazziInputError(f"Quá nhiều số hạng đệ quy (tối đa {MAX_TERMS}).")
-    total = {}
+    total: dict[Fraction, Fraction] = {}
     for branch in branches:
         if not isinstance(branch, (list, tuple)) or len(branch) != 2:
             raise AkraBazziInputError("Mỗi nhánh phải là bộ (a_i, b_i).")
@@ -68,7 +68,7 @@ def parse_branches(branches: Sequence) -> Tuple[Term, ...]:
     return tuple((a, b) for b, a in sorted(total.items(), reverse=True))
 
 
-def _integer_root(n: int, v: int) -> Optional[int]:
+def _integer_root(n: int, v: int) -> int | None:
     """Số nguyên r với r^v = n (n >= 1), hoặc None."""
     if n == 1 or v == 1:
         return n
@@ -83,7 +83,7 @@ def _integer_root(n: int, v: int) -> Optional[int]:
     return r if r ** v == n else None
 
 
-def _exact_sum(k: Fraction, terms: Tuple[Term, ...]) -> Optional[Fraction]:
+def _exact_sum(k: Fraction, terms: tuple[Term, ...]) -> Fraction | None:
     """S(k) dạng Fraction nếu mọi b_i^k hữu tỷ, ngược lại None."""
     total = Fraction(0)
     for a, b in terms:
@@ -95,7 +95,7 @@ def _exact_sum(k: Fraction, terms: Tuple[Term, ...]) -> Optional[Fraction]:
     return total
 
 
-def compare_with_p(k: Fraction, terms: Tuple[Term, ...]) -> int:
+def compare_with_p(k: Fraction, terms: tuple[Term, ...]) -> int:
     """Dấu của k - p: -1, 0, 1. `terms` là kết quả của parse_branches."""
     exact = _exact_sum(k, terms)
     if exact is not None:
@@ -103,9 +103,10 @@ def compare_with_p(k: Fraction, terms: Tuple[Term, ...]) -> int:
     for precision in _PRECISIONS:
         with localcontext() as context:
             context.prec = precision
-            dec = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
+            def dec(x: Fraction) -> Decimal:
+                return Decimal(x.numerator) / Decimal(x.denominator)
             power = dec(k)
-            total = sum(dec(a) * (dec(b).ln() * power).exp() for a, b in terms)
+            total = sum((dec(a) * (dec(b).ln() * power).exp() for a, b in terms), Decimal(0))
             error = (total + 1) * Decimal(10) ** (12 - precision)
             if abs(total - 1) > error:
                 return -1 if total > 1 else 1
@@ -114,10 +115,10 @@ def compare_with_p(k: Fraction, terms: Tuple[Term, ...]) -> int:
 
 @dataclass(frozen=True)
 class Exponent:
-    terms: Tuple[Term, ...]
+    terms: tuple[Term, ...]
     low: Fraction                # low <= p <= high, high - low <= 10^-12
     high: Fraction
-    exact: Optional[Fraction]    # p nếu hữu tỷ (mẫu <= 64), ngược lại None
+    exact: Fraction | None    # p nếu hữu tỷ (mẫu <= 64), ngược lại None
 
     @property
     def value(self) -> float:
@@ -125,7 +126,7 @@ class Exponent:
         return float(self.exact if self.exact is not None else (self.low + self.high) / 2)
 
 
-def find_exponent(branches: Sequence) -> Exponent:
+def find_exponent(branches: Sequence[Sequence[int | Fraction | str]]) -> Exponent:
     """Điểm vào phần 1: chia đôi trên khoảng nhị phân, không dùng float."""
     terms = parse_branches(branches)
     low, high = Fraction(-1), Fraction(1)

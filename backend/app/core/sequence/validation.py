@@ -6,8 +6,8 @@ Từ chối: float, bool, mọi kiểu khác. Không làm tròn, không đoán.
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 from fractions import Fraction
-from typing import List, Sequence
 
 MAX_TERMS = 5000  # khớp SequenceInferRequest
 _RATIONAL = re.compile(r"-?[0-9]+(/0*[1-9][0-9]*)?")
@@ -17,7 +17,7 @@ class SequenceInputError(ValueError):
     """Dãy đầu vào không hợp lệ."""
 
 
-def parse_terms(terms: Sequence) -> List[Fraction]:
+def parse_terms(terms: Sequence[int | Fraction | str]) -> list[Fraction]:
     """Đổi dãy đầu vào thành list[Fraction] mới. Không sửa dữ liệu gốc."""
     if not isinstance(terms, (list, tuple)):
         raise SequenceInputError("Dãy phải là list hoặc tuple.")

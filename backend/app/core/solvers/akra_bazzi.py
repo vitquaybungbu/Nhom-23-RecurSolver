@@ -13,12 +13,17 @@ Cận dưới n0 > 1 để log^q u xác định khi q âm; không ảnh hưởng
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import List, Sequence, Tuple
+from typing import Any
 
 from .akra_exponent import (
-    AkraBazziInputError, AkraBazziNotApplicable, Exponent, compare_with_p, find_exponent,
+    AkraBazziInputError,
+    AkraBazziNotApplicable,
+    Exponent,
+    compare_with_p,
+    find_exponent,
 )
 from .master import MasterInputError, Term, _f_text, _growth, _parse_f, _power_text
 
@@ -26,13 +31,13 @@ from .master import MasterInputError, Term, _f_text, _growth, _parse_f, _power_t
 @dataclass(frozen=True)
 class AkraBazziResult:
     exponent: Exponent
-    g_terms: Tuple[Term, ...]   # số hạng trội đứng đầu
+    g_terms: tuple[Term, ...]   # số hạng trội đứng đầu
     relation: str               # k so với p: "<", "=", ">"
     formula: str
     formula_latex: str
-    steps: Tuple[dict, ...]
+    steps: tuple[dict[str, Any], ...]
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         """Đúng hình dạng SolutionResult (Data Model bước 0)."""
         return {
             "status": "success",
@@ -44,7 +49,7 @@ class AkraBazziResult:
         }
 
 
-def solve_akra_bazzi(branches: Sequence, g_terms: Sequence) -> AkraBazziResult:
+def solve_akra_bazzi(branches: Sequence[Sequence[int | Fraction | str]], g_terms: Sequence[Sequence[int | Fraction | str]]) -> AkraBazziResult:
     """Điểm vào của M4.5. branches = [(a_i, b_i)], g_terms = [(c, k, q)]."""
     try:
         terms = _parse_f(g_terms)
@@ -63,9 +68,9 @@ def solve_akra_bazzi(branches: Sequence, g_terms: Sequence) -> AkraBazziResult:
         p_text = p_name = f"{float((exponent.low + exponent.high) / 2):.6f}"
     g_plain, g_latex = _f_text(terms, False), _f_text(terms, True)
 
-    steps: List[dict] = []
+    steps: list[dict[str, Any]] = []
 
-    def add(kind: str, title: str, latex: str, explanation: str, **meta) -> None:
+    def add(kind: str, title: str, latex: str, explanation: str, **meta: object) -> None:
         steps.append({"index": len(steps) + 1, "kind": kind, "title": title, "latex": latex,
                       "explanation": explanation,
                       "meta": {key: str(value) for key, value in meta.items()}})

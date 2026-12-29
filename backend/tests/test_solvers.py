@@ -1,7 +1,5 @@
 import random
 
-import pytest
-
 from app.core.algebra.polynomial import Polynomial as P
 from app.core.algebra.rational import Rational as R
 from app.core.classifier.classifier import classify_source as cs
@@ -27,7 +25,7 @@ def test_general_exception_unsupported():
     assert g.free_basis == ((0, 2), (1, 2))
     e = solve("a(n)=2a(n-1)+0*a(n-2), a(0)=1, a(1)=7")
     assert e.verified and [e.value(n) for n in range(4)] == [1, 7, 14, 28]
-    assert solve("a(n)=a(n-1)+a(n-2), a(0)=0, a(1)=1").status == "unsupported"
+    assert solve("a(n)=a(n-2)+a(n-3), a(0)=0, a(1)=1, a(2)=1").status == "unsupported"
     assert solve("T(n)=2T(n/2)+n").status == "unsupported"
 
 

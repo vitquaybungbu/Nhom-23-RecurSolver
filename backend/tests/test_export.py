@@ -2,9 +2,9 @@ import copy
 import json
 
 import pytest
+from test_explanation import mock_payload
 
 from app.core.explanation import ExplanationError, build_report, to_json, to_markdown
-from test_explanation import mock_payload
 
 
 def report(payload=None, **kwargs):

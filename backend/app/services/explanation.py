@@ -1,17 +1,26 @@
 """M9.4 - Explanation Service: nối đầu ra bộ giải với Module 8."""
+import json
 from fractions import Fraction
 from typing import Any
 
 from pydantic import ValidationError
 
 from app.core.explanation import ExplanationError, Method, Report, StepKind, build_report
+from app.core.explanation.exact import exact_text, is_zero
 from app.core.explanation.verification import MIN_TERMS
 from app.schemas import (
-    LeanCheck, NumericCheck, RecurrenceType, SolutionResult, SolutionStep,
-    SolveMethod, VerificationResult, VerificationStatus,
+    LeanCheck,
+    NumericCheck,
+    RecurrenceType,
+    SolutionResult,
+    SolutionStep,
+    SolveMethod,
+    VerificationResult,
+    VerificationStatus,
 )
 from app.schemas import StepKind as ResultKind
 
+from . import algebraic_report, asymptotic_report
 from .solver import SolverOutput
 
 
@@ -20,6 +29,10 @@ def explain(raw: Any, index_start: int) -> Report:
         output = SolverOutput.model_validate(raw)
     except ValidationError as error:
         raise ExplanationError("INVALID_SOLVER_OUTPUT", "Đầu ra bộ giải sai cấu trúc") from error
+    if output.method == algebraic_report.METHOD:
+        return algebraic_report.report(output, index_start)
+    if output.method in asymptotic_report.METHODS:
+        return asymptotic_report.report(output)
     checks = dict(output.verification or {})
     checks.pop("lean", None)  # kết quả Lean chỉ được lấy từ bộ kiểm chứng (M9.5)
     return build_report(output.method, output.steps, index_start, checks)
@@ -32,6 +45,10 @@ _METHODS = {
     Method.LINEAR_NONHOMOGENEOUS: (RecurrenceType.LINEAR_NON_HOMOGENEOUS, SolveMethod.UNDETERMINED_COEFFICIENTS),
 }
 _KINDS = {
+    StepKind.GENERATING_SETUP: ResultKind.SETUP,
+    StepKind.GENERATING_FRACTION: ResultKind.TRANSFORM,
+    StepKind.PARTIAL_FRACTIONS: ResultKind.TRANSFORM,
+    StepKind.GENERATING_RESULT: ResultKind.RESULT,
     StepKind.CLASSIFICATION: ResultKind.SETUP,
     StepKind.CHARACTERISTIC_EQUATION: ResultKind.TRANSFORM,
     StepKind.ROOTS: ResultKind.ROOTS,
@@ -48,10 +65,18 @@ def _number(value: Fraction) -> str:
     return str(value) if value >= 0 and value.denominator == 1 else f"({value})"
 
 
-def _ascii_formula(expression: list[dict[str, Any]], variable: str) -> str:
+def _ascii_formula(expression: list[dict[str, Any]], variable: str, sequence: str = "a") -> str:
     """Các số hạng coefficient * n^power * base^n thành "a(n) = 2*3^n - 2^n"."""
     text = ""
     for term in expression:
+        if isinstance(term['coefficient'], dict) or isinstance(term['base'], dict):
+            if is_zero(term['coefficient']):
+                continue
+            coefficient_text = exact_text(term['coefficient'])
+            base_text = exact_text(term['base'])
+            power = f'*{variable}^{term["power"]}' if term['power'] else ''
+            text += (' + ' if text else '') + f'({coefficient_text}){power}*({base_text})^{variable}'
+            continue
         coefficient, base = Fraction(term["coefficient"]), Fraction(term["base"])
         if coefficient == 0:
             continue
@@ -66,7 +91,7 @@ def _ascii_formula(expression: list[dict[str, Any]], variable: str) -> str:
         sign = "-" if coefficient < 0 else "+"
         term_text = "*".join(factors)
         text += f" {sign} {term_text}" if text else (f"-{term_text}" if sign == "-" else term_text)
-    return f"a({variable}) = {text or '0'}"
+    return f"{sequence}({variable}) = {text or '0'}"
 
 
 def _join_latex(lines: tuple[str, ...]) -> str:
@@ -93,9 +118,20 @@ def to_solution_result(raw: Any, index_start: int = 0, variable: str = "n") -> S
     """Đầu ra bộ giải -> SolutionResult. Kết quả Lean không lấy từ bộ giải."""
     report = explain(raw, index_start)  # chặn dữ liệu sai trước
     output = SolverOutput.model_validate(raw)
-    recurrence_type, method = _METHODS[report.method]
-    final = next(s["data"] for s in output.steps if s["kind"] == StepKind.FINAL_FORMULA.value)
-
+    if output.method == algebraic_report.METHOD:
+        return algebraic_report.unpack(output, report)
+    if output.method in asymptotic_report.METHODS:
+        return asymptotic_report.unpack(output)
+    classification = next(s["data"] for s in output.steps if s["kind"] == "classification")
+    generating = report.method is Method.GENERATING_FUNCTION
+    if generating:
+        recurrence_type = RecurrenceType.LINEAR_NON_HOMOGENEOUS if classification.get('nonhomogeneous') else RecurrenceType.LINEAR_HOMOGENEOUS
+        method = SolveMethod.GENERATING_FUNCTION
+    else:
+        recurrence_type, method = _METHODS[report.method]
+    final_kind = StepKind.GENERATING_RESULT if generating else StepKind.FINAL_FORMULA
+    final = next(s['data'] for s in output.steps if s['kind'] == final_kind.value)
+    sequence = classification.get("sequence", "a")
     steps = [
         SolutionStep(
             index=step.number, kind=_KINDS[step.kind], title=step.title,
@@ -107,12 +143,22 @@ def to_solution_result(raw: Any, index_start: int = 0, variable: str = "n") -> S
     # Data Model chưa có chỗ cho điều kiện áp dụng (M8.5): giữ tạm ở meta của bước đầu.
     steps[0].meta["conditions"] = "\n".join(c.text for c in report.conditions)
 
+    if "start" in final:
+        steps[-1].meta["formula_start"] = str(final["start"])
+        steps[-1].meta["exceptions"] = json.dumps(final.get("exceptions", {}))
+
+    if generating:
+        steps[-1].meta['closed_form'] = str(final['closed_form']).lower()
+        steps[-1].meta['generating_fraction'] = json.dumps({k: final[k] for k in ('numerator','denominator','start')})
+    symbol = 'z' if variable == 'x' else 'x'
+    if generating:
+        steps[-1].meta['generating_variable'] = symbol
+    exponent = variable if not final.get('start') else f'({variable}-{final["start"]})'
+    formula = _ascii_formula(final['expression'], variable, sequence) if not generating or final['closed_form'] else f'{sequence}({variable}) = [{symbol}^{exponent}] A({symbol})' 
     return SolutionResult(
         recurrence_type=recurrence_type,
         method=method,
-        formula=(f"a({variable}) = {final['symbolic_expression']}"
-                 if "symbolic_expression" in final
-                 else _ascii_formula(final["expression"], variable)),
+        formula=formula,
         formula_latex=steps[-1].latex,
         steps=steps,
         verification=VerificationResult(

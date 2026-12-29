@@ -1,0 +1,631 @@
+tests/test_api.py::test_health
+tests/test_api.py::test_solve_real_homogeneous
+tests/test_api.py::test_solve_real_nonhomogeneous
+tests/test_api.py::test_mock_never_answers_other_problems[changes0]
+tests/test_api.py::test_mock_never_answers_other_problems[changes1]
+tests/test_api.py::test_bad_solver_output_is_reported[None]
+tests/test_api.py::test_bad_solver_output_is_reported[raw1]
+tests/test_api.py::test_bad_solver_output_is_reported[raw2]
+tests/test_api.py::test_bad_solver_output_is_reported[raw3]
+tests/test_api.py::test_invalid_request[changes0]
+tests/test_api.py::test_invalid_request[changes1]
+tests/test_api.py::test_invalid_request[changes2]
+tests/test_api.py::test_invalid_request[changes3]
+tests/test_api.py::test_invalid_request[changes4]
+tests/test_api.py::test_invalid_request[changes5]
+tests/test_api.py::test_invalid_request[changes6]
+tests/test_api.py::test_invalid_request[changes7]
+tests/test_api.py::test_invalid_request[changes8]
+tests/test_api.py::test_invalid_request[changes9]
+tests/test_api.py::test_invalid_request[changes10]
+tests/test_api.py::test_invalid_request[changes11]
+tests/test_api.py::test_invalid_request[changes12]
+tests/test_api.py::test_invalid_request[changes13]
+tests/test_api.py::test_broken_body_is_not_a_server_error[]
+tests/test_api.py::test_broken_body_is_not_a_server_error[abc]
+tests/test_api.py::test_broken_body_is_not_a_server_error[[]]
+tests/test_api.py::test_broken_body_is_not_a_server_error[{"recurrence": NaN, "initial_conditions": {"0": "1"}}]
+tests/test_api.py::test_missing_initial_conditions[/api/recurrence/solve]
+tests/test_api.py::test_missing_initial_conditions[/api/recurrence/export]
+tests/test_api.py::test_missing_initial_conditions[/api/verification/lean]
+tests/test_api.py::test_method_choice[AUTO-200]
+tests/test_api.py::test_method_choice[CHARACTERISTIC_EQUATION-200]
+tests/test_api.py::test_method_choice[MASTER_THEOREM-422]
+tests/test_berlekamp_massey.py::test_known_sequences[terms0-expected0]
+tests/test_berlekamp_massey.py::test_known_sequences[terms1-expected1]
+tests/test_berlekamp_massey.py::test_known_sequences[terms2-expected2]
+tests/test_berlekamp_massey.py::test_known_sequences[terms3-expected3]
+tests/test_berlekamp_massey.py::test_known_sequences[terms4-expected4]
+tests/test_berlekamp_massey.py::test_known_sequences[terms5-expected5]
+tests/test_berlekamp_massey.py::test_known_sequences[terms6-expected6]
+tests/test_berlekamp_massey.py::test_minimal_order_exhaustive
+tests/test_berlekamp_massey.py::test_random_recurrences_with_m6
+tests/test_berlekamp_massey.py::test_input_not_modified
+tests/test_berlekamp_massey.py::test_invalid_input[bad0]
+tests/test_berlekamp_massey.py::test_invalid_input[1,2,3]
+tests/test_berlekamp_massey.py::test_invalid_input[None]
+tests/test_berlekamp_massey.py::test_invalid_input[bad3]
+tests/test_berlekamp_massey.py::test_invalid_input[bad4]
+tests/test_berlekamp_massey.py::test_invalid_input[bad5]
+tests/test_berlekamp_massey.py::test_invalid_input[bad6]
+tests/test_berlekamp_massey.py::test_invalid_input[bad7]
+tests/test_berlekamp_massey.py::test_invalid_input[bad8]
+tests/test_berlekamp_massey.py::test_invalid_input[bad9]
+tests/test_berlekamp_massey.py::test_invalid_input[bad10]
+tests/test_berlekamp_massey.py::test_invalid_input[bad11]
+tests/test_berlekamp_massey.py::test_invalid_input[bad12]
+tests/test_berlekamp_massey.py::test_invalid_input[bad13]
+tests/test_berlekamp_massey.py::test_leading_zero_denominator_allowed
+tests/test_check_solver.py::test_examples_pass
+tests/test_check_solver.py::test_wrong_formula_is_caught
+tests/test_check_solver.py::test_missing_file
+tests/test_conditions_verification.py::test_conditions_of_mock_solution
+tests/test_conditions_verification.py::test_nonhomogeneous_adds_forcing_assumption
+tests/test_conditions_verification.py::test_inconsistent_data_is_rejected[1-coefficients-value0]
+tests/test_conditions_verification.py::test_inconsistent_data_is_rejected[1-coefficients-value1]
+tests/test_conditions_verification.py::test_inconsistent_data_is_rejected[4-equations-value2]
+tests/test_conditions_verification.py::test_verification_levels[None-not_verified]
+tests/test_conditions_verification.py::test_verification_levels[payload1-numeric_only]
+tests/test_conditions_verification.py::test_verification_levels[payload2-not_verified]
+tests/test_conditions_verification.py::test_verification_levels[payload3-proved]
+tests/test_conditions_verification.py::test_verification_levels[payload4-not_verified]
+tests/test_conditions_verification.py::test_verification_levels[payload5-numeric_only]
+tests/test_conditions_verification.py::test_verification_levels[payload6-failed]
+tests/test_conditions_verification.py::test_invalid_verification_payload[payload0]
+tests/test_conditions_verification.py::test_invalid_verification_payload[payload1]
+tests/test_conditions_verification.py::test_invalid_verification_payload[payload2]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem0-coefficients0-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem1-coefficients1-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem2-coefficients2-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem3-coefficients3-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem4-coefficients4-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem5-coefficients5-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem6-coefficients6-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem7-coefficients7-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem8-coefficients8-<lambda>]
+tests/test_dispatch_solver.py::test_real_solution_matches_request[problem9-coefficients9-<lambda>]
+tests/test_dispatch_solver.py::test_invalid_or_deferred_returns_422[problem0-SYNTAX_ERROR]
+tests/test_dispatch_solver.py::test_invalid_or_deferred_returns_422[problem1-SYNTAX_ERROR]
+tests/test_dispatch_solver.py::test_invalid_or_deferred_returns_422[problem2-UNSUPPORTED_RECURRENCE]
+tests/test_dispatch_solver.py::test_legacy_lean_cannot_certify_shifted_window[problem0]
+tests/test_dispatch_solver.py::test_legacy_lean_cannot_certify_shifted_window[problem1]
+tests/test_division.py::test_examples
+tests/test_division.py::test_errors
+tests/test_division.py::test_identity_random
+tests/test_division.py::test_vs_sympy
+tests/test_explain.py::test_mock_solution_has_text_and_latex_for_every_step
+tests/test_explain.py::test_repeated_root_wording
+tests/test_explain.py::test_nonhomogeneous_wording
+tests/test_explain.py::test_bad_data_raises_explanation_error
+tests/test_explain.py::test_solution_result_from_mock[case0-a(n) = 2*3^n - 2^n-CHARACTERISTIC_EQUATION]
+tests/test_explain.py::test_solution_result_from_mock[case1-a(n) = 2^n - 1-UNDETERMINED_COEFFICIENTS]
+tests/test_explain.py::test_solution_result_verification[True-100-passed]
+tests/test_explain.py::test_solution_result_verification[True-99-not_verified]
+tests/test_explain.py::test_solution_result_verification[False-5-failed]
+tests/test_explain.py::test_ascii_formula_brackets_and_signs
+tests/test_explain.py::test_solution_result_rejects_bad_output
+tests/test_explanation.py::test_mock_answer_matches_direct_computation
+tests/test_explanation.py::test_steps_are_ordered_and_numbered_even_if_input_is_shuffled
+tests/test_explanation.py::test_nonhomogeneous_requires_particular_solution
+tests/test_explanation.py::test_duplicate_step
+tests/test_explanation.py::test_multiplicity_must_match_order
+tests/test_explanation.py::test_collector_rejects_bad_step[abc-data0-UNKNOWN_STEP]
+tests/test_explanation.py::test_collector_rejects_bad_step[roots-data1-MISSING_FIELD]
+tests/test_explanation.py::test_collector_rejects_bad_step[constants-data2-FLOAT_NOT_ALLOWED]
+tests/test_explanation.py::test_collector_rejects_bad_step[roots-None-INVALID_STEP]
+tests/test_explanation.py::test_collector_copies_data
+tests/test_explanation.py::test_unsupported_method
+tests/test_export.py::test_markdown_export
+tests/test_export.py::test_json_export_round_trip
+tests/test_export.py::test_junk_data_only_raises_explanation_error
+tests/test_export.py::test_junk_payload[None]
+tests/test_export.py::test_junk_payload[abc]
+tests/test_export.py::test_junk_payload[5]
+tests/test_export.py::test_junk_payload[steps3]
+tests/test_export.py::test_string_is_not_treated_as_array[1-coefficients-56]
+tests/test_export.py::test_string_is_not_treated_as_array[3-terms-value1]
+tests/test_export.py::test_junk_verification[]
+tests/test_export.py::test_junk_verification[0]
+tests/test_export.py::test_junk_verification[False]
+tests/test_export.py::test_junk_verification[verification3]
+tests/test_export_api.py::test_markdown_download
+tests/test_export_api.py::test_json_download
+tests/test_export_api.py::test_unknown_format
+tests/test_export_api.py::test_solve_ignores_lean_claim_from_solver
+tests/test_gcd.py::test_examples
+tests/test_gcd.py::test_type_error
+tests/test_gcd.py::test_properties_random
+tests/test_gcd.py::test_vs_sympy
+tests/test_generating.py::test_fibonacci_has_generating_function_and_closed_form
+tests/test_generating.py::test_series
+tests/test_generating.py::test_irrational_part_cancels
+tests/test_generating.py::test_agrees_with_characteristic_method
+tests/test_generating_multiquadratic.py::test_multifield_generating_agrees_with_linear[a(n)=a(n-2)+2*a(n-4),a(0)=1,a(1)=2,a(2)=3,a(3)=4]
+tests/test_generating_multiquadratic.py::test_multifield_generating_agrees_with_linear[a(n)=3*a(n-4)+2*a(n-6)+n^2,a(3)=1,a(4)=2,a(5)=3,a(6)=4,a(7)=5,a(8)=6]
+tests/test_generating_multiquadratic.py::test_multifield_generating_agrees_with_linear[a(n)=a(n-1)+a(n-2)-a(n-3)+2*a(n-4)-2*a(n-5)+n,a(0)=1,a(1)=0,a(2)=3,a(3)=2,a(4)=4]
+tests/test_generating_multiquadratic.py::test_multifield_generating_agrees_with_linear[a(n)=-(1/3)*a(n-1)-(1/4)*a(n-2)-(1/4)*a(n-3)+(3/8)*a(n-4)+(-2)^n,a(2)=1/2,a(3)=2/3,a(4)=3/4,a(5)=4/5]
+tests/test_generating_multiquadratic.py::test_multifield_generating_agrees_with_linear[a(n)=a(n-2)+2*a(n-4)+10000^n+10001^n+10002^n+10003^n,a(0)=1,a(1)=2,a(2)=3,a(3)=4]
+tests/test_generating_multiquadratic.py::test_reduced_denominator_cancellation[a(n)=a(n-2)+2*a(n-4),a(0)=1,a(1)=0,a(2)=2,a(3)=0-denominator0]
+tests/test_generating_multiquadratic.py::test_reduced_denominator_cancellation[a(n)=a(n-2)+2*a(n-4),a(0)=0,a(1)=0,a(2)=0,a(3)=0-denominator1]
+tests/test_generating_multiquadratic.py::test_reduced_denominator_cancellation[a(n)=2*a(n-1)+a(n-2)-a(n-3)-2*a(n-4),a(0)=1,a(1)=2,a(2)=4,a(3)=8-denominator2]
+tests/test_generating_multiquadratic.py::test_reduced_denominator_cancellation[a(n)=10000000000002*a(n-1)-20000000000000*a(n-2),a(0)=1,a(1)=2-denominator3]
+tests/test_generating_multiquadratic.py::test_rational_forcing_candidates_not_lost
+tests/test_generating_quadratic.py::test_gf_closed_form[a(n)=a(n-1)+a(n-2),a(0)=0,a(1)=1-5]
+tests/test_generating_quadratic.py::test_gf_closed_form[a(n)=-a(n-2),a(0)=1,a(1)=2--1]
+tests/test_generating_quadratic.py::test_gf_closed_form[a(n)=4*a(n-2)-4*a(n-4),a(0)=1,a(1)=2,a(2)=3,a(3)=4-2]
+tests/test_generating_quadratic.py::test_gf_closed_form[a(n)=(1/2)*a(n-1)+(1/3)*a(n-2),a(3)=1/5,a(4)=2/7-57]
+tests/test_generating_quadratic.py::test_gf_closed_form[a(n)=a(n-1)+a(n-2)+1,a(0)=0,a(1)=1-5]
+tests/test_generating_quadratic.py::test_gf_fallback_cubic_keeps_exact_fraction
+tests/test_health.py::test_health_endpoint
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients0-initial0--<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients1-initial1--<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients2-initial2--<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients3-initial3--<lambda>-3]
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients4-initial4-+1-<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients5-initial5-+n-<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[AUTO-coefficients6-initial6-+1-<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients0-initial0--<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients1-initial1--<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients2-initial2--<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients3-initial3--<lambda>-3]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients4-initial4-+1-<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients5-initial5-+n-<lambda>-0]
+tests/test_int04_05.py::test_exact_integration[GENERATING_FUNCTION-coefficients6-initial6-+1-<lambda>-0]
+tests/test_int04_05.py::test_generating_fraction_and_exceptions[coefficients0-initial0-0]
+tests/test_int04_05.py::test_generating_fraction_and_exceptions[coefficients1-initial1-3]
+tests/test_int04_05.py::test_generating_fraction_and_exceptions[coefficients2-initial2-0]
+tests/test_int04_05.py::test_generating_fraction_and_exceptions[coefficients3-initial3-0]
+tests/test_int04_05.py::test_legacy_lean_guard[AUTO]
+tests/test_int04_05.py::test_legacy_lean_guard[GENERATING_FUNCTION]
+tests/test_int04_05.py::test_reject_bad_algebraic_wire[bad0]
+tests/test_int04_05.py::test_reject_bad_algebraic_wire[bad1]
+tests/test_int04_05.py::test_reject_bad_algebraic_wire[bad2]
+tests/test_int04_05.py::test_reject_bad_algebraic_wire[bad3]
+tests/test_int04_05.py::test_reject_bad_algebraic_wire[bad4]
+tests/test_int04_05.py::test_named_shifted_generating
+tests/test_int04_05.py::test_rational_generating[coefficients0-initial0--<lambda>]
+tests/test_int04_05.py::test_rational_generating[coefficients1-initial1-+2^n-<lambda>]
+tests/test_int04_05.py::test_rational_generating[coefficients2-initial2--<lambda>]
+tests/test_int04_05.py::test_generating_indeterminate_distinct_from_index
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+1-AUTO-MASTER_THEOREM-n]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+n-AUTO-MASTER_THEOREM-n*log n]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+n^2-MASTER_THEOREM-MASTER_THEOREM-n^2]
+tests/test_int06_07.py::test_theorem[T(n)=8*T(n/4)+n^(3/2)-AUTO-MASTER_THEOREM-n^(3/2)*log n]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+n*log(n)-AUTO-AKRA_BAZZI-n*log(n)^2]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+n/log(n)-AUTO-AKRA_BAZZI-n*log(log n)]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+n*log(n)^(-2)-AUTO-AKRA_BAZZI-n]
+tests/test_int06_07.py::test_theorem[T(n)=T(n/3)+T(2*n/3)+n-AUTO-AKRA_BAZZI-n*log n]
+tests/test_int06_07.py::test_theorem[T(n)=T(n/5)+T(7*n/10)+n-AUTO-AKRA_BAZZI-n]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+n-AKRA_BAZZI-AKRA_BAZZI-n*log n]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+(n+1)*(n-1)+1-AUTO-MASTER_THEOREM-n^2]
+tests/test_int06_07.py::test_theorem[T(n)=2*T(n/2)+2*n^2-n^2+n-AUTO-MASTER_THEOREM-n^2]
+tests/test_int06_07.py::test_theorem[T(n)=T(n/2+1)+1-AUTO-AKRA_BAZZI-log n]
+tests/test_int06_07.py::test_errors[T(n)=2*T(n/2)+n*log(n)-MASTER_THEOREM-MASTER_NOT_APPLICABLE]
+tests/test_int06_07.py::test_errors[T(n)=T(n/3)+T(2*n/3)+n-MASTER_THEOREM-MASTER_NOT_APPLICABLE]
+tests/test_int06_07.py::test_errors[T(n)=2*T(n/2)+2^n-AUTO-UNSUPPORTED_RECURRENCE]
+tests/test_int06_07.py::test_errors[T(n)=2*T(n/2)+n-n-AUTO-UNSUPPORTED_RECURRENCE]
+tests/test_int06_07.py::test_errors[T(n)=2*T(n/2)-n-AUTO-MASTER_NOT_APPLICABLE]
+tests/test_int06_07.py::test_errors[T(n)=2*T(n/2)+n-GENERATING_FUNCTION-UNSUPPORTED_RECURRENCE]
+tests/test_int06_07.py::test_errors[T(n)=2*T(n/2)+n/(n-n)-AUTO-UNSUPPORTED_RECURRENCE]
+tests/test_int06_07.py::test_errors[a(n)=2*a(n-1)-AUTO-MISSING_INITIAL_CONDITIONS]
+tests/test_int06_07.py::test_optional_base_conditions
+tests/test_int06_07.py::test_metadata_alias_offsets_and_auto_fallback
+tests/test_int06_07.py::test_export_and_no_false_lean[T(n)=2*T(n/2)+n]
+tests/test_int06_07.py::test_export_and_no_false_lean[T(n)=2*T(n/2)+n/log(n)]
+tests/test_int06_07.py::test_m5_transfer_preserves_rational_lags
+tests/test_int06_07.py::test_bad_asymptotic_output_never_claims_verification
+tests/test_int08_09.py::test_check_exported_json[a(n)=5*a(n-1)-6*a(n-2)-initial0-0-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=2*a(n-1)+1-initial1-0-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=2*a(n-1)+2^n-initial2-3-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=a(n-1)+a(n-2)-initial3-0-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=-a(n-2)-initial4-0-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=4*a(n-2)-4*a(n-4)-initial5-0-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=2*a(n-1)+0*a(n-2)-initial6-0-AUTO-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=2*a(n-1)+0*a(n-2)-initial7-3-GENERATING_FUNCTION-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=a(n-1)+a(n-3)-initial8-3-GENERATING_FUNCTION-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=a(n-1)+a(n-2)+1-initial9-0-GENERATING_FUNCTION-0]
+tests/test_int08_09.py::test_check_exported_json[a(n)=a(n-1)+a(n-2)-initial10-0-GENERATING_FUNCTION-0]
+tests/test_int08_09.py::test_check_exported_json[T(n)=2*T(n/2)+n-initial11-0-AUTO-2]
+tests/test_int08_09.py::test_check_exported_json[T(n)=2*T(n/2)+n/log(n)-initial12-0-AUTO-2]
+tests/test_int08_09.py::test_pdf_export[0]
+tests/test_int08_09.py::test_pdf_export[1]
+tests/test_int08_09.py::test_pdf_export[2]
+tests/test_int08_09.py::test_pdf_export[3]
+tests/test_int08_09.py::test_pdf_export[4]
+tests/test_int08_09.py::test_pdf_export[6]
+tests/test_int08_09.py::test_pdf_export[8]
+tests/test_int08_09.py::test_pdf_export[11]
+tests/test_int08_09.py::test_pdf_export[12]
+tests/test_int08_09.py::test_pdf_missing_font
+tests/test_int08_09.py::test_reject_tampering[request]
+tests/test_int08_09.py::test_reject_tampering[expression]
+tests/test_int08_09.py::test_reject_tampering[scope]
+tests/test_int08_09.py::test_reject_tampering[exception]
+tests/test_int08_09.py::test_reject_tampering[report]
+tests/test_int08_09.py::test_reject_tampering[claim]
+tests/test_int08_09.py::test_reject_tampering[fraction]
+tests/test_int08_09.py::test_reject_tampering[partial]
+tests/test_int08_09.py::test_inconsistent_nonhomogeneous_request
+tests/test_latex.py::test_full_mock_solution
+tests/test_latex.py::test_repeated_negative_root
+tests/test_latex.py::test_expression_edge_cases[terms0-a_n = -\\frac{1}{2} n]
+tests/test_latex.py::test_expression_edge_cases[terms1-a_n = 3]
+tests/test_latex.py::test_expression_edge_cases[terms2-a_n = n^{2} \\cdot \\left(\\frac{1}{3}\\right)^{n}]
+tests/test_latex.py::test_expression_edge_cases[terms3-a_n = 0]
+tests/test_latex.py::test_expression_edge_cases[terms4-a_n = 0]
+tests/test_latex.py::test_characteristic_skips_zero_coefficient
+tests/test_latex.py::test_invalid_data[constants-data0-INVALID_VALUE]
+tests/test_latex.py::test_invalid_data[constants-data1-INVALID_VALUE]
+tests/test_latex.py::test_invalid_data[constants-data2-INVALID_VALUE]
+tests/test_latex.py::test_invalid_data[final_formula-data3-INVALID_VALUE]
+tests/test_latex.py::test_invalid_data[final_formula-data4-INVALID_VALUE]
+tests/test_lean_api.py::test_lean_result_reaches_api[0-passed]
+tests/test_lean_api.py::test_lean_result_reaches_api[1-failed]
+tests/test_lean_api.py::test_missing_lean_is_unavailable
+tests/test_lean_cases.py::test_at_least_100_distinct_cases
+tests/test_lean_cases.py::test_build
+tests/test_lean_generator.py::test_known_example
+tests/test_lean_generator.py::test_closed_form_matches_m6
+tests/test_lean_generator.py::test_file_shape
+tests/test_lean_generator.py::test_rejects[coeffs0-init0-roots]
+tests/test_lean_generator.py::test_rejects[coeffs1-init1-not_integer]
+tests/test_lean_generator.py::test_rejects[coeffs2-init2-zero_last_coeff]
+tests/test_lean_generator.py::test_rejects[coeffs3-init3-order]
+tests/test_lean_generator.py::test_namespace_and_zero_form
+tests/test_lean_generator.py::test_characteristic_equation_in_lemma
+tests/test_lean_generator.py::test_repeated_roots_match_m6
+tests/test_lean_generator.py::test_repeated_root_file
+tests/test_lean_generator.py::test_distinct_roots_do_not_use_grind
+tests/test_lean_runner.py::test_run_results
+tests/test_lean_runner.py::test_cannot_run_is_none
+tests/test_lean_runner.py::test_source_uses_solver_formula
+tests/test_lean_runner.py::test_out_of_scope_is_none
+tests/test_lean_runner.py::test_verifier
+tests/test_lean_runner.py::test_repeated_root_from_solver
+tests/test_m5_benchmark.py::test_sample_reproducible
+tests/test_m5_benchmark.py::test_evaluate[values0-1-holdout_pass]
+tests/test_m5_benchmark.py::test_evaluate[values1-1-holdout_fail]
+tests/test_m5_benchmark.py::test_evaluate[values2-1-no_candidate_within_cap]
+tests/test_m5_holdout.py::test_holdout_success[terms0-4-coefficients0]
+tests/test_m5_holdout.py::test_holdout_success[terms1-2-coefficients1]
+tests/test_m5_holdout.py::test_holdout_success[terms2-1-coefficients2]
+tests/test_m5_holdout.py::test_holdout_success[terms3-4-coefficients3]
+tests/test_m5_holdout.py::test_holdout_failure_does_not_refit
+tests/test_m5_holdout.py::test_zero_prefix_does_not_hide_later_nonzero
+tests/test_m5_holdout.py::test_uniqueness_only_uses_training_count
+tests/test_m5_holdout.py::test_invalid_split[0]
+tests/test_m5_holdout.py::test_invalid_split[-1]
+tests/test_m5_holdout.py::test_invalid_split[3]
+tests/test_m5_holdout.py::test_invalid_split[4]
+tests/test_m5_holdout.py::test_invalid_split[True]
+tests/test_m5_holdout.py::test_invalid_split[1.5]
+tests/test_m5_holdout.py::test_legacy_is_retrospective
+tests/test_m5_holdout.py::test_api_holdout_and_legacy
+tests/test_m5_holdout.py::test_api_invalid_split[0]
+tests/test_m5_holdout.py::test_api_invalid_split[3]
+tests/test_m5_holdout.py::test_api_invalid_split[True]
+tests/test_m5_holdout.py::test_api_invalid_split[1]
+tests/test_m5_holdout.py::test_api_invalid_split[1.5]
+tests/test_m5_holdout.py::test_api_invalid_rational[1\n]
+tests/test_m5_holdout.py::test_api_invalid_rational[1/0]
+tests/test_m5_holdout.py::test_api_invalid_rational[1/00]
+tests/test_m5_holdout.py::test_api_invalid_rational[\u0661]
+tests/test_m5_holdout.py::test_api_accepts_exact_fraction_with_leading_zero_denominator
+tests/test_m5_reference.py::test_exhaustive_small_prefixes
+tests/test_m5_reference.py::test_seeded_rational_prefixes
+tests/test_m5_reference.py::test_degenerate[values0]
+tests/test_m5_reference.py::test_degenerate[values1]
+tests/test_m5_reference.py::test_degenerate[values2]
+tests/test_m5_reference.py::test_degenerate[values3]
+tests/test_m5_reference.py::test_degenerate[values4]
+tests/test_m5_reference.py::test_degenerate[values5]
+tests/test_m5_reference.py::test_degenerate[values6]
+tests/test_m5_reference.py::test_no_supported_order
+tests/test_m5_reference.py::test_split_invokes_bm_once
+tests/test_m5_reference.py::test_transfer_api[terms0]
+tests/test_m5_reference.py::test_transfer_api[terms1]
+tests/test_m7_extended.py::test_source_from_current_wire[case0]
+tests/test_m7_extended.py::test_source_from_current_wire[case1]
+tests/test_m7_extended.py::test_source_from_current_wire[case2]
+tests/test_m7_extended.py::test_source_from_current_wire[case3]
+tests/test_m7_extended.py::test_source_from_current_wire[case4]
+tests/test_m7_extended.py::test_source_from_current_wire[case5]
+tests/test_m7_extended.py::test_fibonacci_trace
+tests/test_m7_extended.py::test_missing_conjugate_rejected
+tests/test_m7_extended.py::test_fraction_mismatch_rejected
+tests/test_m7_extended.py::test_gf_expansion
+tests/test_m7_extended.py::test_gf_closed_formula_also_requires_compilation
+tests/test_m7_extended.py::test_real_lean[case0]
+tests/test_m7_extended.py::test_real_lean[case1]
+tests/test_m7_extended.py::test_real_lean[case2]
+tests/test_m7_extended.py::test_real_lean[case3]
+tests/test_m7_extended.py::test_real_lean[case4]
+tests/test_m7_extended.py::test_real_lean[case5]
+tests/test_m7_gate.py::test_audit_rejects_untrusted_proof_tokens
+tests/test_m7_gate.py::test_junit_requires_real_cases
+tests/test_m7_gate.py::test_missing_lake_is_not_success
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case0]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case1]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case2]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case3]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case4]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case5]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case6]
+tests/test_m7_request_bound.py::test_build_actual_m4_certificate[case7]
+tests/test_m7_request_bound.py::test_request_not_solver_metadata
+tests/test_m7_request_bound.py::test_reject_untrusted_term[by sorry]
+tests/test_m7_request_bound.py::test_reject_untrusted_term[1/0]
+tests/test_m7_request_bound.py::test_reject_untrusted_term[1.5]
+tests/test_m7_request_bound.py::test_reject_untrusted_term[True]
+tests/test_m7_request_bound.py::test_core_path_uses_request
+tests/test_m7_request_bound.py::test_duplicate_final_rejected
+tests/test_m7_request_bound.py::test_adapter_process_status[pass-passed]
+tests/test_m7_request_bound.py::test_adapter_process_status[raise SystemExit(1)-failed]
+tests/test_m7_request_bound.py::test_adapter_process_status[print("declaration uses 'sorry'")-not_verified]
+tests/test_m7_request_bound.py::test_adapter_missing_lean
+tests/test_m7_request_bound.py::test_http_rational_nonhomogeneous
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case0]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case1]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case2]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case3]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case4]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case5]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case6]
+tests/test_m7_request_bound.py::test_real_lean_accepts_and_rejects[case7]
+tests/test_m7_request_bound.py::test_request_adapter_ignores_false_solver_metadata
+tests/test_m7_request_bound.py::test_reject_mismatched_domain[start-1]
+tests/test_m7_request_bound.py::test_reject_mismatched_domain[exceptions-value1]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case0]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case1]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case2]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case3]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case4]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case5]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case6]
+tests/test_m7_request_bound.py::test_shared_proof_generation[case7]
+tests/test_m7_request_bound.py::test_real_shared_proof[case0]
+tests/test_m7_request_bound.py::test_real_shared_proof[case1]
+tests/test_m7_request_bound.py::test_real_shared_proof[case2]
+tests/test_m7_request_bound.py::test_real_shared_proof[case3]
+tests/test_m7_request_bound.py::test_real_shared_proof[case4]
+tests/test_m7_request_bound.py::test_real_shared_proof[case5]
+tests/test_m7_request_bound.py::test_real_shared_proof[case6]
+tests/test_m7_request_bound.py::test_real_shared_proof[case7]
+tests/test_m7_request_bound.py::test_explicit_missing_lean_overrides_lake
+tests/test_m7_request_bound.py::test_unbound_verifier_fails_closed
+tests/test_m7_request_bound.py::test_default_api_binds_real_request
+tests/test_m7_request_bound.py::test_extended_proofs_require_mathlib_or_explicit_command[a(n)=a(n-1)+a(n-2)-initial0-AUTO]
+tests/test_m7_request_bound.py::test_extended_proofs_require_mathlib_or_explicit_command[a(n)=2*a(n-1)-initial1-GENERATING_FUNCTION]
+tests/test_multiquadratic.py::test_split_quadratic_factors[factors0]
+tests/test_multiquadratic.py::test_split_quadratic_factors[factors1]
+tests/test_multiquadratic.py::test_split_quadratic_factors[factors2]
+tests/test_multiquadratic.py::test_split_quadratic_factors[factors3]
+tests/test_multiquadratic.py::test_split_quadratic_factors[factors4]
+tests/test_multiquadratic.py::test_partial_factorization_keeps_irreducible_remainder
+tests/test_multiquadratic.py::test_factor_budget_no_false_roots
+tests/test_multiquadratic.py::test_random_products
+tests/test_multiquadratic.py::test_multifield_closed_form[p0--<lambda>-0]
+tests/test_multiquadratic.py::test_multifield_closed_form[p1-+n^2-<lambda>-2]
+tests/test_multiquadratic.py::test_multifield_closed_form[p2--<lambda>-1]
+tests/test_multiquadratic.py::test_multifield_closed_form[p3-+n-<lambda>-3]
+tests/test_multiquadratic.py::test_multifield_closed_form[p4-+(1/2)^n-<lambda>-4]
+tests/test_multiquadratic.py::test_sum_exact_cancels_only_equal_radicals
+tests/test_nonhomogeneous_quadratic.py::test_exact_nonhomogeneous[a(n)=a(n-1)+a(n-2)+1-coefficients0-<lambda>-0-initial0]
+tests/test_nonhomogeneous_quadratic.py::test_exact_nonhomogeneous[a(n)=a(n-1)+a(n-2)+n^2-2*n+3-coefficients1-<lambda>-0-initial1]
+tests/test_nonhomogeneous_quadratic.py::test_exact_nonhomogeneous[a(n)=-a(n-2)+3^n-coefficients2-<lambda>-0-initial2]
+tests/test_nonhomogeneous_quadratic.py::test_exact_nonhomogeneous[a(n)=-a(n-2)+n*(1/2)^n+(-2)^n-1-coefficients3-<lambda>-3-initial3]
+tests/test_nonhomogeneous_quadratic.py::test_exact_nonhomogeneous[a(n)=3*a(n-1)-a(n-2)-2*a(n-3)+2^n-coefficients4-<lambda>-0-initial4]
+tests/test_nonhomogeneous_quadratic.py::test_exact_nonhomogeneous[a(n)=2*a(n-1)-3*a(n-2)+4*a(n-3)-3*a(n-4)+2*a(n-5)-a(n-6)+n^2-coefficients5-<lambda>-0-initial5]
+tests/test_nonhomogeneous_quadratic.py::test_general_solution_and_double_resonance
+tests/test_nonhomogeneous_quadratic.py::test_zero_homogeneous_component
+tests/test_nonhomogeneous_quadratic.py::test_unsupported_nonhomogeneous_keeps_diagnostics
+tests/test_polynomial.py::test_normalize
+tests/test_polynomial.py::test_basic
+tests/test_polynomial.py::test_errors
+tests/test_polynomial.py::test_hash_copy
+tests/test_polynomial.py::test_properties_random
+tests/test_polynomial.py::test_vs_sympy
+tests/test_quadratic_linear.py::test_fibonacci_closed_form
+tests/test_quadratic_linear.py::test_complex_roots
+tests/test_quadratic_linear.py::test_repeated_roots[2]
+tests/test_quadratic_linear.py::test_repeated_roots[-1]
+tests/test_quadratic_linear.py::test_mixed_rational_and_quadratic_roots
+tests/test_quadratic_linear.py::test_fractional_coefficients_and_shift
+tests/test_quadratic_linear.py::test_zero_sequence_and_free_basis
+tests/test_quadratic_linear.py::test_multiple_fields_and_unsupported_scope
+tests/test_quadratic_linear.py::test_random_quadratic_recurrences
+tests/test_schemas.py::test_problem_ok
+tests/test_schemas.py::test_problem_bad_ic[ic0]
+tests/test_schemas.py::test_problem_bad_ic[ic1]
+tests/test_schemas.py::test_problem_bad_ic[ic2]
+tests/test_schemas.py::test_problem_bad_ic[ic3]
+tests/test_schemas.py::test_rational_and_big_ints_as_strings
+tests/test_schemas.py::test_result_roundtrip_and_lean_rule
+tests/test_schemas.py::test_error_response
+tests/test_sequence_analyzer.py::test_fibonacci_result
+tests/test_sequence_analyzer.py::test_not_enough_terms
+tests/test_sequence_analyzer.py::test_first_mismatch
+tests/test_sequence_analyzer.py::test_recurrence_text[coeffs0-a(n) = 3*a(n-1) - 3*a(n-2) + a(n-3)]
+tests/test_sequence_analyzer.py::test_recurrence_text[coeffs1-a(n) = -a(n-1)]
+tests/test_sequence_analyzer.py::test_recurrence_text[coeffs2-a(n) = 2*a(n-2)]
+tests/test_sequence_analyzer.py::test_to_m6_reproduces_sequence[terms0]
+tests/test_sequence_analyzer.py::test_to_m6_reproduces_sequence[terms1]
+tests/test_sequence_analyzer.py::test_to_m6_reproduces_sequence[terms2]
+tests/test_sequence_analyzer.py::test_to_m6_reproduces_sequence[terms3]
+tests/test_sequence_analyzer.py::test_to_m6_reproduces_sequence[terms4]
+tests/test_sequence_analyzer.py::test_to_m6_with_modulus
+tests/test_sequence_analyzer.py::test_order_limit
+tests/test_sequence_api.py::test_infer_uses_berlekamp_massey
+tests/test_sequence_api.py::test_infer_order_too_large
+tests/test_sequence_api.py::test_compute_methods_agree
+tests/test_sequence_api.py::test_compute_large_n
+tests/test_sequence_schemas.py::test_infer_ok_and_bad
+tests/test_sequence_schemas.py::test_compute_big_n_as_string
+tests/test_sequence_schemas.py::test_compute_invalid[kw0]
+tests/test_sequence_schemas.py::test_compute_invalid[kw1]
+tests/test_sequence_schemas.py::test_compute_invalid[kw2]
+tests/test_sequence_schemas.py::test_compute_invalid[kw3]
+tests/test_sequence_schemas.py::test_compute_invalid[kw4]
+tests/test_sequence_schemas.py::test_compute_invalid[kw5]
+tests/test_sequence_schemas.py::test_compute_invalid[kw6]
+tests/test_sequence_schemas.py::test_order_limit
+tests/test_sequence_schemas.py::test_result_roundtrip
+tests/test_solvers.py::test_project_example
+tests/test_solvers.py::test_general_exception_unsupported
+tests/test_solvers.py::test_roots
+tests/test_solvers.py::test_random_solver_matches_direct_iteration
+tests/test_square_free.py::test_examples
+tests/test_square_free.py::test_errors
+tests/test_square_free.py::test_properties_random
+tests/test_square_free.py::test_vs_sympy
+tests/test_sturm.py::test_count_distinct_repeated_and_endpoint
+tests/test_sturm.py::test_irreducible_cubic_and_high_degree
+tests/test_sturm.py::test_no_real_roots_and_invalid_input
+tests/test_sturm.py::test_linear_solver_reports_sturm_for_unresolved
+tests/test_sturm.py::test_semi_infinite_bounds
+tests/test_verification_errors.py::test_without_lean_is_not_verified
+tests/test_verification_errors.py::test_with_lean_result[True-False-passed]
+tests/test_verification_errors.py::test_with_lean_result[True-True-not_verified]
+tests/test_verification_errors.py::test_with_lean_result[False-False-failed]
+tests/test_verification_errors.py::test_solver_cannot_claim_lean_proof
+tests/test_verification_errors.py::test_bad_verifier_output
+tests/test_verification_errors.py::test_unexpected_error_hides_details
+tests/test_verification_errors.py::test_http_errors_share_format[get-/khong-co-404-NOT_FOUND]
+tests/test_verification_errors.py::test_http_errors_share_format[get-/api/recurrence/solve-405-METHOD_NOT_ALLOWED]
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_akra_bazzi.py ___________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_akra_bazzi.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_akra_bazzi.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+_________________ ERROR collecting tests/test_akra_exponent.py _________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_akra_exponent.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_akra_exponent.py:5: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+__________________ ERROR collecting tests/test_classifier.py ___________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_classifier.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_classifier.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+______________ ERROR collecting tests/test_fast_compute_basic.py _______________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_fast_compute_basic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fast_compute_basic.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+___________________ ERROR collecting tests/test_fiduccia.py ____________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_fiduccia.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_fiduccia.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+____________________ ERROR collecting tests/test_master.py _____________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_master.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_master.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+____________________ ERROR collecting tests/test_parser.py _____________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_parser.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_parser.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+____________________ ERROR collecting tests/test_polymod.py ____________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_polymod.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_polymod.py:4: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+___________________ ERROR collecting tests/test_quadratic.py ___________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_quadratic.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_quadratic.py:5: in <module>
+    from hypothesis import given
+E   ModuleNotFoundError: No module named 'hypothesis'
+___________________ ERROR collecting tests/test_rational.py ____________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_rational.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rational.py:5: in <module>
+    from hypothesis import given
+E   ModuleNotFoundError: No module named 'hypothesis'
+___________________ ERROR collecting tests/test_tokenizer.py ___________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_tokenizer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tokenizer.py:2: in <module>
+    from hypothesis import given
+E   ModuleNotFoundError: No module named 'hypothesis'
+___________________ ERROR collecting tests/test_validator.py ___________________
+ImportError while importing test module '/tmp/recur_full/backend/tests/test_validator.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_validator.py:2: in <module>
+    from hypothesis import given, settings
+E   ModuleNotFoundError: No module named 'hypothesis'
+=========================== short test summary info ============================
+ERROR tests/test_akra_bazzi.py
+ERROR tests/test_akra_exponent.py
+ERROR tests/test_classifier.py
+ERROR tests/test_fast_compute_basic.py
+ERROR tests/test_fiduccia.py
+ERROR tests/test_master.py
+ERROR tests/test_parser.py
+ERROR tests/test_polymod.py
+ERROR tests/test_quadratic.py
+ERROR tests/test_rational.py
+ERROR tests/test_tokenizer.py
+ERROR tests/test_validator.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 12 errors during collection !!!!!!!!!!!!!!!!!!!
+494 tests collected, 12 errors in 2.40s

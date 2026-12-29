@@ -12,21 +12,24 @@ chi(x) có hệ số đầu bằng 1 nên không cần phép chia; đúng cả k
 """
 from __future__ import annotations
 
-from typing import List, Optional, Sequence
+from collections.abc import Sequence
+from fractions import Fraction
 
 from .validation import (
-    RecurrenceInputError, validate_modulus, validate_numbers,
+    RecurrenceInputError,
+    validate_modulus,
+    validate_numbers,
 )
 
 
-def poly_mul(a: Sequence, b: Sequence, mod: Optional[int] = None) -> List:
+def poly_mul(a: Sequence[int | Fraction], b: Sequence[int | Fraction], mod: int | None = None) -> list[int | Fraction]:
     """M6.3: tích a(x)*b(x). Đa thức rỗng [] là đa thức 0."""
     validate_modulus(mod)
     validate_numbers("hệ số đa thức", a, mod)
     validate_numbers("hệ số đa thức", b, mod)
     if not a or not b:
         return []
-    result = [0] * (len(a) + len(b) - 1)
+    result: list[int | Fraction] = [0] * (len(a) + len(b) - 1)
     for i, x in enumerate(a):
         if x:
             for j, y in enumerate(b):
@@ -37,8 +40,8 @@ def poly_mul(a: Sequence, b: Sequence, mod: Optional[int] = None) -> List:
 
 
 def poly_reduce(
-    p: Sequence, coeffs: Sequence, mod: Optional[int] = None
-) -> List:
+    p: Sequence[int | Fraction], coeffs: Sequence[int | Fraction], mod: int | None = None
+) -> list[int | Fraction]:
     """M6.4: p(x) mod chi(x). Luôn trả về đúng k hệ số (đệm 0 nếu thiếu).
 
     coeffs = [c_1, ..., c_k] giống mọi hàm khác của M6. Không sửa p.
@@ -63,7 +66,25 @@ def poly_reduce(
 
 
 def poly_mulmod(
-    a: Sequence, b: Sequence, coeffs: Sequence, mod: Optional[int] = None
-) -> List:
+    a: Sequence[int | Fraction], b: Sequence[int | Fraction], coeffs: Sequence[int | Fraction], mod: int | None = None
+) -> list[int | Fraction]:
     """a(x)*b(x) mod chi(x): ghép M6.3 và M6.4 (Fiduccia sẽ dùng hàm này)."""
     return poly_reduce(poly_mul(a, b, mod), coeffs, mod)
+
+
+def poly_squaremod(
+    a: Sequence[int | Fraction], coeffs: Sequence[int | Fraction], mod: int | None = None
+) -> list[int | Fraction]:
+    """Square using symmetry: diagonal terms once, off-diagonal terms twice."""
+    validate_modulus(mod)
+    validate_numbers("hệ số đa thức", a, mod)
+    result: list[int | Fraction] = [0] * max(0, 2 * len(a) - 1)
+    for i, x in enumerate(a):
+        if x:
+            result[2 * i] += x * x
+            twice = 2 * x
+            for j in range(i + 1, len(a)):
+                result[i + j] += twice * a[j]
+    if mod is not None:
+        result = [v % mod for v in result]
+    return poly_reduce(result, coeffs, mod)

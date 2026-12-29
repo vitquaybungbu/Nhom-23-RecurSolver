@@ -6,17 +6,18 @@ Không dùng float: nhận int hoặc fractions.Fraction.
 """
 from __future__ import annotations
 
-from typing import List, Optional, Sequence
+from collections.abc import Sequence
+from fractions import Fraction
 
 from .validation import validate_input
 
 
 def first_terms(
-    coeffs: Sequence,
-    init: Sequence,
+    coeffs: Sequence[int | Fraction],
+    init: Sequence[int | Fraction],
     count: int,
-    mod: Optional[int] = None,
-) -> List:
+    mod: int | None = None,
+) -> list[int | Fraction]:
     """Trả về [a_0, ..., a_{count-1}]."""
     validate_input(coeffs, init, max(count, 0), mod)
     if count <= 0:
@@ -25,7 +26,7 @@ def first_terms(
     seq = [(x % mod if mod else x) for x in init]
     for n in range(k, count):
         # a_n = sum_{i=1..k} c_i * a_{n-i}
-        total = 0
+        total: int | Fraction = 0
         for i in range(k):
             total += coeffs[i] * seq[n - 1 - i]
         seq.append(total % mod if mod else total)
@@ -33,11 +34,11 @@ def first_terms(
 
 
 def nth_term_sequential(
-    coeffs: Sequence,
-    init: Sequence,
+    coeffs: Sequence[int | Fraction],
+    init: Sequence[int | Fraction],
     n: int,
-    mod: Optional[int] = None,
-) -> object:
+    mod: int | None = None,
+) -> int | Fraction:
     """Tính a_n bằng vòng lặp với cửa sổ trượt O(k) bộ nhớ."""
     validate_input(coeffs, init, n, mod)
     k = len(coeffs)
@@ -45,7 +46,7 @@ def nth_term_sequential(
     if n < k:
         return window[n]
     for _ in range(k, n + 1):
-        total = 0
+        total: int | Fraction = 0
         for i in range(k):
             total += coeffs[i] * window[k - 1 - i]
         if mod:

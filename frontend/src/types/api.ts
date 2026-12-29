@@ -77,7 +77,7 @@ export interface ErrorResponse {
   details: Record<string, string>;
 }
 
-export interface SequenceInferRequest { terms: Rational[]; }
+export interface SequenceInferRequest { terms: Rational[]; training_terms?: number; }
 
 export interface SequenceInferResult {
   order: number;
@@ -87,6 +87,9 @@ export interface SequenceInferResult {
   terms_given: number;
   uniquely_determined: boolean;
   terms_held_out_checked: number;
+  training_terms?: number | null;
+  holdout_passed?: boolean | null;
+  first_holdout_mismatch?: number | null;
 }
 
 export interface ComputeRequest {

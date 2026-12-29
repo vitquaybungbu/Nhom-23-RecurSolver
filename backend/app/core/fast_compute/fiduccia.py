@@ -8,33 +8,36 @@ x^n được tính bằng bình phương liên tiếp, duyệt bit của n từ 
 """
 from __future__ import annotations
 
-from typing import List, Optional, Sequence
+from collections.abc import Sequence
+from fractions import Fraction
 
-from .polymod import poly_mulmod, poly_reduce
+from .polymod import poly_reduce, poly_squaremod
 from .validation import (
-    RecurrenceInputError, validate_input, validate_modulus,
+    RecurrenceInputError,
+    validate_input,
+    validate_modulus,
 )
 
 
-def x_pow_mod(n: int, coeffs: Sequence, mod: Optional[int] = None) -> List:
+def x_pow_mod(n: int, coeffs: Sequence[int | Fraction], mod: int | None = None) -> list[int | Fraction]:
     """x^n mod chi(x): đúng k hệ số, từ bậc thấp đến cao."""
     if isinstance(n, bool) or not isinstance(n, int) or n < 0:
         raise RecurrenceInputError("Chỉ số n phải là số nguyên không âm.")
     validate_modulus(mod)
     result = poly_reduce([1], coeffs, mod)  # x^0; kiểm tra luôn coeffs
     for bit in bin(n)[2:]:
-        result = poly_mulmod(result, result, coeffs, mod)
+        result = poly_squaremod(result, coeffs, mod)
         if bit == "1":  # nhân thêm x = dịch lên một bậc rồi rút gọn
             result = poly_reduce([0] + result, coeffs, mod)
     return result
 
 
 def nth_term_fiduccia(
-    coeffs: Sequence,
-    init: Sequence,
+    coeffs: Sequence[int | Fraction],
+    init: Sequence[int | Fraction],
     n: int,
-    mod: Optional[int] = None,
-) -> object:
+    mod: int | None = None,
+) -> int | Fraction:
     """Tính a_n bằng Fiduccia. Cùng chữ ký với bản tuần tự và ma trận."""
     validate_input(coeffs, init, n, mod)
     if n < len(coeffs):

@@ -10,11 +10,11 @@ Quy uoc: deg(0) = -1. Doi tuong bat bien.
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Union
+from typing import cast
 
 from .rational import Rational
 
-Scalar = Union[int, Rational]
+Scalar = int | Rational
 
 
 def _to_rational(x: object) -> Rational:
@@ -167,8 +167,8 @@ class Polynomial:
     def __rdivmod__(self, o: object) -> tuple[Polynomial, Polynomial]:
         a = self._coerce(o)
         if a is None:
-            return NotImplemented
-        return divmod(a, self)
+            return cast(tuple[Polynomial, Polynomial], NotImplemented)
+        return a.__divmod__(self)
 
     def __floordiv__(self, o: object) -> Polynomial:
         q = self._coerce(o)

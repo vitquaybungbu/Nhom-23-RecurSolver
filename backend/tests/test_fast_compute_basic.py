@@ -1,10 +1,17 @@
-import pytest
 from fractions import Fraction
-from hypothesis import given, settings, strategies as st
+
+import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.fast_compute import (
-    RecurrenceInputError, companion_matrix, first_terms, mat_mul, mat_pow,
-    nth_term_matrix, nth_term_sequential,
+    RecurrenceInputError,
+    companion_matrix,
+    first_terms,
+    mat_mul,
+    mat_pow,
+    nth_term_matrix,
+    nth_term_sequential,
 )
 
 FIB = ([1, 1], [0, 1])

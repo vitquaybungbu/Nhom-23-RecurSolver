@@ -1,7 +1,12 @@
 """M8.4 - Lời giải thích tiếng Việt theo mẫu, ghép với công thức LaTeX của M8.3."""
+
+import re
+
 from pydantic import BaseModel, ConfigDict
 
-from .latex import render_step
+from app.core.explanation.models import ExplanationError
+
+from .latex import render_named_step
 from .models import Method, Solution, SolutionStep, StepKind
 
 
@@ -16,6 +21,10 @@ class ExplainedStep(BaseModel):
 
 
 TITLES = {
+    StepKind.GENERATING_SETUP: "Thiết lập hàm sinh",
+    StepKind.GENERATING_FRACTION: "Tìm phân thức hàm sinh",
+    StepKind.PARTIAL_FRACTIONS: "Phân tích phân thức đơn giản",
+    StepKind.GENERATING_RESULT: "Trích hệ số hàm sinh",
     StepKind.CLASSIFICATION: "Nhận dạng truy hồi",
     StepKind.CHARACTERISTIC_EQUATION: "Lập phương trình đặc trưng",
     StepKind.ROOTS: "Tìm nghiệm đặc trưng",
@@ -30,6 +39,19 @@ TITLES = {
 def _text(step: SolutionStep, method: Method, repeated: bool) -> str:
     data = step.data
     nonhomogeneous = method is Method.LINEAR_NONHOMOGENEOUS
+    if method is Method.GENERATING_FUNCTION:
+        if step.kind is StepKind.CLASSIFICATION:
+            kind = "không thuần nhất" if data.get('nonhomogeneous') else "thuần nhất"
+            return f"Truy hồi tuyến tính hệ số hằng {kind}, cấp {data['order']}."
+        if step.kind is StepKind.GENERATING_SETUP:
+            return "Đặt m là chỉ số tương đối từ cửa sổ điều kiện đầu và lập Q(x) từ hệ số truy hồi."
+        if step.kind is StepKind.GENERATING_FRACTION:
+            return "Nhân truy hồi với lũy thừa của x rồi cộng, tính phần điều kiện đầu và vế phải, sau đó rút gọn phân thức."
+        if step.kind is StepKind.PARTIAL_FRACTIONS:
+            return "Tách phân thức theo các cực và bội của chúng để trích hệ số bằng khai triển nhị thức."
+        if step.kind is StepKind.GENERATING_RESULT:
+            return ("Trích hệ số để thu công thức tường minh." if data['closed_form'] else
+                    "Phân thức đã được đối chiếu số học; chưa có công thức tường minh được xác nhận. " + data.get('reason', ''))
     match step.kind:
         case StepKind.CLASSIFICATION:
             kind = "không thuần nhất" if nonhomogeneous else "thuần nhất"
@@ -58,19 +80,28 @@ def _text(step: SolutionStep, method: Method, repeated: bool) -> str:
             general = "a_n^(h) + a_n^(p)" if nonhomogeneous else "nghiệm tổng quát"
             return f"Thay các hằng số vừa tìm được vào {general}."
 
+    raise ExplanationError("INVALID_STEP", f"Unsupported explanation step: {step.kind}")
+
 
 def explain_solution(solution: Solution) -> tuple[ExplainedStep, ...]:
     # render_step chạy trước để dữ liệu sai bị chặn bằng ExplanationError.
-    formulas = [render_step(step) for step in solution.steps]
+    classification = next(step.data for step in solution.steps if step.kind is StepKind.CLASSIFICATION)
+    sequence, variable = classification.get("sequence", "a"), classification.get("variable", "n")
+    formulas = [render_named_step(step, sequence, variable) for step in solution.steps]
     repeated = any(
         root["multiplicity"] > 1
         for step in solution.steps if step.kind is StepKind.ROOTS
         for root in step.data["roots"]
     )
+    def named_text(step: SolutionStep) -> str:
+        text = _text(step, solution.method, repeated)
+        text = re.sub(r"\bn\b", lambda _: variable, text)
+        return text.replace(f"a_{variable}", f"{sequence}_{variable}")
+
     return tuple(
         ExplainedStep(
             number=step.number, kind=step.kind, title=TITLES[step.kind],
-            explanation=_text(step, solution.method, repeated), latex=latex,
+            explanation=named_text(step), latex=latex,
         )
         for step, latex in zip(solution.steps, formulas)
     )
