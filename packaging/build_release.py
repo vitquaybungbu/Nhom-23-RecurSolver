@@ -1,4 +1,4 @@
-"""Build an exact, clean RC.2 from the accepted main commit."""
+"""Build an exact, clean v1.0.0 from the accepted main commit."""
 from __future__ import annotations
 
 import argparse
@@ -8,9 +8,10 @@ from pathlib import Path, PurePosixPath
 import subprocess
 import zipfile
 
+
 KIT = Path(__file__).resolve().parent
 SOURCE = '123d6db3bd9a0beaa802e2b7cc2c3932ee612db4'
-VERSION = 'v1.0.0-rc.2'
+VERSION = 'v1.0.0'
 NAME = 'RecurSolver_' + VERSION
 REQUIRED = {'backend/app/main.py', 'backend/pyproject.toml', 'frontend/package.json',
             'frontend/package-lock.json', 'frontend/index.html', 'frontend/vite.config.ts',
@@ -53,7 +54,8 @@ def build(repo: Path, out: Path) -> Path:
             for name in ('INSTALL.bat', 'START.bat', 'INSTALL_LEAN.bat', 'HUONG_DAN.txt'):
                 z.writestr(NAME + '/' + name, (KIT / name).read_bytes())
             z.writestr(NAME + '/VERSION', VERSION + '\n')
-            z.writestr(NAME + '/RELEASE_SOURCE.txt', 'Source commit: ' + actual + '\n')
+            z.writestr(NAME + '/RELEASE_SOURCE.txt', 'Source commit: ' + actual + '\n' +
+                       'Packaging commit: ' + git(repo, 'rev-parse', 'HEAD').decode().strip() + '\n')
         with zipfile.ZipFile(tmp) as z:
             assert z.testzip() is None
             for name in names:

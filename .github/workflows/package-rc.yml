@@ -1,11 +1,14 @@
-name: Build Windows RC.2 package
+name: Build Windows v1.0.0 package
 on:
   push:
-    branches: [feature/release-packaging]
+    branches: [feature/release-packaging, main]
     paths:
       - 'packaging/**'
       - '.github/workflows/package-rc.yml'
   workflow_dispatch:
+concurrency:
+  group: recursolver-package-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -27,8 +30,8 @@ jobs:
       - name: Extract and install exact distribution
         shell: pwsh
         run: |
-          Expand-Archive release-output/RecurSolver_v1.0.0-rc.2.zip -DestinationPath package-test
-          Set-Location package-test/RecurSolver_v1.0.0-rc.2
+          Expand-Archive release-output/RecurSolver_v1.0.0.zip -DestinationPath package-test
+          Set-Location package-test/RecurSolver_v1.0.0
           python -m venv .venv
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           .venv/Scripts/python.exe -m pip install -e backend
@@ -39,9 +42,48 @@ jobs:
           npm.cmd run build
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Test real HTTP through packaged frontend proxy
-        run: python packaging/smoke_package.py package-test/RecurSolver_v1.0.0-rc.2
+        run: python packaging/smoke_package.py package-test/RecurSolver_v1.0.0
       - uses: actions/upload-artifact@v4
         with:
-          name: RecurSolver-v1.0.0-rc.2-Windows
+          name: RecurSolver-v1.0.0-Windows
           path: release-output/
           if-no-files-found: error
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: RecurSolver-v1.0.0-Windows
+          path: release-output
+      - name: Verify distribution checksum
+        working-directory: release-output
+        run: sha256sum --check RecurSolver_v1.0.0.zip.sha256
+      - name: Publish immutable v1.0.0 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo 'Release v1.0.0 already exists; refusing to overwrite.'
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin refs/tags/v1.0.0 >/dev/null 2>&1; then
+            echo 'Tag v1.0.0 already exists; refusing to overwrite.'
+            exit 1
+          fi
+          gh release create v1.0.0 \
+            release-output/RecurSolver_v1.0.0.zip \
+            release-output/RecurSolver_v1.0.0.zip.sha256 \
+            --target 123d6db3bd9a0beaa802e2b7cc2c3932ee612db4 \
+            --title 'RecurSolver v1.0.0' \
+            --notes-file packaging/RELEASE_NOTES.md \
+            --latest
