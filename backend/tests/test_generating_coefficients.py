@@ -58,9 +58,9 @@ def test_large_index():
     assert _compile('a(n)=a(n-1)+1, a(0)=7').value(10**9) == 10**9+7
 
 
-@pytest.mark.parametrize('n', [-1, True, 1.5, '2'])
-def test_invalid_index(n):
-    with pytest.raises(ValueError):
+@pytest.mark.parametrize('n, error', [(-1, ValueError), (True, TypeError), (1.5, TypeError), ('2', TypeError)])
+def test_invalid_index(n, error):
+    with pytest.raises(error):
         _raw([1],[1,-1]).value(n)
 
 

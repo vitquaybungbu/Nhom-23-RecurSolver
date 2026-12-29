@@ -30,7 +30,7 @@ class GeneratingCoefficients:
     def value(self, n: int) -> Rational:
         """Return a_n at the original (not shifted) index n."""
         if isinstance(n, bool) or not isinstance(n, int):
-            raise ValueError("Chi so phai la so nguyen.")
+            raise TypeError("Chi so phai la so nguyen.")
         if n < self.start:
             raise ValueError("Chi so nam truoc moc bat dau cua ham sinh.")
         m = n - self.start
