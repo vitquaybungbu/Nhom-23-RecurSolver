@@ -4,6 +4,7 @@ from typing import Any, Protocol
 from pydantic import BaseModel, ConfigDict
 
 from app.schemas.recurrence import RecurrenceRequest
+from app.schemas import SolutionResult
 
 
 class UnsupportedRecurrence(Exception):
@@ -25,12 +26,12 @@ class SolverOutput(BaseModel):
 class Solver(Protocol):
     is_mock: bool
 
-    def solve(self, request: RecurrenceRequest) -> dict[str, Any]:
+    def solve(self, request: RecurrenceRequest) -> dict[str, Any] | SolutionResult:
         """Trả {"method", "steps", "verification"?}; ném UnsupportedRecurrence nếu không giải được."""
         ...
 
 
-def run_solver(solver: Solver, request: RecurrenceRequest) -> dict[str, Any]:
+def run_solver(solver: Solver, request: RecurrenceRequest) -> dict[str, Any] | SolutionResult:
     """Mọi route giải bài đều đi qua đây."""
     if not request.initial_conditions:
         raise MissingInitialConditions("Cần nhập điều kiện đầu để giải.")

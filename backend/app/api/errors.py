@@ -11,6 +11,8 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.core.explanation import ExplanationError
+from app.core.parser.errors import ParseError
+from app.core.solvers.master import MasterNotApplicable
 from app.schemas import ErrorCode, ErrorResponse
 from app.services.solver import MissingInitialConditions, UnsupportedRecurrence
 from app.services.verification import VerifierBadOutput
@@ -31,6 +33,14 @@ def register_error_handlers(app: FastAPI) -> None:
         field = ".".join(str(p) for p in first["loc"][1:]) or "body"
         return _reply(422, ErrorCode.INVALID_INPUT,
                       f"Dữ liệu không hợp lệ tại '{field}': {first['msg']}", field=field)
+
+    @app.exception_handler(ParseError)
+    def bad_syntax(_: Request, error: ParseError):
+        return _reply(422, ErrorCode.SYNTAX_ERROR, str(error))
+
+    @app.exception_handler(MasterNotApplicable)
+    def master_not_applicable(_: Request, error: MasterNotApplicable):
+        return _reply(422, ErrorCode.MASTER_NOT_APPLICABLE, str(error), reason=error.reason)
 
     @app.exception_handler(UnsupportedRecurrence)
     def unsupported(_: Request, error: UnsupportedRecurrence):

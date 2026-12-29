@@ -110,7 +110,9 @@ def to_solution_result(raw: Any, index_start: int = 0, variable: str = "n") -> S
     return SolutionResult(
         recurrence_type=recurrence_type,
         method=method,
-        formula=_ascii_formula(final["expression"], variable),
+        formula=(f"a({variable}) = {final['symbolic_expression']}"
+                 if "symbolic_expression" in final
+                 else _ascii_formula(final["expression"], variable)),
         formula_latex=steps[-1].latex,
         steps=steps,
         verification=VerificationResult(

@@ -108,7 +108,7 @@ def _characteristic(data: dict[str, Any]) -> list[str]:
 
 def _roots(data: dict[str, Any]) -> list[str]:
     return [
-        rf"r_{{{i}}} = {_rational(_number(root['value']))}"
+        rf"r_{{{i}}} = {root['latex'] if 'latex' in root else _rational(_number(root['value']))}"
         rf" \quad (m_{{{i}}} = {_natural(root['multiplicity'], 1)})"
         for i, root in enumerate(_list(data["roots"]), start=1)
     ]
@@ -122,15 +122,17 @@ def _homogeneous(data: dict[str, Any]) -> list[str]:
         polynomial = " + ".join(f"{name} {_power_of_n(p)}".strip() for p, name in enumerate(names))
         if len(names) > 1:
             polynomial = rf"\left({polynomial}\right)"
-        power = _exponential(_number(term["root"]))
+        power = term.get("root_latex") or _exponential(_number(term["root"]))
         pieces.append(rf"{polynomial} \cdot {power}" if power else polynomial)
     return ["a_n^{(h)} = " + " + ".join(pieces)]
 
 
 def _system(data: dict[str, Any]) -> list[str]:
     return [
-        _sum([(_number(c), _constant(name)) for name, c in equation["coefficients"].items()])
-        + " = " + _rational(_number(equation["rhs"]))
+        equation["latex"] if "latex" in equation else (
+            _sum([(_number(c), _constant(name)) for name, c in equation["coefficients"].items()])
+            + " = " + _rational(_number(equation["rhs"]))
+        )
         for equation in _list(data["equations"])
     ]
 
@@ -140,12 +142,15 @@ _RENDERERS = {
     StepKind.CHARACTERISTIC_EQUATION: _characteristic,
     StepKind.ROOTS: _roots,
     StepKind.HOMOGENEOUS_SOLUTION: _homogeneous,
-    StepKind.PARTICULAR_SOLUTION: lambda d: ["a_n^{(p)} = " + _expression(d["expression"])],
+    StepKind.PARTICULAR_SOLUTION: lambda d: ["a_n^{(p)} = " + d["symbolic_latex"]
+        if "symbolic_latex" in d else "a_n^{(p)} = " + _expression(d["expression"])],
     StepKind.INITIAL_SYSTEM: _system,
     StepKind.CONSTANTS: lambda d: [
-        f"{_constant(k)} = {_rational(_number(v))}" for k, v in d["values"].items()
+        f"{_constant(k)} = {d['latex_values'][k] if k in d.get('latex_values', {}) else _rational(_number(v))}"
+        for k, v in d["values"].items()
     ],
-    StepKind.FINAL_FORMULA: lambda d: ["a_n = " + _expression(d["expression"])],
+    StepKind.FINAL_FORMULA: lambda d: ["a_n = " + d["symbolic_latex"]
+        if "symbolic_latex" in d else "a_n = " + _expression(d["expression"])],
 }
 
 
