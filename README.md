@@ -2,103 +2,99 @@
 
 **Ứng dụng giải công thức truy hồi và trình bày lời giải từng bước.**
 
+[Phiên bản v1.0.0](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/tag/v1.0.0) · [Tải ứng dụng Windows](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/download/v1.0.0/RecurSolver_v1.0.0.zip) · [English](#english)
+
 ## 1. Giới thiệu
 
-RecurSolver là ứng dụng web hỗ trợ giải và phân tích các công thức truy hồi. Ứng dụng hướng đến việc nhận dạng dạng truy hồi, lựa chọn phương pháp giải phù hợp và trình bày quá trình giải một cách rõ ràng, dễ theo dõi.
+RecurSolver là ứng dụng web hỗ trợ giải và phân tích công thức truy hồi, lựa chọn phương pháp phù hợp và trình bày lời giải dưới dạng toán học.
 
-Dự án được thực hiện trong khuôn khổ **Bài tập dự án số 11 – Toán rời rạc**.
+Dự án được thực hiện bởi **Nhóm 23 – Trường Đại học Việt Nhật**, trong khuôn khổ **Bài tập dự án số 11 – Toán rời rạc**.
 
 ## 2. Chức năng chính
 
-- **Nhập và nhận dạng:** Tiếp nhận công thức truy hồi, điều kiện đầu và phân loại dạng truy hồi.
-- **Giải công thức truy hồi:** Hỗ trợ các phương pháp như phương trình đặc trưng, hàm sinh, định lý thợ (Master Theorem) và Akra–Bazzi.
-- **Phân tích dãy số:** Nhận dạng quy luật và tìm công thức truy hồi từ các số hạng đầu vào.
-- **Tính toán số hạng:** Tính số hạng thứ n, hỗ trợ tính toán modulo và các phương pháp tối ưu cho chỉ số lớn.
-- **Trình bày lời giải:** Hiển thị các bước biến đổi, công thức và kết quả dưới dạng toán học.
-- **Kiểm chứng:** Hỗ trợ kiểm tra kết quả và định hướng tích hợp chứng minh hình thức bằng Lean 4.
-
-<sub><i>(Các chức năng trên là mục tiêu phát triển của dự án; mức độ hoàn thiện sẽ được cập nhật trong quá trình triển khai.)</i></sub>
+- **Nhập và phân loại:** Phân tích công thức truy hồi và điều kiện đầu.
+- **Giải truy hồi:** Phương trình đặc trưng, hàm sinh, định lý Master và phương pháp Akra–Bazzi.
+- **Phân tích dãy số:** Suy luận truy hồi bằng thuật toán Berlekamp–Massey.
+- **Tính số hạng:** Tính nhanh bằng thuật toán Fiduccia, hỗ trợ modulo.
+- **Kiểm chứng:** Đối chiếu số học và chứng minh hình thức bằng Lean 4 trong phạm vi hỗ trợ.
+- **Trình bày và xuất lời giải:** Công thức toán học bằng KaTeX; xuất Markdown, JSON và PDF.
 
 ## 3. Cấu trúc thư mục
 
 ```text
 RecurSolver/
-├── backend/                  # Mã nguồn xử lý phía máy chủ
-│   ├── app/                 # Các module xử lý chính
-│   ├── tests/                # Kiểm thử Backend
-│   └── pyproject.toml        # Cấu hình và dependencies Python
-├── frontend/                 # Giao diện người dùng
-├── lean4/                    # Các định nghĩa và chứng minh Lean 4
-├── docs/                     # Tài liệu dự án
-├── .github/workflows/        # Quy trình CI
-├── .gitignore                # Các tệp và thư mục không đưa lên Git
-└── README.md                 # Tài liệu giới thiệu dự án
+├── backend/
+│   ├── app/                 # Lõi thuật toán, dịch vụ và REST API
+│   ├── tests/               # Kiểm thử backend
+│   └── pyproject.toml       # Cấu hình và dependencies Python
+├── frontend/                # Giao diện React và kiểm thử frontend
+├── lean4/                   # Định nghĩa và chứng minh Lean 4
+├── scripts/                 # Công cụ kiểm thử, benchmark và nghiệm thu
+├── packaging/               # Launcher và công cụ đóng gói Windows
+├── docs/                    # Tài liệu kỹ thuật và bằng chứng nghiệm thu
+├── .github/workflows/       # CI và workflow phát hành
+└── README.md
 ```
-
-<sub><i>(Đây là cấu trúc đã hợp nhất tại INT-01. Các thư mục như datasets/ và scripts/ có thể được bổ sung khi cần trong quá trình phát triển.)</i></sub>
 
 ## 4. Công nghệ sử dụng
 
-- **Backend:** Python, FastAPI.
-- **Frontend:** React, TypeScript, Vite.
-- **Math Rendering:** KaTeX hoặc MathJax.
-- **Symbolic Computation:** SymPy (công cụ đối chiếu kết quả, không thay thế lõi đại số tự cài đặt).
-- **Formal Verification:** Lean 4, Mathlib.
-- **Testing:** Pytest, Hypothesis.
-- **Version Control:** Git, GitHub.
-
-<sub><i>(Công nghệ sử dụng chính thức và phiên bản cụ thể sẽ được cập nhật khi thống nhất môi trường phát triển.)</i></sub>
+- **Backend:** Python, FastAPI, Uvicorn, Pydantic.
+- **Frontend:** React, TypeScript, Vite, KaTeX.
+- **Formal Verification:** Lean 4.19.0, Mathlib.
+- **PDF Export:** ReportLab.
+- **Testing:** Pytest, Hypothesis, SymPy (đối chiếu kết quả), Ruff, mypy.
+- **Version Control & CI:** Git, GitHub Actions.
 
 ## 5. Cài đặt và sử dụng
 
-### 5.1. Yêu cầu hệ thống
+### 5.1. Bản phát hành Windows (khuyến nghị)
 
-- Python 3.11+.
-- Node.js 20.19+ (nhánh 20) hoặc 22.12+ và npm.
-- Elan, Lean 4 và Lake.
-- Git.
+Yêu cầu Windows, Python 3.11+, Node.js 22.12+ (khuyến nghị), npm và Internet trong lần cài đặt đầu tiên.
 
-### 5.2. Cài đặt và khởi chạy Backend
+1. Tải [RecurSolver_v1.0.0.zip](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/download/v1.0.0/RecurSolver_v1.0.0.zip) và giải nén vào thư mục mới.
+2. Chạy `INSTALL.bat`.
+3. Chạy `START.bat` để mở ứng dụng tại `http://127.0.0.1:4173`.
+4. Nếu cần kiểm chứng Lean, cài Elan, mở CMD mới và chạy `INSTALL_LEAN.bat`.
 
-Mở terminal tại thư mục dự án:
+<sub><i>(Backend chạy tại cổng 8000; đóng cả hai cửa sổ server để thoát. Đây không phải gói standalone/offline. Lean 4 và Mathlib được thiết lập riêng.)</i></sub>
+
+Kiểm tra tính toàn vẹn của ZIP bằng [file SHA-256](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/download/v1.0.0/RecurSolver_v1.0.0.zip.sha256).
+
+### 5.2. Chạy từ mã nguồn
+
+Clone repository:
 
 ```bash
+git clone https://github.com/vitquaybungbu/Nhom-23-RecurSolver.git
+cd Nhom-23-RecurSolver
+```
+
+Khởi chạy backend trong CMD (Windows):
+
+```bat
 cd backend
 python -m venv .venv
-```
-
-Kích hoạt môi trường ảo:
-
-```bash
-# Windows
-.\.venv\Scripts\Activate.ps1
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-Cài đặt dependencies và chạy API:
-
-```bash
+.venv\Scripts\activate.bat
 python -m pip install -e ".[dev]"
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Backend mặc định chạy tại `http://localhost:8000`. Tài liệu API có thể truy cập tại `http://localhost:8000/docs`.
+<sub><i>(Trên macOS/Linux, thay lệnh kích hoạt bằng `source .venv/bin/activate`.)</i></sub>
 
-### 5.3. Cài đặt và khởi chạy Frontend
-
-Mở terminal khác tại thư mục dự án:
+Mở terminal khác tại thư mục gốc, khởi chạy frontend:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-Frontend mặc định chạy tại `http://localhost:5173`.
+- Giao diện phát triển: http://localhost:5173
+- Tài liệu REST API: http://127.0.0.1:8000/docs
 
-### 5.4. Kiểm tra Lean 4
+### 5.3. Thiết lập Lean 4 (tùy chọn)
+
+Sau khi cài Elan, chạy từ thư mục gốc:
 
 ```bash
 cd lean4
@@ -106,31 +102,37 @@ lake exe cache get
 lake build
 ```
 
-<sub><i>(Lean chưa được nghiệm thu tại INT-01. Yêu cầu phiên bản và hướng dẫn chi tiết sẽ được cập nhật khi môi trường dự án được chốt.)</i></sub>
+<sub><i>(Toolchain và Mathlib được cố định trong thư mục lean4. Nếu chưa thiết lập Lean, chức năng kiểm chứng hình thức có thể trả về trạng thái unavailable.)</i></sub>
 
 ## 6. Đóng góp
 
-Mọi đóng góp nhằm cải thiện mã nguồn, sửa lỗi và phát triển chức năng đều được hoan nghênh.
-
-1. Tạo branch mới cho phần việc cần thực hiện.
-2. Triển khai và kiểm thử thay đổi trên branch đó.
-3. Commit các thay đổi với nội dung mô tả rõ ràng.
-4. Tạo Pull Request để các thành viên kiểm tra trước khi hợp nhất vào nhánh chính.
-
-<sub><i>(Quy ước đặt tên branch, commit và quy trình review chi tiết sẽ được thống nhất trong quá trình làm việc nhóm.)</i></sub>
+1. Tạo branch riêng từ `main`.
+2. Triển khai, kiểm thử và commit thay đổi.
+3. Tạo Pull Request để review và kiểm tra CI trước khi hợp nhất.
 
 ## 7. Giấy phép
 
-Đang cập nhật.
+Chưa công bố giấy phép riêng.
 
 ## 8. Trạng thái dự án
 
-**INT-10 – Đã ghi nhận nghiệm thu pytest và Ruff trên máy thành viên; đang hoàn tất các gate tích hợp.**
+**v1.0.0 – Đã phát hành chính thức ngày 29/12/2026.** Các module M1–M10 đã được tích hợp và bộ công cụ đóng gói Windows đã được nghiệm thu.
 
-API solve/export dùng DispatchSolver, hỗ trợ nghiệm hữu tỷ/vô tỷ/phức và hàm sinh trong phạm vi M4. Master/Akra–Bazzi đã nối; M5/M6 có API riêng và liên kết giao diện. Export Markdown/JSON/PDF; JSON dùng được với `backend/check_solver.py`. PDF dùng font Unicode TTF có sẵn (hoặc `RECURSOLVER_PDF_FONT`); công thức trong PDF là mã LaTeX. Máy thành viên: 634 test đạt, Ruff không lỗi. Frontend build, mypy, coverage toàn lõi, Lean và CI chưa nghiệm thu. Chạy từ root: `python scripts/validate_integration.py --install-frontend`. Xem `PROGRESS.md` và `docs/INT-10.md`.
+| Hạng mục | Kết quả |
+| --- | --- |
+| Backend pytest | 925 passed, 30 skipped |
+| Branch coverage M1–M7 | 89,77% (ngưỡng 85%) |
+| Ruff / mypy | Passed |
+| Frontend | 9/9 tests; build thành công |
+| Lean 4 – M7 gate | 120/120 ca benchmark; exit 0 |
+| Đóng gói Windows | Passed |
+| CI trên MAIN và workflow phát hành | Passed |
 
-Các chức năng, tài liệu và thành phần của dự án sẽ được cập nhật trong quá trình thực hiện.
+- [CI nghiệm thu cuối](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/actions/runs/52535639873)
+- [Workflow đóng gói và phát hành](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/actions/runs/52535639905)
+- [Release Notes](packaging/RELEASE_NOTES.md)
 
+<sub><i>(30 test Lean được skip trong job pytest thông thường; kiểm chứng thực tế được chạy riêng trong job Lean. RC.2 đã được người dùng xác nhận khởi chạy trên Windows, và v1.0.0 đã được kiểm thử lại trên Windows runner. N2 đầy đủ và N3 OEIS b-files chưa được nghiệm thu toàn bộ; kết quả CI không đồng nghĩa mọi tiêu chí học thuật đã hoàn tất.)</i></sub>
 
 <br><br><br>
 
@@ -138,103 +140,99 @@ Các chức năng, tài liệu và thành phần của dự án sẽ được c�
 
 **A web application for solving recurrence relations with step-by-step explanations.**
 
+[Version v1.0.0](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/tag/v1.0.0) · [Download for Windows](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/download/v1.0.0/RecurSolver_v1.0.0.zip)
+
 ## 1. Introduction
 
-RecurSolver is a web application designed to solve and analyze recurrence relations. It aims to classify recurrence types, select suitable solving methods, and present clear, step-by-step solutions.
+RecurSolver is a web application for solving and analyzing recurrence relations, selecting suitable methods, and presenting mathematical solutions.
 
-The project is developed as **Discrete Mathematics Project Assignment No. 11**.
+The project was developed by **Group 23 – Vietnam Japan University** as **Discrete Mathematics Project Assignment No. 11**.
 
 ## 2. Core Features
 
-- **Input and Classification:** Accept recurrence relations and initial conditions, then identify their types.
-- **Recurrence Solving:** Support characteristic equations, generating functions, the Master Theorem, and the Akra–Bazzi method.
-- **Sequence Analysis:** Identify patterns and infer recurrence relations from input terms.
-- **Term Computation:** Calculate the nth term, support modular arithmetic, and optimize computations for large indices.
-- **Solution Presentation:** Display mathematical expressions, derivations, and results step by step.
-- **Verification:** Support result checking and planned integration of formal proofs with Lean 4.
-
-<sub><i>(These features represent the project's development goals. Their implementation status will be updated throughout development.)</i></sub>
+- **Input and classification:** Parse recurrence relations and initial conditions.
+- **Recurrence solving:** Characteristic equations, generating functions, the Master Theorem, and Akra–Bazzi.
+- **Sequence analysis:** Infer recurrences using Berlekamp–Massey.
+- **Term computation:** Fast Fiduccia-based computation with modular arithmetic.
+- **Verification:** Numerical checking and formal verification with Lean 4 within the supported scope.
+- **Solution presentation and export:** Mathematical typesetting with KaTeX; Markdown, JSON, and PDF export.
 
 ## 3. Project Structure
 
 ```text
 RecurSolver/
-├── backend/                  # Server-side application
-│   ├── app/                 # Core application modules
-│   ├── tests/                # Backend tests
-│   └── pyproject.toml        # Python configuration and dependencies
-├── frontend/                 # User interface
-├── lean4/                    # Lean 4 definitions and proofs
-├── docs/                     # Project documentation
-├── .github/workflows/        # CI workflows
-├── .gitignore                # Files and directories excluded from Git
-└── README.md                 # Project documentation
+├── backend/
+│   ├── app/                 # Core algorithms, services, and REST API
+│   ├── tests/               # Backend tests
+│   └── pyproject.toml       # Python configuration and dependencies
+├── frontend/                # React UI and frontend tests
+├── lean4/                   # Lean 4 definitions and proofs
+├── scripts/                 # Test, benchmark, and validation tools
+├── packaging/               # Windows launchers and packaging tools
+├── docs/                    # Technical documentation and validation evidence
+├── .github/workflows/       # CI and release workflows
+└── README.md
 ```
-
-<sub><i>(This is the unified INT-01 structure. Directories such as datasets/ and scripts/ may be added as development progresses.)</i></sub>
 
 ## 4. Technologies
 
-- **Backend:** Python, FastAPI.
-- **Frontend:** React, TypeScript, Vite.
-- **Math Rendering:** KaTeX or MathJax.
-- **Symbolic Computation:** SymPy (for result comparison; it does not replace the self-implemented algebra core).
-- **Formal Verification:** Lean 4, Mathlib.
-- **Testing:** Pytest, Hypothesis.
-- **Version Control:** Git, GitHub.
-
-<sub><i>(The final technology stack and specific versions will be updated after the development environment is agreed upon.)</i></sub>
+- **Backend:** Python, FastAPI, Uvicorn, Pydantic.
+- **Frontend:** React, TypeScript, Vite, KaTeX.
+- **Formal Verification:** Lean 4.19.0, Mathlib.
+- **PDF Export:** ReportLab.
+- **Testing:** Pytest, Hypothesis, SymPy (result comparison), Ruff, mypy.
+- **Version Control & CI:** Git, GitHub Actions.
 
 ## 5. Installation and Usage
 
-### 5.1. Requirements
+### 5.1. Windows Release (recommended)
 
-- Python 3.11+.
-- Node.js 20.19+ (20.x) or 22.12+ and npm.
-- Elan, Lean 4, and Lake.
-- Git.
+Requires Windows, Python 3.11+, Node.js 22.12+ (recommended), npm, and an Internet connection during initial installation.
 
-### 5.2. Installing and Running the Backend
+1. Download [RecurSolver_v1.0.0.zip](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/download/v1.0.0/RecurSolver_v1.0.0.zip) and extract it into a new directory.
+2. Run `INSTALL.bat`.
+3. Run `START.bat` to open the application at `http://127.0.0.1:4173`.
+4. For Lean verification, install Elan, open a new CMD window, and run `INSTALL_LEAN.bat`.
 
-Open a terminal in the project directory:
+<sub><i>(The backend uses port 8000; close both server windows to stop the application. This is not a standalone/offline package. Lean 4 and Mathlib require separate setup.)</i></sub>
+
+Verify ZIP integrity using the [SHA-256 file](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/releases/download/v1.0.0/RecurSolver_v1.0.0.zip.sha256).
+
+### 5.2. Running from Source
+
+Clone the repository:
 
 ```bash
+git clone https://github.com/vitquaybungbu/Nhom-23-RecurSolver.git
+cd Nhom-23-RecurSolver
+```
+
+Start the backend in CMD (Windows):
+
+```bat
 cd backend
 python -m venv .venv
-```
-
-Activate the virtual environment:
-
-```bash
-# Windows
-.\.venv\Scripts\Activate.ps1
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-Install dependencies and start the API:
-
-```bash
+.venv\Scripts\activate.bat
 python -m pip install -e ".[dev]"
-python -m uvicorn app.main:app --reload
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-The Backend runs at `http://localhost:8000` by default. API documentation is available at `http://localhost:8000/docs`.
+<sub><i>(On macOS/Linux, use `source .venv/bin/activate` instead.)</i></sub>
 
-### 5.3. Installing and Running the Frontend
-
-Open another terminal in the project directory:
+Open another terminal in the repository root and start the frontend:
 
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
 
-The Frontend runs at `http://localhost:5173` by default.
+- Development UI: http://localhost:5173
+- REST API documentation: http://127.0.0.1:8000/docs
 
-### 5.4. Checking Lean 4
+### 5.3. Lean 4 Setup (optional)
+
+After installing Elan, run from the repository root:
 
 ```bash
 cd lean4
@@ -242,27 +240,34 @@ lake exe cache get
 lake build
 ```
 
-<sub><i>(Lean verification is not yet accepted at INT-01; toolchain pinning and formal verification are deferred.)</i></sub>
+<sub><i>(The Lean toolchain and Mathlib are pinned in lean4. Without Lean setup, formal verification may return an unavailable status.)</i></sub>
 
 ## 6. Contributing
 
-Contributions to improve the source code, fix bugs, and develop new features are welcome.
-
-1. Create a branch for the task.
-2. Implement and test your changes on that branch.
-3. Commit your changes with a clear message.
-4. Submit a Pull Request for review before merging into the main branch.
-
-<sub><i>(Branch naming, commit conventions, and detailed review procedures will be agreed upon during development.)</i></sub>
+1. Create a separate branch from `main`.
+2. Implement, test, and commit changes.
+3. Submit a Pull Request for review and CI checks before merging.
 
 ## 7. License
 
-To be updated.
+No separate license has been published.
 
 ## 8. Project Status
 
-**INT-10 – Full pytest and Ruff confirmed on a member machine; integration gates pending.**
+**v1.0.0 – Officially released on December 29, 2026.** Modules M1–M10 have been integrated and the Windows packaging workflow has been validated.
 
-Solve/export use DispatchSolver for rational and quadratic algebraic solutions and generating functions within M4 limits. Master/Akra–Bazzi are connected; M5/M6 retain API routes and UI transfers. Markdown/JSON/PDF exports are available; JSON can be checked by `backend/check_solver.py`. PDF uses an installed Unicode TTF font (or `RECURSOLVER_PDF_FONT`) and displays literal LaTeX. A member machine reported 634 passing tests and no Ruff issues. Frontend build, mypy, full core coverage, Lean and CI remain unverified. From the root, run `python scripts/validate_integration.py --install-frontend`. See `PROGRESS.md` and `docs/INT-10.md`.
+| Item | Result |
+| --- | --- |
+| Backend pytest | 925 passed, 30 skipped |
+| M1–M7 branch coverage | 89.77% (85% threshold) |
+| Ruff / mypy | Passed |
+| Frontend | 9/9 tests; successful build |
+| Lean 4 – M7 gate | 120/120 benchmark cases; exit 0 |
+| Windows packaging | Passed |
+| MAIN CI and release workflow | Passed |
 
-Features, documentation, and project components will be updated throughout development.
+- [Final validation CI](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/actions/runs/52535639873)
+- [Packaging and release workflow](https://github.com/vitquaybungbu/Nhom-23-RecurSolver/actions/runs/52535639905)
+- [Release Notes](packaging/RELEASE_NOTES.md)
+
+<sub><i>(30 Lean tests are skipped in the regular pytest job; actual formal verification is run in a separate Lean job. RC.2 was confirmed to launch on a user's Windows machine, and v1.0.0 was retested on a Windows runner. Full N2 and N3 OEIS b-file validation remains incomplete; passing CI does not imply all academic requirements have been fulfilled.)</i></sub>
