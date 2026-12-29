@@ -1,1 +1,0 @@
-"""RecurSolver: recurrence solving toolkit."""

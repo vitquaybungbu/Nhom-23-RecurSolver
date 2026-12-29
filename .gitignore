@@ -22,3 +22,7 @@ lean4/.lake/
 ruff_remaining.txt
 backend/coverage.json
 backend/coverage.xml
+
+/datasets/
+/backend/src/
+/lean4/.lake/
