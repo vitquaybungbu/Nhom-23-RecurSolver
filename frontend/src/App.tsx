@@ -123,14 +123,14 @@ export function App() {
             {res && info && <section className="solution-result"><div className="result-heading"><div><span className="eyebrow">SOLUTION / OUTPUT</span><h3>{info.asymptotic ? "Độ phức tạp tiệm cận" : info.coefficientOnly ? "Hàm sinh và trích hệ số" : "Nghiệm tổng quát"}</h3></div><span className="data-tag">{res.method}</span></div>
               {mock && <p role="status" className="mock-warning">Đang dùng <b>bộ giải giả</b>: chỉ có dữ liệu nhập sẵn cho 2 bài mẫu.</p>}
               <div className="formula-output"><Latex tex={res.formula_latex} block /></div>
-              {info.algebraicRootSum && <p className="field-note">Tổng nghiệm đại số chính xác; chưa hỗ trợ chứng minh Lean cho biểu diễn này.</p>}
+              {info.algebraicRootSum && <p className="field-note">Tổng nghiệm đại số chính xác. Lean kiểm chứng biểu diễn tổng lũy thừa Newton trên Q, chưa chứng minh tương đương với tổng nghiệm phức.</p>}
               {info.coefficientOnly && <p className="field-note">Chưa có công thức tường minh được xác nhận; kết quả là phép trích hệ số chính xác từ hàm sinh.</p>}
               {info.conditions.length > 0 && <div className="result-details"><b>Điều kiện áp dụng / giả thiết</b><ul>{info.conditions.map((c,i) => <li key={i}>{c}</li>)}</ul></div>}
               {info.start !== undefined && <p className="field-note">Công thức áp dụng từ chỉ số {info.start}. {info.exceptions.map(([i,v]) => `${sequence}(${i}) = ${v}`).join("; ")}</p>}
               <div className="result-details" role="status"><b>Kiểm tra số học: </b>{info.asymptotic ? "Không áp dụng cho kết luận Θ; kết quả dựa trên giả thiết định lý." : `${{passed:"Đạt", failed:"Không đạt", not_verified:"Chưa xác nhận", unavailable:"Không khả dụng"}[res.verification.numeric.status]} · ${res.verification.numeric.terms_checked} số hạng. Đối chiếu số học không phải chứng minh.`}</div>
               <ol className="solution-steps">{res.steps.map(s => <li key={s.index}><b>{s.title}</b>{s.latex && <Latex tex={s.latex} block />}{s.explanation && <p>{s.explanation}</p>}</li>)}</ol>
               {solved && <ExportButtons key={"x" + JSON.stringify(solved)} problem={solved} />}
-              {solved && !info.asymptotic && !info.algebraicRootSum && <LeanPanel key={JSON.stringify(solved)} problem={solved} />}
+              {solved && !info.asymptotic && <LeanPanel key={JSON.stringify(solved)} problem={solved} />}
               {info.asymptotic && <p className="field-note">Lean chưa hỗ trợ kiểm chứng Master/Akra–Bazzi trong phiên bản này.</p>}
             </section>}
           </div>

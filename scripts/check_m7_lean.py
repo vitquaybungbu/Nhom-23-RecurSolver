@@ -21,7 +21,7 @@ BACKEND = ROOT / 'backend'
 PIN = 'leanprover/lean4:v4.19.0'
 FORBIDDEN = re.compile(r'\b(?:sorry|admit|sorryAx|axiom|native_decide)\b')
 WARNING = re.compile(r'declaration uses .sorry|sorryAx', re.I)
-TEST_GROUPS = {'test_m7_request_bound': 16, 'test_m7_extended': 6}
+TEST_GROUPS = {'test_m7_request_bound': 16, 'test_m7_extended': 8}
 
 
 def audit(source: str) -> bool:

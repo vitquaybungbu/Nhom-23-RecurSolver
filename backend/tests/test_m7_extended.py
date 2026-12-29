@@ -33,6 +33,8 @@ CASES = [
     ('a(n)=a(n-1)+a(n-2)', {'0':'0','1':'1'}, 'GENERATING_FUNCTION', 0),
     ('a(n)=2*a(n-1)+1', {'0':'0'}, 'GENERATING_FUNCTION', 0),
     ('a(n)=2*a(n-1)', {'3':'8'}, 'GENERATING_FUNCTION', 3),
+    ('a(n)=a(n-2)+a(n-3)', {'0':'0','1':'1','2':'1'}, 'AUTO', 0),
+    ('a(n)=a(n-2)+a(n-3)+n', {'3':'0','4':'1','5':'1'}, 'AUTO', 3),
 ]
 
 
@@ -72,6 +74,21 @@ def test_fraction_mismatch_rejected():
     output.steps[-1]['data']['numerator'] = ['99']
     with pytest.raises(ValueError):
         extended_sources(req, output, True)
+
+
+def test_root_sum_factor_tampering_rejected():
+    req, output = make(*CASES[6])
+    assert output.method == 'ALGEBRAIC_ROOT_SUM'
+    output.steps[0]['data']['groups'][0]['factor'][0] = '99'
+    with pytest.raises(ValueError):
+        extended_sources(req, output, True)
+
+
+def test_root_sum_weights_bound_to_candidate():
+    req, output = make(*CASES[6])
+    before = extended_sources(req, output, True)
+    output.steps[0]['data']['groups'][0]['weights'][0][0] = '99'
+    assert before != extended_sources(req, output, True)
 
 
 def test_gf_expansion():

@@ -7,8 +7,13 @@ from fractions import Fraction
 from math import comb
 from typing import Any
 
+from ..algebra.polynomial import Polynomial
+from ..algebra.polynomial_gcd import poly_gcd
+from ..algebra.rational import Rational
+from ..classifier.classifier import Classification
 from .request_proof import (
     MAX_ORDER,
+    MAX_POWER,
     MAX_TERMS,
     ProofProblem,
     Term,
@@ -17,6 +22,7 @@ from .request_proof import (
     _q,
     _term,
     generate_request_lean,
+    proof_problem,
 )
 
 
@@ -99,6 +105,66 @@ def algebraic_expression(p: ProofProblem, expression: Any) -> AlgebraicProof:
     if any(not g.factor[0] for g in result):
         raise ValueError('Zero root unsupported')
     return AlgebraicProof(replace(p, candidate=tuple(rational)), result)
+
+
+def algebraic_problem(c: Classification, data: Any) -> AlgebraicProof:
+    """Validate bounded, structured metadata; never parse display strings."""
+    if not isinstance(data, dict) or data.get('representation') != 'algebraic_root_sum':
+        raise ValueError('Expected algebraic root-sum metadata')
+    p = proof_problem(c, c.kind.value, [{'kind': 'final_formula', 'data': {'expression': [], 'start': data.get('start')}}])
+    if type(data.get('start')) is not int or data['start'] != p.start:
+        raise ValueError('Candidate start does not match request')
+    groups: list[RootGroup] = []
+    size = 0
+    raw_groups = data['groups']
+    if not isinstance(raw_groups, list) or not 1 <= len(raw_groups) <= MAX_ORDER:
+        raise ValueError('Invalid group count')
+    for group in raw_groups:
+        f = group['factor']
+        weights = group['weights']
+        m = group['multiplicity']
+        if not isinstance(f, list) or not 2 <= len(f) <= MAX_ORDER + 1:
+            raise ValueError('Invalid factor degree')
+        d = len(f) - 1
+        if type(m) is not int or not 1 <= m <= MAX_ORDER or not isinstance(weights, list) or len(weights) != m:
+            raise ValueError('Invalid multiplicity')
+        size += d*m
+        if size > len(p.coefficients):
+            raise ValueError('Candidate dimension exceeds recurrence order')
+        factor = tuple(_q(v) for v in f)
+        if factor[-1] != 1 or not factor[0]:
+            raise ValueError('Expected monic factor with nonzero constant')
+        if any(not isinstance(w, list) or len(w) > d for w in weights):
+            raise ValueError('Invalid weight polynomial')
+        groups.append(RootGroup(factor, tuple(tuple(_q(v) for v in w) for w in weights)))
+    if size != len(p.coefficients):
+        raise ValueError('Candidate dimension does not match recurrence order')
+    # Independently validate the factorization contract before interpreting root sums.
+    product = Polynomial([1])
+    seen: list[Polynomial] = []
+    for g in groups:
+        f = Polynomial(Rational(q.numerator, q.denominator) for q in g.factor)
+        if poly_gcd(f, f.derivative()).degree != 0 or any(poly_gcd(f, other).degree != 0 for other in seen):
+            raise ValueError('Factors must be square-free and pairwise coprime')
+        seen.append(f)
+        product *= f ** len(g.weights)
+    if product != c.characteristic_polynomial():
+        raise ValueError('Factors do not reconstruct the characteristic polynomial')
+    particular: list[Term] = []
+    raw_particular = data['particular']
+    if not isinstance(raw_particular, list) or len(raw_particular) > MAX_TERMS:
+        raise ValueError('Invalid particular terms')
+    for item in raw_particular:
+        poly = item['polynomial']
+        if not isinstance(poly, list) or len(poly) > MAX_POWER + 1:
+            raise ValueError('Invalid particular polynomial')
+        particular.extend(_term(v, j, item['base']) for j,v in enumerate(poly))
+    if len(particular) > MAX_TERMS:
+        raise ValueError('Too many particular terms')
+    # Avoid 0^n case splits in symbolic proofs. M4 has nonzero forcing bases.
+    if any(not term.base for term in (*particular, *p.forcing)):
+        raise ValueError('Zero exponential base not supported')
+    return AlgebraicProof(ProofProblem(p.coefficients, p.initial, p.start, p.forcing, tuple(particular)), tuple(groups))
 
 
 def power_sum_seed(f: tuple[Fraction, ...]) -> tuple[Fraction, ...]:

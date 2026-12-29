@@ -36,14 +36,14 @@ def verify_lean(
     explain(raw, request.index_start)  # chặn đầu ra bộ giải sai trước khi kiểm chứng
     final: dict[str, Any] = next((s["data"] for s in raw["steps"] if s["kind"] == "final_formula"), {})
     algebraic = any(isinstance(r['value'], dict) for s in raw['steps'] if s['kind'] == 'roots' for r in s['data']['roots'])
-    if raw["method"] == "ALGEBRAIC_ROOT_SUM":
-        verifier = None  # Root-sum certificates are a separate M7 task.
-    elif isinstance(verifier, RequestLeanVerifier):
+    if isinstance(verifier, RequestLeanVerifier):
         verifier = None if solver.is_mock else verifier.bind(request)
-    elif raw['method'] in ('GENERATING_FUNCTION', 'MASTER_THEOREM', 'AKRA_BAZZI') or algebraic:
+    elif raw['method'] in ('ALGEBRAIC_ROOT_SUM', 'GENERATING_FUNCTION', 'MASTER_THEOREM', 'AKRA_BAZZI') or algebraic:
         verifier = None  # Legacy M7 supports neither algebraic nor generating certificates.
     elif request.index_start != 0 or final.get("start", 0) != 0 or final.get("exceptions"):
         verifier = None  # M7 legacy generator assumes zero-based initial window.
     result = check(raw, verifier)
+    if raw["method"] == "ALGEBRAIC_ROOT_SUM" and result.lean.status.value == "passed":
+        result.lean.log = "Kiểm chứng biểu diễn tổng lũy thừa Newton trên Q; chưa hình thức hóa tương đương với tổng nghiệm phức."
     response.headers["X-Mock"] = "true" if solver.is_mock else "false"
     return result

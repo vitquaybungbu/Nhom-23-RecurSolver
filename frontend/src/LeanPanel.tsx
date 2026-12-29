@@ -31,7 +31,7 @@ export function LeanPanel({ problem }: { problem: RecurrenceProblem }) {
         {busy ? "Đang chạy Lean (tối đa 60 giây)…" : "Kiểm chứng"}</button>
       {err && <p role="alert" style={{ color: "crimson" }}>{err}</p>}
       {res && (isLeanVerified(res)
-        ? <p style={{ color: "green" }}>Đã được Lean 4 chứng minh (không còn sorry).</p>
+        ? <p style={{ color: "green" }}>Đã được Lean 4 chứng minh (không còn sorry).{res.lean.log && <><br /><small>{res.lean.log}</small></>}</p>
         : <p style={{ color: "darkorange" }}>{LABELS[res.lean.status]}
             {res.lean.log && <><br /><small>{res.lean.log}</small></>}</p>)}
     </div>

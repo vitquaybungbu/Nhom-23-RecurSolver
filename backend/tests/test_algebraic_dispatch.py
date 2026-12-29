@@ -21,7 +21,10 @@ def _poly(values):
 @pytest.mark.parametrize('variable,sequence,start,forcing', [
     ('n', 'a', 0, False), ('t', 'b', 3, True), ('r', 'seq_1', 2, False),
 ])
-def test_root_sum_api(variable, sequence, start, forcing):
+def test_root_sum_api(variable, sequence, start, forcing, monkeypatch):
+    # This test checks API behavior without requiring an installed Lean executable.
+    monkeypatch.setattr('app.services.request_verification.mathlib_project', lambda: (None, None))
+    monkeypatch.setattr('app.services.request_verification.find_lean', lambda: None)
     p = {'recurrence': f'{sequence}({variable})={sequence}({variable}-2)+{sequence}({variable}-3)' + (f'+{variable}' if forcing else ''),
          'variable': variable, 'index_start': start,
          'initial_conditions': {str(start+i): str(v) for i, v in enumerate([0, 1, 1])}}

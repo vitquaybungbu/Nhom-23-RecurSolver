@@ -12,7 +12,11 @@ from app.core.parser.conditions import split_equations
 from app.core.parser.parser import parse
 from app.core.parser.validator import process
 from app.core.verification import LeanNotSupported, find_lean, run_lean
-from app.core.verification.algebraic_proof import algebraic_expression, generate_algebraic_lean
+from app.core.verification.algebraic_proof import (
+    algebraic_expression,
+    algebraic_problem,
+    generate_algebraic_lean,
+)
 from app.core.verification.generating_proof import generate_generating_lean, generating_problem
 from app.core.verification.request_proof import (
     ProofProblem,
@@ -56,6 +60,10 @@ def _candidate_source(c: Classification, final: dict[str, Any], shared: bool) ->
 
 def extended_sources(request: RecurrenceRequest, output: SolverOutput, shared: bool) -> list[str]:
     c = _classification(request)
+    if output.method == "ALGEBRAIC_ROOT_SUM":
+        data = _one_step(output, "algebraic_result")
+        cert = algebraic_problem(c, data)
+        return [generate_algebraic_lean(cert, use_shared_library=shared)]
     if output.method == "GENERATING_FUNCTION":
         final = _one_step(output, "generating_result")
         fraction = _one_step(output, "generating_fraction")
