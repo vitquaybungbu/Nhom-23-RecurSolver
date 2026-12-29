@@ -1,0 +1,17 @@
+RECURSOLVER v1.0.0 - Ban phat hanh chinh thuc
+Nhom 23 - Toan roi rac - Truong Dai hoc Viet Nhat
+
+1. Windows, Python 3.11+, Node.js 22.12+ (khuyen nghi), npm,
+Internet trong lan cai dat dau tien. Giai nen vao thu muc moi.
+2. Chay INSTALL.bat, sau do START.bat.
+3. Backend port 8000, Vite preview port 4173 (127.0.0.1).
+Dong ca hai cua so server de thoat. Khong sao chep .venv/node_modules cu.
+4. Lean tuy chon: cai Elan, mo CMD moi, chay INSTALL_LEAN.bat.
+Mathlib can Internet va dung luong dia. Neu chua cai Lean, khong coi
+trang thai unavailable la chung minh hinh thuc.
+5. Source: 123d6db3bd9a0beaa802e2b7cc2c3932ee612db4.
+CI tren MAIN: 925 pytest, core branch coverage 89.77%, 9 frontend
+tests, Lean M7 gate 120/120. N2 day du va N3 b-files chua xac nhan.
+RC.2 da duoc kiem tra cai dat va khoi chay tren Windows nguoi dung.
+Ban v1.0.0 su dung cung ma nguon va launcher, doi nhan phien ban.
+Goi cai dat can Python, Node.js va Internet; khong phai ban standalone.
