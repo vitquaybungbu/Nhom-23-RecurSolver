@@ -15,9 +15,8 @@ def test_build():
 
 
 def test_benchmark_uses_m4_without_legacy_solver(monkeypatch):
-    import benchmarks.gen_lean_cases as benchmark
-
     import app.core.verification.lean_generator as legacy
+    import benchmarks.gen_lean_cases as benchmark
     original = benchmark.DispatchSolver.solve
     calls = []
 

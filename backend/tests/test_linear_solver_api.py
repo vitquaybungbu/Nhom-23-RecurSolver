@@ -29,6 +29,7 @@ def test_solves_real_problems(recurrence, initial, formula):
 
 def test_random_problems_match_iteration():
     from fractions import Fraction
+
     from app.schemas.recurrence import RecurrenceRequest
     from app.services.dispatch_solver import DispatchSolver
 

@@ -2,6 +2,7 @@
 from fractions import Fraction
 
 import pytest
+from test_m7_request_bound import CASES, make
 
 from app.core.verification.request_proof import (
     ProofProblem,
@@ -10,7 +11,6 @@ from app.core.verification.request_proof import (
     proof_problem,
 )
 from app.services.request_verification import RequestLeanVerifier, shared_library_built
-from test_m7_request_bound import CASES, make
 
 
 @pytest.mark.parametrize('case', CASES)
