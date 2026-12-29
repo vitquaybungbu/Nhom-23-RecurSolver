@@ -1,24 +1,34 @@
-# Cấu trúc dự án
+# Cấu trúc dự án — INT-01
 
-## Backend
+```text
+backend/
+  app/
+    main.py              # FastAPI entrypoint
+    core/
+      parser/            # M1
+      classifier/        # M2
+      algebra/           # M3 + căn thức M4
+      solvers/           # M4
+      sequence/          # M5
+      fast_compute/      # M6
+      verification/      # M7
+      explanation/       # M8
+    api/                 # M9 routes
+    schemas/             # M9 models
+    services/            # M8/M9 adapters (MockSolver hiện tại)
+  tests/
+  benchmarks/
+  pyproject.toml
+  requirements.txt
+frontend/
+  src/
+    services/api.ts      # API client chính
+    types/api.ts         # TypeScript contract
+    App.tsx              # M10
+lean4/                   # Lean project
+lean_proofs/             # Chứng minh hiện có
+docs/                    # Hợp đồng, lịch sử, nhật ký
+.github/workflows/       # CI
+```
 
-- `core/parser.py`: phân tích và chuẩn hóa đầu vào.
-- `core/classifier.py`: phân loại truy hồi và chọn phương pháp giải.
-- `core/algebra/`: số hữu tỷ, đa thức và các phép toán đại số tự cài đặt.
-- `core/solver/`: bộ giải truy hồi tuyến tính, chia để trị, hàm sinh.
-- `core/sequence/`: Berlekamp–Massey và tính số hạng nhanh.
-- `explanation/`: tạo các bước biến đổi để giao diện trình bày.
-- `api/`: REST API, schema và chuyển đổi lỗi.
-- `tests/`: unit, property-based và đối chứng.
-
-## Lean 4
-
-- `Recursolver/`: các định nghĩa và định lý theo chủ đề.
-- `Main.lean`: điểm vào để Lake build toàn bộ project.
-
-## Frontend
-
-- `features/solver/`: màn hình và luồng nhập/giải truy hồi.
-- `components/`: thành phần giao diện dùng chung.
-- `lib/`: cấu hình API và tiện ích.
-- `types/`: kiểu dữ liệu dùng chung với API contract.
+Các module lõi dùng package `app.core`. Chỉ API/services phụ trách kết nối với giao diện. INT-01 mới thống nhất cấu trúc; DispatchSolver và chuyển đổi schema thực hiện từ INT-02. `docs/lich_su/` và `docs/step0/` là tài liệu lịch sử, không phải hướng dẫn vận hành hiện tại.

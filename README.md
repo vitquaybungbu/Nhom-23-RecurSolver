@@ -24,7 +24,7 @@ Dự án được thực hiện trong khuôn khổ **Bài tập dự án số 11
 ```text
 RecurSolver/
 ├── backend/                  # Mã nguồn xử lý phía máy chủ
-│   ├── src/recursolver/      # Các module xử lý chính
+│   ├── app/                 # Các module xử lý chính
 │   ├── tests/                # Kiểm thử Backend
 │   └── pyproject.toml        # Cấu hình và dependencies Python
 ├── frontend/                 # Giao diện người dùng
@@ -35,7 +35,7 @@ RecurSolver/
 └── README.md                 # Tài liệu giới thiệu dự án
 ```
 
-<sub><i>(Đây là cấu trúc khởi tạo hiện tại. Các thư mục như datasets/ và scripts/ có thể được bổ sung khi cần trong quá trình phát triển.)</i></sub>
+<sub><i>(Đây là cấu trúc đã hợp nhất tại INT-01. Các thư mục như datasets/ và scripts/ có thể được bổ sung khi cần trong quá trình phát triển.)</i></sub>
 
 ## 4. Công nghệ sử dụng
 
@@ -54,7 +54,7 @@ RecurSolver/
 ### 5.1. Yêu cầu hệ thống
 
 - Python 3.11+.
-- Node.js 20+ và npm.
+- Node.js 20.19+ (nhánh 20) hoặc 22.12+ và npm.
 - Elan, Lean 4 và Lake.
 - Git.
 
@@ -71,7 +71,7 @@ Kích hoạt môi trường ảo:
 
 ```bash
 # Windows
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
@@ -80,8 +80,8 @@ source .venv/bin/activate
 Cài đặt dependencies và chạy API:
 
 ```bash
-pip install -e '.[dev]'
-uvicorn recursolver.api.main:app --reload
+python -m pip install -e ".[dev]"
+python -m uvicorn app.main:app --reload
 ```
 
 Backend mặc định chạy tại `http://localhost:8000`. Tài liệu API có thể truy cập tại `http://localhost:8000/docs`.
@@ -106,7 +106,7 @@ lake exe cache get
 lake build
 ```
 
-<sub><i>(Các lệnh trên áp dụng cho bộ khung hiện tại. Yêu cầu phiên bản và hướng dẫn chi tiết sẽ được cập nhật khi môi trường dự án được chốt.)</i></sub>
+<sub><i>(Lean chưa được nghiệm thu tại INT-01. Yêu cầu phiên bản và hướng dẫn chi tiết sẽ được cập nhật khi môi trường dự án được chốt.)</i></sub>
 
 ## 6. Đóng góp
 
@@ -125,7 +125,9 @@ Mọi đóng góp nhằm cải thiện mã nguồn, sửa lỗi và phát triể
 
 ## 8. Trạng thái dự án
 
-**Đang phát triển.**
+**INT-10 – Đã ghi nhận nghiệm thu pytest và Ruff trên máy thành viên; đang hoàn tất các gate tích hợp.**
+
+API solve/export dùng DispatchSolver, hỗ trợ nghiệm hữu tỷ/vô tỷ/phức và hàm sinh trong phạm vi M4. Master/Akra–Bazzi đã nối; M5/M6 có API riêng và liên kết giao diện. Export Markdown/JSON/PDF; JSON dùng được với `backend/check_solver.py`. PDF dùng font Unicode TTF có sẵn (hoặc `RECURSOLVER_PDF_FONT`); công thức trong PDF là mã LaTeX. Máy thành viên: 634 test đạt, Ruff không lỗi. Frontend build, mypy, coverage toàn lõi, Lean và CI chưa nghiệm thu. Chạy từ root: `python scripts/validate_integration.py --install-frontend`. Xem `PROGRESS.md` và `docs/INT-10.md`.
 
 Các chức năng, tài liệu và thành phần của dự án sẽ được cập nhật trong quá trình thực hiện.
 
@@ -158,7 +160,7 @@ The project is developed as **Discrete Mathematics Project Assignment No. 11**.
 ```text
 RecurSolver/
 ├── backend/                  # Server-side application
-│   ├── src/recursolver/      # Core application modules
+│   ├── app/                 # Core application modules
 │   ├── tests/                # Backend tests
 │   └── pyproject.toml        # Python configuration and dependencies
 ├── frontend/                 # User interface
@@ -169,7 +171,7 @@ RecurSolver/
 └── README.md                 # Project documentation
 ```
 
-<sub><i>(This is the current starter structure. Directories such as datasets/ and scripts/ may be added as development progresses.)</i></sub>
+<sub><i>(This is the unified INT-01 structure. Directories such as datasets/ and scripts/ may be added as development progresses.)</i></sub>
 
 ## 4. Technologies
 
@@ -188,7 +190,7 @@ RecurSolver/
 ### 5.1. Requirements
 
 - Python 3.11+.
-- Node.js 20+ and npm.
+- Node.js 20.19+ (20.x) or 22.12+ and npm.
 - Elan, Lean 4, and Lake.
 - Git.
 
@@ -205,7 +207,7 @@ Activate the virtual environment:
 
 ```bash
 # Windows
-.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
@@ -214,8 +216,8 @@ source .venv/bin/activate
 Install dependencies and start the API:
 
 ```bash
-pip install -e '.[dev]'
-uvicorn recursolver.api.main:app --reload
+python -m pip install -e ".[dev]"
+python -m uvicorn app.main:app --reload
 ```
 
 The Backend runs at `http://localhost:8000` by default. API documentation is available at `http://localhost:8000/docs`.
@@ -240,7 +242,7 @@ lake exe cache get
 lake build
 ```
 
-<sub><i>(These commands apply to the current scaffold. Detailed version requirements and setup instructions will be updated once the project environment is finalized.)</i></sub>
+<sub><i>(Lean verification is not yet accepted at INT-01; toolchain pinning and formal verification are deferred.)</i></sub>
 
 ## 6. Contributing
 
@@ -259,6 +261,8 @@ To be updated.
 
 ## 8. Project Status
 
-**Under Development.**
+**INT-10 – Full pytest and Ruff confirmed on a member machine; integration gates pending.**
+
+Solve/export use DispatchSolver for rational and quadratic algebraic solutions and generating functions within M4 limits. Master/Akra–Bazzi are connected; M5/M6 retain API routes and UI transfers. Markdown/JSON/PDF exports are available; JSON can be checked by `backend/check_solver.py`. PDF uses an installed Unicode TTF font (or `RECURSOLVER_PDF_FONT`) and displays literal LaTeX. A member machine reported 634 passing tests and no Ruff issues. Frontend build, mypy, full core coverage, Lean and CI remain unverified. From the root, run `python scripts/validate_integration.py --install-frontend`. See `PROGRESS.md` and `docs/INT-10.md`.
 
 Features, documentation, and project components will be updated throughout development.

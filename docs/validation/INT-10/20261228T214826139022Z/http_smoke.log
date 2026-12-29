@@ -1,0 +1,12 @@
+200 /api/health
+200 /api/recurrence/solve
+200 /api/recurrence/export?format=markdown
+200 /api/recurrence/export?format=json
+200 /api/recurrence/export?format=pdf
+200 /api/recurrence/solve
+200 /api/recurrence/solve
+200 /api/sequence/infer
+200 /api/sequence/compute
+200 /api/verification/lean
+422 /api/recurrence/solve
+HTTP smoke test passed (not a browser or Lean acceptance test).

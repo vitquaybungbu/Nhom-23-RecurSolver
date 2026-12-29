@@ -1,0 +1,17 @@
+npm notice run recursolver-frontend@0.1.0 test
+npm notice run node --experimental-strip-types --test tests/*.test.mjs
+✔ download format and exact request are sent to export API (33.8051ms)
+✔ failed PDF request cannot be treated as a download (1.1216ms)
+✔ shifted window and exact rationals (1.9007ms)
+✔ empty initial window for theorem and invalid fields (0.5568ms)
+✔ generation metadata, scope and exceptions (0.5347ms)
+✔ transfer exact integers and preserve zero lag (0.5081ms)
+✔ modulo rejects fraction but solver accepts it; zero sequence goes to M6 only (0.2933ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.3651

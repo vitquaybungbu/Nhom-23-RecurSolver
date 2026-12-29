@@ -1,0 +1,266 @@
+{
+  "cases": [
+    {
+      "id": "Case001",
+      "exit": 0,
+      "seconds": 35.82899589999579,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case001.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case001.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case001.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case001.lean:13:2: warning: 'change candidate (n + 1) = (-4 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case001.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case002",
+      "exit": 0,
+      "seconds": 20.120070199947804,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case002.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case002.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case002.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case002.lean:13:2: warning: 'change candidate (n + 1) = (4 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case002.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case003",
+      "exit": 0,
+      "seconds": 51.095836099935696,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case003.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case003.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case003.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case003.lean:13:2: warning: 'change candidate (n + 1) = (-4 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case003.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case004",
+      "exit": 0,
+      "seconds": 47.064459599903785,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case004.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case004.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case004.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case004.lean:13:2: warning: 'change candidate (n + 1) = (5 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case004.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case005",
+      "exit": 0,
+      "seconds": 50.12877529999241,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case005.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case005.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case005.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case005.lean:13:2: warning: 'change candidate (n + 1) = (2 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case005.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case006",
+      "exit": 0,
+      "seconds": 51.03344399994239,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case006.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case006.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case006.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case006.lean:13:2: warning: 'change candidate (n + 1) = (4 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case006.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case007",
+      "exit": 0,
+      "seconds": 50.89688090002164,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case007.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case007.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case007.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case007.lean:13:2: warning: 'change candidate (n + 1) = (5 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case007.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case008",
+      "exit": 0,
+      "seconds": 46.98083160002716,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case008.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case008.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case008.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case008.lean:13:2: warning: 'change candidate (n + 1) = (-2 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case008.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case009",
+      "exit": 0,
+      "seconds": 34.81399030005559,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case009.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case009.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case009.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case009.lean:13:2: warning: 'change candidate (n + 1) = (5 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case009.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case010",
+      "exit": 0,
+      "seconds": 46.32076080003753,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case010.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case010.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case010.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case010.lean:13:2: warning: 'change candidate (n + 1) = (-4 : \u211a) * candidate n + forcing (n + 1)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case010.lean:25:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n"
+    },
+    {
+      "id": "Case011",
+      "exit": 0,
+      "seconds": 35.5766385999741,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case011.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case011.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case011.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case011.lean:13:2: warning: 'change candidate (n + 2) = (-2 : \u211a) * candidate (n + 1) + (15 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case012",
+      "exit": 0,
+      "seconds": 30.0633083001012,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case012.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case012.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case012.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case012.lean:13:2: warning: 'change candidate (n + 2) = (1 : \u211a) * candidate (n + 1) + (2 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case013",
+      "exit": 0,
+      "seconds": 53.46445129998028,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case013.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case013.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case013.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case013.lean:13:2: warning: 'change candidate (n + 2) = (6 : \u211a) * candidate (n + 1) + (-8 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case014",
+      "exit": 0,
+      "seconds": 52.285577600006945,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case014.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case014.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case014.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case014.lean:13:2: warning: 'change candidate (n + 2) = (0 : \u211a) * candidate (n + 1) + (16 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case015",
+      "exit": 0,
+      "seconds": 53.35697329998948,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case015.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case015.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case015.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case015.lean:13:2: warning: 'change candidate (n + 2) = (2 : \u211a) * candidate (n + 1) + (3 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case016",
+      "exit": 0,
+      "seconds": 40.98680690000765,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case016.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case016.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case016.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case016.lean:13:2: warning: 'change candidate (n + 2) = (-6 : \u211a) * candidate (n + 1) + (-5 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case017",
+      "exit": 0,
+      "seconds": 51.35628070007078,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case017.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case017.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case017.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case017.lean:13:2: warning: 'change candidate (n + 2) = (5 : \u211a) * candidate (n + 1) + (-6 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case018",
+      "exit": 0,
+      "seconds": 51.585197799955495,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case018.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case018.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case018.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case018.lean:13:2: warning: 'change candidate (n + 2) = (9 : \u211a) * candidate (n + 1) + (-20 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case019",
+      "exit": 0,
+      "seconds": 54.370418400038034,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case019.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case019.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case019.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case019.lean:13:2: warning: 'change candidate (n + 2) = (6 : \u211a) * candidate (n + 1) + (-8 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case020",
+      "exit": 0,
+      "seconds": 54.59519280004315,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case020.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case020.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case020.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case020.lean:13:2: warning: 'change candidate (n + 2) = (3 : \u211a) * candidate (n + 1) + (4 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case021",
+      "exit": 0,
+      "seconds": 54.51050059997942,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case021.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case021.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case021.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case021.lean:13:2: warning: 'change candidate (n + 2) = (7 : \u211a) * candidate (n + 1) + (-12 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case022",
+      "exit": 0,
+      "seconds": 54.090936099993996,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case022.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case022.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case022.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case022.lean:13:2: warning: 'change candidate (n + 2) = (3 : \u211a) * candidate (n + 1) + (10 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case023",
+      "exit": 0,
+      "seconds": 51.63443009997718,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case023.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case023.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case023.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case023.lean:13:2: warning: 'change candidate (n + 2) = (0 : \u211a) * candidate (n + 1) + (16 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case024",
+      "exit": 0,
+      "seconds": 14.697032400057651,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case024.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case024.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case024.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case024.lean:13:2: warning: 'change candidate (n + 2) = (0 : \u211a) * candidate (n + 1) + (9 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case025",
+      "exit": 0,
+      "seconds": 15.180417599971406,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case025.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case025.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case025.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case025.lean:13:2: warning: 'change candidate (n + 2) = (8 : \u211a) * candidate (n + 1) + (-15 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case026",
+      "exit": 0,
+      "seconds": 14.630650499952026,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case026.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case026.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case026.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case026.lean:13:2: warning: 'change candidate (n + 2) = (6 : \u211a) * candidate (n + 1) + (-8 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case027",
+      "exit": 0,
+      "seconds": 14.908877699985169,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case027.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case027.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case027.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case027.lean:13:2: warning: 'change candidate (n + 2) = (7 : \u211a) * candidate (n + 1) + (-12 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case028",
+      "exit": 0,
+      "seconds": 14.795572100090794,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case028.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case028.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case028.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case028.lean:13:2: warning: 'change candidate (n + 2) = (-3 : \u211a) * candidate (n + 1) + (-2 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case029",
+      "exit": 0,
+      "seconds": 14.568091800087132,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case029.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case029.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case029.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case029.lean:13:2: warning: 'change\n  candidate (n + 2) = (-8 : \u211a) * candidate (n + 1) + (-15 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case030",
+      "exit": 0,
+      "seconds": 14.622346200048923,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case030.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case030.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case030.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case030.lean:13:2: warning: 'change candidate (n + 2) = (4 : \u211a) * candidate (n + 1) + (-3 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case031",
+      "exit": 0,
+      "seconds": 14.8129255999811,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case031.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case031.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case031.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case031.lean:13:2: warning: 'change candidate (n + 2) = (8 : \u211a) * candidate (n + 1) + (-15 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case032",
+      "exit": 0,
+      "seconds": 34.53917389991693,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case032.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case032.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case032.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case032.lean:13:2: warning: 'change candidate (n + 2) = (6 : \u211a) * candidate (n + 1) + (-8 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case033",
+      "exit": 0,
+      "seconds": 52.01249470002949,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case033.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case033.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case033.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case033.lean:13:2: warning: 'change candidate (n + 2) = (4 : \u211a) * candidate (n + 1) + (-3 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case034",
+      "exit": 0,
+      "seconds": 52.31975839997176,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case034.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case034.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case034.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case034.lean:13:2: warning: 'change candidate (n + 2) = (3 : \u211a) * candidate (n + 1) + (4 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case035",
+      "exit": 0,
+      "seconds": 51.84269600000698,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case035.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case035.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case035.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case035.lean:13:2: warning: 'change candidate (n + 2) = (5 : \u211a) * candidate (n + 1) + (-6 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case036",
+      "exit": 0,
+      "seconds": 53.37858989997767,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case036.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case036.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case036.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case036.lean:13:2: warning: 'change candidate (n + 2) = (4 : \u211a) * candidate (n + 1) + (-3 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case037",
+      "exit": 0,
+      "seconds": 56.947048300062306,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case037.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case037.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case037.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case037.lean:13:2: warning: 'change candidate (n + 2) = (-1 : \u211a) * candidate (n + 1) + (6 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case038",
+      "exit": 0,
+      "seconds": 52.292584700044245,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case038.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case038.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case038.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case038.lean:13:2: warning: 'change\n  candidate (n + 2) = (-9 : \u211a) * candidate (n + 1) + (-20 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case039",
+      "exit": 0,
+      "seconds": 53.41261680005118,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case039.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case039.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case039.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case039.lean:13:2: warning: 'change candidate (n + 2) = (0 : \u211a) * candidate (n + 1) + (16 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    },
+    {
+      "id": "Case040",
+      "exit": 0,
+      "seconds": 47.381443099933676,
+      "log": "C:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case040.lean:7:13: warning: unused variable `t`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case040.lean:14:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case040.lean:14:69: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\nnote: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nC:\\Users\\admin\\Downloads\\RecurSolver_ACCEPTANCE\\docs\\validation\\m7_evidence_retry\\Case040.lean:13:2: warning: 'change\n  candidate (n + 2) = (-9 : \u211a) * candidate (n + 1) + (-20 : \u211a) * candidate n + forcing (n + 2)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\n"
+    }
+  ],
+  "accepted": 40,
+  "expected": 120,
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "build": {
+    "exit": 0,
+    "log": "\u26a0 [6653/6656] Replayed Recursolver.LinearUniqueness\nwarning: .\\.\\.\\.\\Recursolver\\LinearUniqueness.lean:21:6: 'change a (n + 1 + j) = b (n + 1 + j)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nBuild completed successfully.\n"
+  },
+  "examples": [
+    {
+      "file": "lean4\\Main.lean",
+      "exit": 0,
+      "log": ""
+    },
+    {
+      "file": "lean4\\examples\\M7LinearUniqueness.lean",
+      "exit": 0,
+      "log": "'RecurSolver.window_unique' depends on axioms: [propext, Quot.sound]\n'RecurSolver.linear_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "seed": 2026,
+  "error": "Interrupted by operator",
+  "exit": 2
+}

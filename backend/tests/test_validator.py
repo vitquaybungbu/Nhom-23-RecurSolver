@@ -1,8 +1,9 @@
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.core.algebra.rational import Rational as R
-from app.core.parser.ast import BinOp, Call, Neg, Num, Var
+from app.core.parser.ast import Call, Neg, Num, Var
 from app.core.parser.errors import ParseError
 from app.core.parser.validator import process
 

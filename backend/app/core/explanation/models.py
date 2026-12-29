@@ -18,6 +18,9 @@ class ExplanationError(ValueError):
 
 
 class Method(str, Enum):
+    MASTER_THEOREM = "MASTER_THEOREM"
+    AKRA_BAZZI = "AKRA_BAZZI"
+    GENERATING_FUNCTION = "GENERATING_FUNCTION"
     LINEAR_HOMOGENEOUS = "LINEAR_HOMOGENEOUS"
     LINEAR_NONHOMOGENEOUS = "LINEAR_NON_HOMOGENEOUS"
 
@@ -32,6 +35,15 @@ class StepKind(str, Enum):
     INITIAL_SYSTEM = "initial_system"
     CONSTANTS = "constants"
     FINAL_FORMULA = "final_formula"
+    GENERATING_SETUP = "generating_setup"
+    GENERATING_FRACTION = "generating_fraction"
+    PARTIAL_FRACTIONS = "partial_fractions"
+    GENERATING_RESULT = "generating_result"
+    ASYMPTOTIC_SETUP = "asymptotic_setup"
+    ASYMPTOTIC_TRANSFORM = "asymptotic_transform"
+    ASYMPTOTIC_ROOTS = "asymptotic_roots"
+    ASYMPTOTIC_CHECK = "asymptotic_check"
+    ASYMPTOTIC_RESULT = "asymptotic_result"
 
 
 class RawStep(BaseModel):

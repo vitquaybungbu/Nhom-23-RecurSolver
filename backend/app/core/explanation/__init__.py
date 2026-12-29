@@ -9,7 +9,25 @@ from .models import ExplanationError, Method, RawStep, Solution, SolutionStep, S
 from .verification import Level, VerificationView, present_verification
 
 __all__ = [
-    "build_solution", "build_report", "Report", "to_json", "to_markdown", "list_conditions", "Condition",
-    "present_verification", "VerificationView", "Level", "explain_solution", "ExplainedStep", "render_solution", "render_step", "StepCollector", "ExplanationError", "Method",
-    "RawStep", "Solution", "SolutionStep", "StepKind",
+    "Condition",
+    "ExplainedStep",
+    "ExplanationError",
+    "Level",
+    "Method",
+    "RawStep",
+    "Report",
+    "Solution",
+    "SolutionStep",
+    "StepCollector",
+    "StepKind",
+    "VerificationView",
+    "build_report",
+    "build_solution",
+    "explain_solution",
+    "list_conditions",
+    "present_verification",
+    "render_solution",
+    "render_step",
+    "to_json",
+    "to_markdown",
 ]

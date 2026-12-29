@@ -1,0 +1,6 @@
+..................................                                       [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.5-final-0 ________________
+
+Coverage JSON written to file ../docs/validation/ACCEPTANCE/coverage_partial.json
+34 passed in 3.87s

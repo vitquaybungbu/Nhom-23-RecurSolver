@@ -1,9 +1,9 @@
 import pytest
+from test_explanation import build, mock_payload
 
 from app.core.explanation import ExplanationError, explain_solution
 from app.services.explanation import _ascii_formula, to_solution_result
 from app.services.mock_solver import _HOMOGENEOUS, _NONHOMOGENEOUS
-from test_explanation import build, mock_payload
 
 
 def test_mock_solution_has_text_and_latex_for_every_step():

@@ -1,8 +1,24 @@
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
 .venv/
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 node_modules/
 dist/
+build/
 .env
 reference/
+lean4/.lake/
+
+# Local integration validation and Ruff backups
+.ruff_remaining_backup/
+.int10_validation/
+ruff_remaining.txt
+backend/coverage.json
+backend/coverage.xml

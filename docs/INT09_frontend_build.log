@@ -1,0 +1,8 @@
+
+> recursolver-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+error TS2688: Cannot find type definition file for 'vite/client'.
+  The file is in the program because:
+    Entry point of type library 'vite/client' specified in compilerOptions
+build_exit=2

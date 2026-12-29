@@ -1,0 +1,27 @@
+{
+  "cases": [],
+  "accepted": 0,
+  "expected": 120,
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "build": {
+    "exit": 0,
+    "log": "\u26a0 [6654/6656] Replayed Recursolver.LinearUniqueness\nwarning: .\\.\\.\\.\\Recursolver\\LinearUniqueness.lean:21:6: 'change a (n + 1 + j) = b (n + 1 + j)' tactic does nothing\nnote: this linter can be disabled with `set_option linter.unusedTactic false`\nBuild completed successfully.\n"
+  },
+  "examples": [
+    {
+      "file": "lean4\\Main.lean",
+      "exit": 0,
+      "log": ""
+    },
+    {
+      "file": "lean4\\examples\\M7LinearUniqueness.lean",
+      "exit": 0,
+      "log": "'RecurSolver.window_unique' depends on axioms: [propext, Quot.sound]\n'RecurSolver.linear_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "tests": {
+    "exit": 2,
+    "log": "Command '['C:\\\\Python315\\\\python.exe', '-m', 'pytest', '-q', 'tests/test_m7_request_bound.py', 'tests/test_m7_extended.py', 'tests/test_lean_cases.py', '--junitxml=C:\\\\Users\\\\admin\\\\AppData\\\\Local\\\\Temp\\\\tmpi9qdfp5u\\\\junit.xml']' timed out after 1800 seconds"
+  },
+  "exit": 2
+}

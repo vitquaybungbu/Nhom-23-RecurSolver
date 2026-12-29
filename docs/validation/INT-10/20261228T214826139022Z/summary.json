@@ -1,0 +1,51 @@
+{
+  "python": "3.15.3 (tags/v3.15.3:3c3c05e, Dec  8 2026, 12:38:11) [MSC v.1952 64 bit (AMD64)]",
+  "checks": {
+    "pytest_coverage": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "pytest_coverage.log"
+    },
+    "core_branch_coverage": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "core_branch_coverage.log"
+    },
+    "ruff": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "ruff.log"
+    },
+    "mypy": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "mypy.log"
+    },
+    "http_smoke": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "http_smoke.log"
+    },
+    "frontend_tests": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "frontend_tests.log"
+    },
+    "frontend_build": {
+      "status": "passed",
+      "exit_code": 0,
+      "log": "frontend_build.log"
+    },
+    "frontend_lockfile": {
+      "status": "passed",
+      "note": "File exists; reproducibility requires npm ci"
+    }
+  },
+  "not_covered": [
+    "browser E2E",
+    "GitHub Actions remote run",
+    "mutation testing",
+    "Lean/N4",
+    "M5 completion"
+  ]
+}
