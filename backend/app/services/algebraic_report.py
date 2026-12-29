@@ -18,7 +18,13 @@ from app.core.explanation import (
 from app.core.explanation.explain import ExplainedStep
 from app.core.solvers.linear import VERIFY_TERMS, evaluate
 from app.core.solvers.linear_algebraic import solve_algebraic_linear
-from app.schemas import RecurrenceType, SolutionResult, SolutionStep, SolveMethod, VerificationResult
+from app.schemas import (
+    RecurrenceType,
+    SolutionResult,
+    SolutionStep,
+    SolveMethod,
+    VerificationResult,
+)
 from app.schemas import StepKind as ResultKind
 from app.services.solver import SolverOutput, UnsupportedRecurrence
 
@@ -99,7 +105,7 @@ def _parse(output: SolverOutput) -> _Result:
 
 
 def _poly(values: list[str], var: str, latex: bool) -> str:
-    parts = []
+    parts: list[str] = []
     for j, value in enumerate(values):
         q = Fraction(value)
         if not q:
