@@ -20,7 +20,7 @@ from app.schemas import (
 )
 from app.schemas import StepKind as ResultKind
 
-from . import asymptotic_report
+from . import algebraic_report, asymptotic_report
 from .solver import SolverOutput
 
 
@@ -29,6 +29,8 @@ def explain(raw: Any, index_start: int) -> Report:
         output = SolverOutput.model_validate(raw)
     except ValidationError as error:
         raise ExplanationError("INVALID_SOLVER_OUTPUT", "Đầu ra bộ giải sai cấu trúc") from error
+    if output.method == algebraic_report.METHOD:
+        return algebraic_report.report(output, index_start)
     if output.method in asymptotic_report.METHODS:
         return asymptotic_report.report(output)
     checks = dict(output.verification or {})
@@ -116,6 +118,8 @@ def to_solution_result(raw: Any, index_start: int = 0, variable: str = "n") -> S
     """Đầu ra bộ giải -> SolutionResult. Kết quả Lean không lấy từ bộ giải."""
     report = explain(raw, index_start)  # chặn dữ liệu sai trước
     output = SolverOutput.model_validate(raw)
+    if output.method == algebraic_report.METHOD:
+        return algebraic_report.unpack(output, report)
     if output.method in asymptotic_report.METHODS:
         return asymptotic_report.unpack(output)
     classification = next(s["data"] for s in output.steps if s["kind"] == "classification")

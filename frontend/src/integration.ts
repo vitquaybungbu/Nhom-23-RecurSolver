@@ -27,6 +27,7 @@ export function solutionInfo(result: SolutionResult) {
     } catch { /* optional metadata: do not crash on a legacy payload */ }
   }
   return { asymptotic, conditions, exceptions, start: meta.formula_start,
+    algebraicRootSum: meta.representation === 'algebraic_root_sum',
     coefficientOnly: result.method === 'GENERATING_FUNCTION' && meta.closed_form === 'false' };
 }
 

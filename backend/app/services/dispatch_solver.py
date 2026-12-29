@@ -23,6 +23,7 @@ from app.core.solvers.linear import (
 )
 from app.schemas import SolveMethod
 from app.schemas.recurrence import RecurrenceRequest
+from app.services import algebraic_report
 from app.services.asymptotic_solver import solve_asymptotic
 from app.services.solver import ComputationLimit, MissingInitialConditions, UnsupportedRecurrence
 
@@ -90,7 +91,7 @@ class DispatchSolver:
             return self._generating(c)
         solution = solve_linear(c)
         if solution.status != 'success':
-            raise UnsupportedRecurrence(solution.reason)
+            return algebraic_report.solve(c)
         assert solution.start is not None and c.valid_from is not None
         # Reuse M4's free solution to obtain its particular term, not a second algorithm.
         particular: ExpPoly | QuadraticTerms = {}

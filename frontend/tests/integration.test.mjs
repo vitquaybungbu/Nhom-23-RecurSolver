@@ -30,3 +30,9 @@ test('failed holdout blocks transfer to both tools', () => {
   assert.deepEqual(sequenceTransfer({order:1, coefficients:['2'], initial_conditions:{'0':'1'}, holdout_passed:false}), {solver:null,compute:null});
   assert.deepEqual(sequenceTransfer({order:0, coefficients:[], initial_conditions:{}, holdout_passed:false}), {solver:null,compute:null});
 });
+
+test('root-sum metadata is distinct from coefficient extraction', () => {
+  const info = solutionInfo({method:'CHARACTERISTIC_EQUATION',steps:[{meta:{representation:'algebraic_root_sum',formula_start:'3'}}]});
+  assert.equal(info.algebraicRootSum,true); assert.equal(info.coefficientOnly,false); assert.equal(info.start,'3');
+  assert.equal(solutionInfo({method:'AUTO',steps:[]}).algebraicRootSum,false);
+});
